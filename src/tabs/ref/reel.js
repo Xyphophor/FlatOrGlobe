@@ -1,10 +1,11 @@
 // Vitrine de l'onglet ref (propriétaire, 2026-10-31 : « une animation vitrine »). Huit scènes, toutes tirées des calculs et
 // des données de la page, rien d'inventé : la lumière se courbe vers l'air dense ; ôter la même courbure au rayon et au sol
-// (R/(1 − k)) ; le signe (sur un plan, la réfraction ordinaire soulève, elle ne cache pas) ; les 97 lignes réciproques de
+// (R/(1 − k)) ; le signe (sur un plan, la réfraction ordinaire soulève, elle ne cache pas) ; les 639 lignes réciproques de
 // Schott ; Round Top – Jackson Butte heure par heure ; les radiosondages de 2026 de jour et de nuit ; le laser de nuit sur
 // l'eau (les rayons tracés de laser.js) ; l'air qu'il faut à chaque modèle à Caussols. Cadre : core/reel.js.
 import { makeReel, label, REEL_COL, ease } from "../../core/reel.js";
-import { ZEN_PAIRS, ZEN_HOURLY } from "../../data/presets/ref-zenith.js";
+import { ZEN_HOURLY } from "../../data/presets/ref-zenith.js";
+import { ZEN_ALL } from "./values.js";
 import { REF_IGRA } from "../../data/presets/ref-igra.js";
 import { causNumbers } from "./caussols-air.js";
 import { zenValues } from "./values.js";
@@ -45,7 +46,7 @@ const EN = {
   "rr-eye": "eye", "rr-ray": "light", "rr-ground": "ground", "rr-hidden": "hidden", "rr-plane": "plane", "rr-globe": "globe",
   "rr-zero": "plane: at most 0", "rr-km": "line length (km)", "rr-exc": "excess over 180°", "rr-day": "day", "rr-night": "night", "rr-flat": "k = 1: looks flat",
   "rr-noon": "noon", "rr-hot": "warmer below: bends up", "rr-std": "standard air", "rr-straight": "straight", "rr-lifted": "lifted",
-  "rr-alt": "Animation: a light ray bending in thinning air; the ray straightened while the Earth grows to R/(1 − k); on a plane ordinary refraction lifting distant objects; 97 reciprocal survey lines all above the plane's zero; k on one line hour by hour in 1879; the day and night distributions of k from the radiosondes of 2026; the 2019 Worthing–Brighton laser test traced in its measured air on a globe and on a plane; the air each model needs at Caussols; a summary",
+  "rr-alt": "Animation: a light ray bending in thinning air; the ray straightened while the Earth grows to R/(1 − k); on a plane ordinary refraction lifting distant objects; 639 reciprocal survey lines all above the plane's zero; k on one line hour by hour in 1879; the day and night distributions of k from the radiosondes of 2026; the 2019 Worthing–Brighton laser test traced in its measured air on a globe and on a plane; the air each model needs at Caussols; a summary",
 };
 
 /** Les nombres des textes. */
@@ -111,19 +112,19 @@ function sceneSign(ctx, b, u, d, T, fs) {
   label(ctx, T("rr-plane"), b.x + fs * 0.4, b.y + b.h * 0.08 + fs * 0.6, { size: fs * 0.6, col: AMBER, align: "left", weight: 800 });
 }
 
-// ---- 4. les 97 lignes de Schott : l'excès contre la longueur ----
+// ---- 4. les 639 lignes de Clarke et de Schott : l'excès contre la longueur ----
 function sceneZen(ctx, b, u, d, T, fs) {
-  const X0 = b.x + fs * 2.4, X1 = b.x + b.w - fs * 0.4, Y0 = b.y + b.h - fs * 1.6, Y1 = b.y + fs * 0.6, sMax = 130, eMax = 3600, AS = 206264.806;
+  const X0 = b.x + fs * 2.4, X1 = b.x + b.w - fs * 0.4, Y0 = b.y + b.h - fs * 1.6, Y1 = b.y + fs * 0.6, sMax = 300, eMax = 9000, AS = 206264.806;
   const X = (s) => X0 + s / sMax * (X1 - X0), Y = (e) => Y0 - e / eMax * (Y0 - Y1);
   ctx.strokeStyle = REEL_COL.faint; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X0, Y1); ctx.lineTo(X0, Y0); ctx.lineTo(X1, Y0); ctx.stroke();
   ctx.strokeStyle = AMBER; ctx.lineWidth = Math.max(2.5, fs * 0.14); ctx.beginPath(); ctx.moveTo(X0, Y0); ctx.lineTo(X1, Y0); ctx.stroke();
   label(ctx, T("rr-zero"), X1, Y0 - fs * 0.45, { size: fs * 0.5, col: AMBER, align: "right" });
-  const n = Math.round(ZEN_PAIRS.length * ease((u - 0.5) / (d * 0.55)));
-  for (let i = 0; i < n; i++) { const p = ZEN_PAIRS[i]; ctx.fillStyle = BLUE; ctx.beginPath(); ctx.arc(X(p[3]), Y(p[4]), Math.max(2.4, fs * 0.13), 0, 7); ctx.fill(); }
-  if (n === ZEN_PAIRS.length) { ctx.strokeStyle = TEAL; ctx.lineWidth = Math.max(2, fs * 0.1); ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(sMax), Y(sMax / 7323 * AS)); ctx.stroke();
+  const n = Math.round(ZEN_ALL.length * ease((u - 0.5) / (d * 0.55)));
+  for (let i = 0; i < n; i++) { const p = ZEN_ALL[i]; ctx.fillStyle = BLUE; ctx.beginPath(); ctx.arc(X(p[3]), Y(p[4]), Math.max(1.8, fs * 0.09), 0, 7); ctx.fill(); }
+  if (n === ZEN_ALL.length) { ctx.strokeStyle = TEAL; ctx.lineWidth = Math.max(2, fs * 0.1); ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(sMax), Y(sMax / 7323 * AS)); ctx.stroke();
     label(ctx, "R/(1 − k)", X(sMax * 0.8), Y(sMax * 0.8 / 7323 * AS) - fs * 0.7, { size: fs * 0.55, col: TEAL, weight: 700 }); }
-  for (const s of [0, 40, 80, 120]) label(ctx, String(s), X(s), Y0 + fs * 0.55, { size: fs * 0.45, col: REEL_COL.soft, weight: 500 });
-  for (const e of [0, 20, 40, 60]) label(ctx, `${e}′`, X0 - fs * 0.35, Y(e * 60), { size: fs * 0.45, col: REEL_COL.soft, align: "right", weight: 500 });
+  for (const s of [0, 100, 200, 300]) label(ctx, String(s), X(s), Y0 + fs * 0.55, { size: fs * 0.45, col: REEL_COL.soft, weight: 500 });
+  for (const e of [0, 50, 100, 150]) label(ctx, `${e}′`, X0 - fs * 0.35, Y(e * 60), { size: fs * 0.45, col: REEL_COL.soft, align: "right", weight: 500 });
   label(ctx, T("rr-km"), (X0 + X1) / 2, Y0 + fs * 1.2, { size: fs * 0.45, col: REEL_COL.soft, weight: 500 });
   label(ctx, T("rr-exc"), X0 + fs * 0.3, Y1, { size: fs * 0.45, col: REEL_COL.soft, align: "left", weight: 500 });
 }
@@ -218,7 +219,7 @@ function sceneEnd(ctx, b, u, d, T, fs) {
 
 export const REF_SCENES = [{ key: "bend", d: 6 }, { key: "sub", d: 7 }, { key: "sign", d: 7 }, { key: "zen", d: 7 }, { key: "hour", d: 6.5 }, { key: "igra", d: 6.5 }, { key: "laser", d: 7.5 }, { key: "caus", d: 7 }, { key: "end", d: 4.5, num: false }];
 export const REF_DRAW = { bend: sceneBend, sub: sceneSub, sign: sceneSign, zen: sceneZen, hour: sceneHour, igra: sceneIgra, laser: sceneLaser, caus: sceneCaus, end: sceneEnd };
-const REEL = makeReel({ scenes: REF_SCENES, draw: REF_DRAW, prefix: "rr", still: 6 + 7 + 7 + 5 });   // à l'arrêt : les 97 lignes, déjà tracées
+const REEL = makeReel({ scenes: REF_SCENES, draw: REF_DRAW, prefix: "rr", still: 6 + 7 + 7 + 5 });   // à l'arrêt : les 639 lignes, déjà tracées
 export const REF_REEL_T = REEL.total;
 export const drawRefReel = REEL.drawReel;
 export const REF_REEL_EN = EN;

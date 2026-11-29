@@ -80,7 +80,7 @@ func sphereStrip(R float64, n int) ([]*Tri, []Base) {
 		}
 		tris = append(tris, &tr)
 	}
-	return tris, []Base{{name(0, 0), name(0, 1), s}}
+	return tris, []Base{{A: name(0, 0), B: name(0, 1), L: s}}
 }
 
 func TestRadiusFromSyntheticSphere(t *testing.T) {

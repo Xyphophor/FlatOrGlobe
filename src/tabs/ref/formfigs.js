@@ -1,12 +1,9 @@
 // Schémas des formules de l'onglet ref (2026-10-01, revue de toute la page,
 // epic15/UC03). Montés par index.js après drawSymbols, avant renderTexIn.
 // Schématiques, tamponnés « not to scale » (règle 1).
-import { figFitBox, fbNum } from "../../core/fitbox.js";
-import { zenFit } from "./values.js";
 import { FIG, polar } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { r206Rows } from "./logic.js";
-import { ZEN_PAIRS, ZEN_HOURLY, ZEN_HOURLY_DAYS, ZEN_METEO } from "../../data/presets/ref-zenith.js";
 import { REF_IGRA, REF_IGRA_ST } from "../../data/presets/ref-igra.js";
 import { R206, R206_MARKS } from "../../data/presets/surv-recip.js";
 import { LAS, LAS_AIRS, lasK, lasEdgeDist, lasKNeed } from "./laser.js";
@@ -155,58 +152,6 @@ function figLayer(tr) {
 }
 
 
-// Les lignes réciproques de Schott (2026-10-28, epic34/UC02) : l'excès E = ζ₁ + ζ₂ − 180° contre la longueur s, une couleur
-// par région ; la droite du globe vue à travers l'air (s/7 323 km, le R/(1 − k) du site), celle sans air (s/6 371 km) et le
-// zéro du plan (au plus 0 : plan et lumière droite ou courbée vers le sol).
-const ZEN_COL = { Colorado: "#b45309", California: "#1d4ed8", Hamilton: "#0f766e" };
-function figZen(tr) {
-  const f = FIG.make({ w: 380, h: 342, alt: tr("fx-zen-alt", "The excess of the two zenith angles over 180 degrees against the length of the line, for 97 lines in Colorado and California: every point lies above zero and they rise with the distance, along the line of a sphere seen through the air; the flat model's zero runs along the bottom") });
-  const X0 = 50, X1 = 368, Y0 = 210, Y1 = 26, sMax = 130, eMax = 3600;
-  const x = (s) => X0 + s / sMax * (X1 - X0), y = (e) => Y0 - e / eMax * (Y0 - Y1);
-  for (const e of [0, 1200, 2400, 3600]) { f.dash(X0, y(e), X1, y(e), { c: "#e7e3da" }); f.note(X0 - 4, y(e) + 4, `${e / 60}′`, { anchor: "end", size: 9 }); }
-  for (const s of [0, 40, 80, 120]) f.note(x(s), Y0 + 13, String(s), { anchor: "middle", size: 9.5 });
-  const AS = 206264.806;
-  f.line(x(0), y(0), x(sMax), y(sMax / 6371 * AS), { c: C.soft, w: 1.2, dash: "4 3" });
-  f.line(x(0), y(0), x(sMax), y(sMax / 7323 * AS), { c: C.globe, w: 1.6 });
-  f.line(X0, y(0), X1, y(0), { c: C.flat, w: 2 });
-  for (const p of ZEN_PAIRS) f.dot(x(p[3]), y(p[4]), { r: 2.6, c: ZEN_COL[p[0]] || C.ink });
-  f.note(x(96), y(96 / 6371 * AS) - 8, tr("fx-zen-1", "sphere, no air"), { size: 9, c: C.soft, anchor: "end" });
-  f.note(x(124), y(124 / 7323 * AS) + 14, "R/(1−k)", { size: 9.5, c: C.globe, anchor: "end" });
-  f.note(X1, y(0) - 6, tr("fx-zen-2", "plane: at most 0"), { size: 9.5, c: C.flat, anchor: "end" });
-  f.note(X0 + 4, Y1 + 4, tr("fx-zen-3", "Colorado"), { size: 9.5, c: ZEN_COL.Colorado });
-  f.note(X0 + 64, Y1 + 4, tr("fx-zen-4", "California"), { size: 9.5, c: ZEN_COL.California });
-  f.note(X0 + 132, Y1 + 4, "Mt Hamilton", { size: 9.5, c: ZEN_COL.Hamilton });
-  f.note(X1, 250, tr("fx-zen-5", "length of the line s (km) · excess E = ζ₁ + ζ₂ − 180°"), { size: 9.5, anchor: "end" });
-  // l'encadré de l'ajustement (core/fitbox.js), sous le graphe : la droite par zéro donne R/(1 − k) ; pas de χ²/ν (aucune erreur
-  // de lecture par ligne à part de la compensation)
-  const Z = zenFit();
-  figFitBox(f, X1, 262, { R: Z.reff, r: Z.r, scatter: `${fbNum(Z.scatter)}″`, chi2nu: null, title: `${fbNum(ZEN_PAIRS.length)} ${tr("fx-zen-6", "lines")} · R/(1−k)`, col: C.globe, align: "right" });
-  axesStamp(f, tr, tr("fx-zen-st", "97 lines, Schott 1900"));
-  return f;
-}
-
-// Round Top – Jackson Butte, 1879 : k heure par heure (chaque paire simultanée, la moyenne), et le k prédit par les seules
-// températures moyennes des deux bouts (P ≈ 703 et 937 hPa, Δh = 2 459 m).
-export function zenPredicted(tRT, tJB) {
-  const K = (F) => (F - 32) / 1.8 + 273.15, T = (K(tRT) + K(tJB)) / 2, P = (703 + 937) / 2;
-  return 503 * P / (T * T) * (0.0342 + (K(tRT) - K(tJB)) / 2459);
-}
-function figZenHour(tr) {
-  const f = FIG.make({ w: 380, h: 240, alt: tr("fx-zenh-alt", "The refraction coefficient k on the 72-kilometre line from Round Top to Jackson Butte, hour by hour over fourteen days in 1879: about 0.145 at night, falling to 0.113 between noon and four in the afternoon and rising again at dusk. The value predicted from the temperatures at the two ends stays near 0.14 all day") });
-  const X0 = 46, X1 = 368, Y0 = 196, Y1 = 26, k0 = 0.095, k1 = 0.17;
-  const x = (h) => X0 + (h - 1) / 23 * (X1 - X0), y = (k) => Y0 - (k - k0) / (k1 - k0) * (Y0 - Y1);
-  for (const k of [0.10, 0.12, 0.14, 0.16]) { f.dash(X0, y(k), X1, y(k), { c: "#e7e3da" }); f.note(X0 - 4, y(k) + 4, k.toFixed(2), { anchor: "end", size: 9 }); }
-  for (const h of [1, 6, 12, 18, 24]) f.note(x(h), Y0 + 13, h === 12 ? tr("fx-zenh-noon", "noon") : `${h} h`, { anchor: "middle", size: 9.5 });
-  for (const d of ZEN_HOURLY_DAYS) f.dot(x(d[1]), y(d[2]), { r: 1.8, c: "#93b4f0" });
-  f.path(ZEN_HOURLY.map((h, i) => `${i ? "L" : "M"}${x(h[0]).toFixed(1)} ${y(h[2]).toFixed(1)}`).join(""), { c: C.globe, w: 2.2 });
-  f.path(ZEN_METEO.map((m, i) => `${i ? "L" : "M"}${x(m[0]).toFixed(1)} ${y(zenPredicted(m[1], m[2])).toFixed(1)}`).join(""), { c: C.ink, w: 1.4, dash: "5 3" });
-  f.note(X0 + 4, Y1 + 4, tr("fx-zenh-1", "measured: each dot a simultaneous pair, line the mean"), { size: 9.5, c: C.globe });
-  f.note(X0 + 4, Y1 + 18, tr("fx-zenh-2", "dashed: predicted from the two ends' air"), { size: 9.5 });
-  f.note(X1, 232, tr("fx-zenh-3", "local hour · Round Top–Jackson Butte, 72.4 km, 1879"), { size: 9.5, anchor: "end" });
-  axesStamp(f, tr, tr("fx-zenh-st", "k axis from 0.095"));
-  return f;
-}
-
 // Les radiosondages de 2026 (IGRA 2) : la fréquence de chaque k dans la couche basse, de jour et de nuit (cases de 0,05 de
 // k = −1 à +2, la première et la dernière ramassent le reste) ; en bas, la médiane des stations par bande de latitude.
 function figIgra(tr) {
@@ -289,5 +234,5 @@ function figLasK(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { refFxRay: figRay, refFxLayer: figLayer, refFxRecip: figRecip, refFigR206: figR206, refFigR206Setup: figR206Setup, refFxZen: figZen, refFigZenHour: figZenHour, refFigIgra: figIgra, refFxLaser: figLaser, refFxLasK: figLasK };
+export const FORMULA_FIGS = { refFxRay: figRay, refFxLayer: figLayer, refFxRecip: figRecip, refFigR206: figR206, refFigR206Setup: figR206Setup, refFigIgra: figIgra, refFxLaser: figLaser, refFxLasK: figLasK };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "ref"); }

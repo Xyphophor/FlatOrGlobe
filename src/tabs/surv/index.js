@@ -2,7 +2,8 @@
 // src/data/prose/surv.js, legacy L12667-13105) ; rendu porté VERBATIM du
 // legacy (surv-legacy.js : coupe de nivellement à six scènes, tables,
 // expérience 7, table des angles zénithaux, rayon depuis 32 couples en
-// boîte à moustaches FIG). Le triangle d'excès sphérique est le drawSurvTri
+// boîte à moustaches FIG ; depuis le 2026-11-29, 646 paires avec les lignes de
+// Schott et Clarke de la section sv-hsp4, src/tabs/surv/zenith.js). Le triangle d'excès sphérique est le drawSurvTri
 // 2.5D du legacy (orbite + rotation), partout : la scène Three.js de l'epic03
 // (src/render3d/scene-surv.js) est retirée le 2026-10-28, la carte exportée et
 // sa vidéo pré-rendue (calculées sans WebGL) montraient un autre globe que la page.
@@ -14,7 +15,8 @@ import { getProseDict } from "../../core/i18n.js";
 import { drawSymbols } from "../../core/symbols.js";
 import { drawFormulaFigs } from "./formfigs.js";
 import { fillRapp } from "./recip.js";
-import { fillTri, initTriMaps, drawTriGlobe, drawTriFlat } from "./excess.js";
+import { zenValues } from "./zenith.js";
+import { fillTri, initTriMaps, drawTriGlobe, drawTriFlat, fillRed, redValues, latValues } from "./excess.js";
 import { fillPresetSelect, $ } from "../../core/legacy-helpers.js";
 import { magOrbitInit } from "../mag/shared.js";
 import { makeT } from "../../core/i18n.js";
@@ -68,6 +70,10 @@ export default {
     // 2026-10-28 : onze cents triangles de Schott (SP 4 et SP 7), la courbure par leurs sommes d'angles
     this._tr = (k, fb) => { const v = this._t(k); return v && v !== k ? v : fb; };
     fillTri(container, this._tr, lang);
+    // 2026-11-29 : les lignes réciproques de Schott et Clarke (section sv-hsp4, venue de l'onglet ref) : valeurs des span.cv
+    const zv = { ...zenValues(lang), ...redValues(lang), ...latValues(lang) };   // + la réduction au niveau de la mer des bases (2026-11-29)
+    fillRed(container, lang);
+    container.querySelectorAll("span.cv[data-v]").forEach((sp) => { const v = zv[sp.dataset.v]; if (v != null) sp.textContent = v; });
     initTriMaps(this._tr);
     for (const d of container.querySelectorAll("details.fold")) d.addEventListener("toggle", () => this.render());
     drawSymbols(KEY);

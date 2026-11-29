@@ -1,11 +1,13 @@
 // Schémas des formules de l'onglet surv (2026-10-01, revue de toute la page,
 // epic15/UC04 : les méthodes pour refaire). Montés par index.js après
 // drawSymbols, avant renderTexIn. Schématiques, tamponnés.
+import { figFlagBox } from "../../core/rflags.js";
 import { FIG, polar } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { mcdRows, kozRows } from "./logic.js";
 import { MCD, KOZ, BALDY_H_FT, FT } from "../../data/presets/surv-recip.js";
-import { figFxTri, figTriData } from "./excess.js";
+import { figFxTri, figTriData, figRedData, figLat, figLatData } from "./excess.js";
+import { ZEN_FIGS } from "./zenith.js";
 
 const C = FIG.C;
 
@@ -74,9 +76,10 @@ function figRappData(tr) {
   f.note(lx(60), ly(400), tr("fx-rappd-2", "total station, 1.5 m above the ground"), { c: C.ground, size: 9.5 });
   f.note(X1, Y1 - 6, tr("fx-rappd-3", "plane: ∞, off the top"), { c: C.flat, size: 9.5, anchor: "end" });
   f.note(4, 244, tr("fx-rappd-4", "apparent radius s/ε (thousand km) against line length"), { size: 9.5 });
+  figFlagBox(f, 6, 252, { flags: "surv/sv-h2rapp" });   // où le rayon pourrait entrer (2026-11-29)
   axesStamp(f, tr, tr("fx-rappd-st", "log length"));
   return f;
 }
 
-export const FORMULA_FIGS = { survFxArcs: figArcs, svFxRapp: figRapp, svFigRapp: figRappData, svFxTri: figFxTri, svFigTri: figTriData };
+export const FORMULA_FIGS = { survFxArcs: figArcs, svFxRapp: figRapp, svFigRapp: figRappData, svFxTri: figFxTri, svFigTri: figTriData, svFigRed: figRedData, svFigLat: figLat, svFigLatData: figLatData, ...ZEN_FIGS };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "surv"); }

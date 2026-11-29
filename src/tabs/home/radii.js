@@ -53,8 +53,10 @@ export const RADIUS_SOURCES = [
     return { n: r.n, q1: r.q1, med: r.med, q3: r.q3, min: r.min, max: r.max, stat: r.stat, alts: r.alts };
   } },
   { tab: "surv", key: "surv", purity: "check", enters: "enters-surv-red", load: async () => {
-    const [m, p] = await Promise.all([import("../surv/logic.js"), import("../../data/presets/surv.js")]);
-    const r = m.radiiFromPairs(p.SV_TRI, p.SV_ZEN), raw = quart(r.raw).med;
+    // 2026-11-29 : les sept lignes NGS et toutes les lignes réciproques de Schott et Clarke (646 paires ; les 25 lignes de
+    // Bislin sont parmi celles de Schott), au lieu des 32 paires du legacy
+    const [m, p, z] = await Promise.all([import("../surv/logic.js"), import("../../data/presets/surv.js"), import("../surv/zenith.js")]);
+    const r = m.radiiFromLines(p.SV_ZEN, z.ZEN_ALL), raw = quart(r.raw).med;
     // k : 0,13 (le standard du site) contre 0,084 et 0,115, les bornes que ces mêmes paires donnent (texte de l'onglet)
     return { ...quart(r.corrected), stat: statSE(r.corrected), alts: [0.084, 0.115].map((k) => ({ k: `k${k}`, R: raw * (1 - k) })) };
   } },
@@ -65,7 +67,8 @@ export const RADIUS_SOURCES = [
   { tab: "surv", key: "surv-tri", purity: "pure", load: async () => {
     const X = (await import("../../data/presets/surv-excess.js")).SURV_EXCESS, f = X.fit;
     return { n: f.n, med: f.R, q1: f.q[1], q3: f.q[2], min: f.q[0], max: f.q[3], stat: (f.hi - f.lo) / 2,
-      alts: [{ k: "bias", R: f.Rbias }, { k: "printed", R: X.Rprinted }] };
+      // 2026-11-29 : + les bases telles que mesurées au sol, leur réduction au niveau de la mer défaite (le seul endroit où un rayon entre)
+      alts: [{ k: "bias", R: f.Rbias }, { k: "printed", R: X.Rprinted }, { k: "unreduced", R: X.unreduced.R }] };
   } },
   { tab: "ct", key: "ct", purity: "check", enters: "enters-ct-crest", load: async () => {
     const m = await import("../ct/logic.js");

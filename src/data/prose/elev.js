@@ -427,7 +427,7 @@ export const PROSE = [
    {
     "t": "notes",
     "k": "elev-recip-sp4",
-    "html": "<b>Surveyors ran this test on whole networks.</b> Between 1859 and 1895 the US Coast and Geodetic Survey read both zenith angles of 97 lines in Colorado and California, from 12 to 126 km long: every sum is above 180°, by 6′ to 56′, and the excess grows with the length of the line, as d/R does. The lines, and what they give for refraction, are in the <a data-xref=\"ref\" data-sec=\"rf-hsp4\" href=\"#tab-ref/rf-hsp4\">refraction tab</a>."
+    "html": "<b>Surveyors ran this test on whole networks.</b> Between 1859 and 1895 the US Coast and Geodetic Survey read both zenith angles of 204 lines across the western states, from 10 to 294 km long, and the Ordnance Survey printed 435 more for Great Britain: every one of the 639 sums is above 180°, by up to 2.4°, and the excess grows with the length of the line, as d/R does. The lines, and what they give for refraction, are in the <a data-xref=\"surv\" data-sec=\"sv-hsp4\" href=\"#tab-surv/sv-hsp4\">surveying tab</a>."
    },
    {
     "t": "raw",

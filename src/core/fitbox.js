@@ -4,6 +4,7 @@
 // l'ajustement (règle de l'onglet courbure). Deux versions : canvas (drawFitBox) et figure SVG FIG (figFitBox).
 // Textes : src/i18n/<langue>/fitbox.json.
 import { makeT } from "./i18n.js";
+import { rfMarks, rfBoxCol, drawMarks, figMarks, marksWidth } from "./rflags.js";
 
 const lang0 = () => (typeof document !== "undefined" && document.documentElement.lang) || "en";
 const T = () => { const t = makeT(lang0(), "fitbox"); return (k, fb) => { const v = t(k); return v && v !== k ? v : fb; }; };
@@ -20,6 +21,9 @@ export const fbNum = (x, d = 0) => (x == null ? "—" : !isFinite(x) ? "∞" : x
  *   o.R : texte du rayon déjà formé (« 6 513 km ») ou nombre (km) ; o.range : texte de la marge (facultatif) ;
  *   o.r : corrélation, ou "na" quand le rayon ne sort pas d'une droite (sphère ajustée, maillage) ; o.scatter : texte de la dispersion avec son unité (« 26 min ») ; o.chi2nu : nombre ou null ;
  *   o.title : facultatif (« 90 routes »).
+ *   o.flags : clé "<onglet>/<section>" de src/data/radius-flags.js (2026-11-29) : ajoute, sous les quatre lignes, les trois
+ *   drapeaux « où le rayon pourrait entrer » en symboles (k réfraction, d distances, m autres entrées ; ○ ◐ ●, core/rflags.js),
+ *   et l'encadré passe en vert si un drapeau bascule (une validation).
  */
 export function fitBoxLines(o) {
   const tr = T();
@@ -33,11 +37,14 @@ export function fitBoxLines(o) {
       `${tr("fb-scat", "scatter")} ${o.scatter ?? "—"}`,
       `χ²/ν = ${o.chi2nu == null ? "—" : fbNum(o.chi2nu, o.chi2nu >= 100 ? 0 : 2)}`,   // « — » : aucune erreur de lecture connue (le texte de la page le dit)
     ].filter(Boolean),
+    flags: o.flags ? rfMarks(o.flags, lang0()) : [],
   };
 }
+// hauteur des drapeaux : un intervalle, le titre, une ligne par drapeau
+const flagH = (L, size) => (L.flags.length ? size * 1.5 : 0);
 
 /** La hauteur de l'encadré canvas (pour réserver sa place avant de le dessiner). */
-export function fitBoxHeight(o) { const L = fitBoxLines(o), size = o.size ?? 11; return size * 0.6 * 1.6 + (L.title ? size * 1.3 : 0) + size * 1.45 * 1.15 + L.small.length * size * 1.3; }
+export function fitBoxHeight(o) { const L = fitBoxLines(o), size = o.size ?? 11; return size * 0.6 * 1.6 + (L.title ? size * 1.3 : 0) + size * 1.45 * 1.15 + L.small.length * size * 1.3 + flagH(L, size); }
 
 function rounded(ctx, x, y, w, h, r) {
   const P = Math.PI;   // arc seulement : l'enregistreur des vidéos ne connaît pas arcTo
@@ -50,14 +57,15 @@ function rounded(ctx, x, y, w, h, r) {
  * du petit texte (11 par défaut) ; o.maxW : largeur maximale. Renvoie { w, h }.
  */
 export function drawFitBox(ctx, x, y, o) {
-  const L = fitBoxLines(o), size = o.size ?? 11, big = size * 1.45, pad = size * 0.6, col = o.col ?? "#1d4ed8";
+  const L = fitBoxLines(o), size = o.size ?? 11, big = size * 1.45, pad = size * 0.6, col = rfBoxCol(o.flags, o.col ?? "#1d4ed8");
   const font = (s, b) => `${b ? "700 " : ""}${s}px system-ui, sans-serif`;
   let w = 0;
   ctx.font = font(big, true); w = Math.max(w, ctx.measureText(L.big).width);
   ctx.font = font(size, false); for (const s of L.small) w = Math.max(w, ctx.measureText(s).width);
+  w = Math.max(w, marksWidth(L.flags.length, size));
   if (L.title) { ctx.font = font(size, true); w = Math.max(w, ctx.measureText(L.title).width); }
   w = Math.min(o.maxW ?? Infinity, w + 2 * pad);
-  const h = pad * 1.6 + (L.title ? size * 1.3 : 0) + big * 1.15 + L.small.length * size * 1.3;
+  const h = pad * 1.6 + (L.title ? size * 1.3 : 0) + big * 1.15 + L.small.length * size * 1.3 + flagH(L, size);
   const x0 = o.align === "right" ? x - w : x;
   if (o.valign === "bottom") y -= h;   // (x, y) = coin bas
   ctx.save();
@@ -69,16 +77,17 @@ export function drawFitBox(ctx, x, y, o) {
   yy += big; ctx.font = font(big, true); ctx.fillText(L.big, x0 + pad, yy, w - 2 * pad);
   ctx.font = font(size, false);
   for (const s of L.small) { yy += size * 1.3; ctx.fillText(s, x0 + pad, yy, w - 2 * pad); }
+  if (L.flags.length) { yy += size * 1.5; drawMarks(ctx, x0 + pad, yy, L.flags, size, col); }
   ctx.restore();
   return { w, h };
 }
 
 /** L'encadré dans une figure FIG (SVG). (x, y) : coin haut gauche (ou haut droit, o.align = "right"). Largeur estimée. */
 export function figFitBox(f, x, y, o) {
-  const L = fitBoxLines(o), size = o.size ?? 9.5, big = size * 1.4, pad = size * 0.6, col = o.col ?? "#1d4ed8";
+  const L = fitBoxLines(o), size = o.size ?? 9.5, big = size * 1.4, pad = size * 0.6, col = rfBoxCol(o.flags, o.col ?? "#1d4ed8");
   const est = (s, k) => s.length * k * 0.56;
-  const w = Math.max(est(L.big, big), ...L.small.map((s) => est(s, size)), L.title ? est(L.title, size) : 0) + 2 * pad;
-  const h = pad * 1.6 + (L.title ? size * 1.3 : 0) + big * 1.15 + L.small.length * size * 1.3;
+  const w = Math.max(est(L.big, big), ...L.small.map((s) => est(s, size)), marksWidth(L.flags.length, size), L.title ? est(L.title, size) : 0) + 2 * pad;
+  const h = pad * 1.6 + (L.title ? size * 1.3 : 0) + big * 1.15 + L.small.length * size * 1.3 + flagH(L, size);
   const x0 = o.align === "right" ? x - w : x, r = Math.min(7, h / 4);
   if (o.valign === "bottom") y -= h;
   f.path(`M${x0 + r} ${y}H${x0 + w - r}A${r} ${r} 0 0 1 ${x0 + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x0 + w - r} ${y + h}H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x0 + r} ${y}Z`,
@@ -87,5 +96,7 @@ export function figFitBox(f, x, y, o) {
   if (L.title) { yy += size; f.note(x0 + pad, yy, L.title, { size, c: col }); yy += size * 0.3; }
   yy += big; f.note(x0 + pad, yy, L.big, { size: big, c: col });
   for (const s of L.small) { yy += size * 1.3; f.note(x0 + pad, yy, s, { size, c: col }); }
+  if (L.flags.length) { yy += size * 1.5; figMarks(f, x0 + pad, yy, L.flags, size, col); }
+  f.grow?.(y + h + 4);
   return { w, h };
 }

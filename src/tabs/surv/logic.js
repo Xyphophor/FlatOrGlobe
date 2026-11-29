@@ -51,6 +51,18 @@ export function radiiFromPairs(SV_TRI, SV_ZEN) {
   return { raw, corrected: raw.map((x) => (1 - SURV_K) * x) };
 }
 
+/**
+ * 2026-11-29 (propriétaire : ajouter les lignes réciproques aux 32 paires) : les paires de la section du rayon sont les sept
+ * lignes NGS de 1977 et toutes les lignes de Schott et Clarke de la section sv-hsp4 ([région, de, vers, s km, E ″, …],
+ * ZEN_ALL de zenith.js). Les vingt-cinq lignes de 1900 transcrites par Bislin (SV_TRI) sont parmi celles de Schott : elles
+ * n'entrent plus deux fois. Même calcul : s/E, puis × (1 − 0,13).
+ */
+export function radiiFromLines(SV_ZEN, lines) {
+  const raw = SV_ZEN.map((o) => o.d / 1000 / RAD(dms(o.z1) + dms(o.z2) - 180));
+  for (const p of lines) raw.push(p[3] / RAD(p[4] / 3600));
+  return { raw, corrected: raw.map((x) => (1 - SURV_K) * x) };
+}
+
 /** Statistiques de boîte à moustaches (ctStats du legacy). */
 export function stats(values) {
   const v = values.slice().sort((a, b) => a - b), n = v.length;

@@ -18,6 +18,18 @@ func TestTranscription(t *testing.T) {
 	if len(r.Pairs) < 90 {
 		t.Fatalf("%d pairs", len(r.Pairs))
 	}
+	st := r.Stats
+	if len(r.GB) < 430 || st.Table != 112 || st.TableFound != 112 || st.TableWithin < 109 || st.TableMaxDiff > 1.5 {
+		t.Fatalf("Clarke: %d lines, checks %+v", len(r.GB), st)
+	}
+	if st.Failed*50 > st.Checked {
+		t.Errorf("%d of %d reductions disagree", st.Failed, st.Checked)
+	}
+	for _, p := range r.GB {
+		if p.E <= 0 {
+			t.Errorf("%s - %s: sum excess %v″", p.A, p.B, p.E)
+		}
+	}
 	for _, p := range r.Pairs {
 		if p.E <= 0 {
 			t.Errorf("%s - %s: sum excess %v″", p.A, p.B, p.E)

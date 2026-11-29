@@ -78,7 +78,7 @@ export function mountGpsRaw(root, tr) {
     // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : une sphère ajustée, pas une droite ; la dispersion est le rms
     // r : la hauteur de chaque station au-dessus du meilleur plan contre celle que la sphère ajustée prédit (la flèche)
     const rB = heightCorr(GPS_RAW.stations.map((s) => s.xyz), E.c, E.R);
-    const B = drawFitBox(ctx, 8, ty, { R: `${num(E.R / 1000)} km`, range: `± ${num(E.seR / 1000, 1)} km`, r: rB, rOf: tr("gr-rof", "height, sphere"), scatter: `${num(E.rms / 1000, 1)} km rms`, chi2nu: null,
+    const B = drawFitBox(ctx, 8, ty, { flags: "gps/gps-raw-h2", R: `${num(E.R / 1000)} km`, range: `± ${num(E.seR / 1000, 1)} km`, r: rB, rOf: tr("gr-rof", "height, sphere"), scatter: `${num(E.rms / 1000, 1)} km rms`, chi2nu: null,
       title: tr("gr-sph2", "sphere through the stations"), col: globe, size: W < 480 ? 9.5 : 10.5, maxW: tw });
     const th = Math.max(50, B.h);
     const tile = (x, big, small, col) => { ctx.fillStyle = "#f3f5f7"; ctx.fillRect(x, ty, tw, th); label(ctx, big, x + 8, ty + 18, { col, font: "600 16px system-ui, sans-serif" }); wrapLabel(ctx, small, x + 8, ty + 34, tw - 12, { col: SOFT, font: FONT, lh: 11 }); };

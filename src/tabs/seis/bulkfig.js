@@ -203,7 +203,7 @@ export function drawBulkRadius(host, t) {
   f.note(4, trueLabelY, t("sq-radius-axis", "radius (thousand km)"));
   // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : toutes les arrivées, r des temps contre Δ/v, dispersion autour de
   // la droite par zéro ; pas de χ²/ν, les pointés LR de l'ISC n'ont pas d'erreur publiée
-  if (R.fit) figFitBox(f, 376, trueLabelY + 14, { R: R.all.med, r: R.fit.r, scatter: `${fbNum(R.fit.scat, 1)} min`, chi2nu: null,
+  if (R.fit) figFitBox(f, 376, trueLabelY + 14, { flags: "seis/sq-h8", R: R.all.med, r: R.fit.r, scatter: `${fbNum(R.fit.scat, 1)} min`, chi2nu: null,
     title: t("rb-r-n", "{n} arrivals, {q} earthquakes", { n: fbNum(R.all.n), q: R.quakes }), col: C.ink, align: "right" });
   f.notToScale(t("rb-r-stamp", "{q} earthquakes 2000–2023, outliers not drawn", { q: R.quakes }));
   f.mountIn(host);

@@ -91,7 +91,8 @@ export default {
       }
     }
     this._fillTables();
-    // les lignes réciproques de Schott (2026-10-28) : valeurs des span.cv de la section rf-hsp4
+    // valeurs des span.cv : radiosondages, laser, air ; le k de nuit et d’après-midi de Round Top – Jackson Butte vient de
+    // la section des lignes réciproques, passée dans l’onglet surv le 2026-11-29 (src/tabs/surv/zenith.js)
     const zv = { ...zenValues(lang), ...lasValues(lang), ...airValues(lang) };
     container.querySelectorAll("span.cv[data-v]").forEach((sp) => { const v = zv[sp.dataset.v]; if (v != null) sp.textContent = v; });
     drawSymbols(KEY);

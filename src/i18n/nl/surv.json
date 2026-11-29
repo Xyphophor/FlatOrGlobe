@@ -44,7 +44,7 @@
   "sv-th-planek": "k van het vlak",
   "sv-th-planedt": "dT/dh van het vlak",
   "sv-fig-radius-axis": "straal, duizenden km",
-  "sv-read-pairs": "{n} wederkerige paren, van 18 tot 157 km",
+  "sv-read-pairs": "{n} wederkerige paren, van {a} tot {b} km",
   "sv-read-uncorrected": "ongecorrigeerd <b>{v} km</b> · +{pc} %",
   "sv-read-k": "bij k = 0,13 <b>{v} km</b> · {pc} %",
   "sv-read-infinity": "een vlak vereist oneindig",

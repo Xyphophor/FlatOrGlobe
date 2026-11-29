@@ -33,7 +33,7 @@
   "enters-seis-v": "les vitesses des ondes ont été établies avec des distances mesurées sur le globe.",
   "enters-surv-lvl": "cas documentés comparés à d²/8R.",
   "enters-surv-tri": "excès sphérique comparé à la prédiction du globe.",
-  "enters-surv-red": "les côtés de la triangulation de 1900 ont été réduits au niveau de la mer sur le sphéroïde, et le rayon corrigé utilise k = 0,13, un coefficient mesuré avec le rayon connu. Les distances EDM de 1977 sont des distances inclinées brutes ; sans k, elles donnent la section mesurée qui suit.",
+  "enters-surv-red": "les côtés des anciennes triangulations (États-Unis 1859-1895, Grande-Bretagne 1858) ont été réduits au niveau de la mer, et le rayon corrigé utilise k = 0,13, un coefficient mesuré avec le rayon connu. Les distances EDM de 1977 sont des distances inclinées brutes ; sans k, elles donnent la section mesurée qui suit.",
   "enters-sun-alm": "hauteurs à midi tirées d'un almanach calculé pour des positions sur le globe.",
   "enters-seis-mesh": "ce qui change l'unité du maillage en kilomètres est la vitesse de la loi, établie avec des distances mesurées sur le globe ; et les lectures gardées sont celles que l'ISC nomme « P » (comparées à une table de temps construite sur une Terre sphérique), à 25–95° de notre propre relocalisation, un choix fait avec un ajustement du globe. Les temps seuls donnent la forme ; c'est ici que la taille entre.",
   "enters-seis-label": "ni rayon ni table de temps dans les ajustements, mais les lectures utilisées sont celles que l'ISC nomme « P », un nom qu'il donne en comparant chaque arrivée à une table de temps construite sur une Terre sphérique. Une contre-épreuve sans étiquette (la première arrivée signalée à chaque station) donne le même verdict.",

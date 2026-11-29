@@ -8,6 +8,8 @@ A navigation receiver counts the carrier cycles of every satellite it hears; the
 
 ## What one day of satellite Doppler gives [evidence: measurement]
 
+Where the radius could enter: refraction: corrected, no R in it. Corrected with no radius: the two-frequency combination removes the ionosphere, and one zenith delay of the lower air per station is fitted on the Doppler itself. distances: none used. None: the receivers start on a flat map and their positions are solved. inputs: local corrections only. The carrier phase counted by each receiver. The satellites start from their broadcast orbits, the one globe-made input, and the answer is checked not to depend on that start. No flag flips: measurement.
+
 **Every number in the second column comes from the measured speeds, clocks and carrier frequencies alone, with the receivers started on a flat map. The third column is for comparison only and was never used[8][9]. How each is obtained is explained in the next sections.**
 
 | Quantity | From the Doppler alone | Accepted value | Difference |
@@ -91,6 +93,8 @@ r is a satellite's position from the centre of attraction, p a receiver's, turne
 **The result.** The speeds are reproduced to 2.6 mm/s rms over 467,192 points, out of a signal of hundreds of m/s. The Earth's GM comes out at 3.986016 × 10¹⁴ m³/s², +2.8 ppm from the value adopted by the IERS, 3.986004418 × 10¹⁴[8]; the rotation at Ω = 7.292116 × 10⁻⁵ rad/s, one turn in 23 h 56 min 4.09 s, +71 ppb from the IERS value 7.292115 × 10⁻⁵[8]. The formal uncertainties are ±542 parts per billion on GM and ±17 on Ω; they assume independent errors. GM departs from the adopted value by 5 of them and Ω by 4: more than the formal uncertainties allow, a measure of what one day and the truncated forces leave out (see Limits). The receivers end 29 m from the positions in their files (median), positions this fit never read.
 
 ## The receivers sit on a ball, flattened at the poles [evidence: measurement]
+
+Where the radius could enter: refraction: corrected, no R in it. Corrected with no radius: ionosphere-free combination, the lower air's delay fitted on the data. distances: none used. None: each receiver's distance from the centre is what the fit returns. inputs: local corrections only. Carrier phases only; the broadcast orbits serve as a start, and other starts give the same answer. No flag flips: measurement.
 
 **Every receiver ends between 6,357.6 and 6,380.6 km from the point the satellites orbit.** The nearest are in Antarctica and the Arctic, the farthest near the equator and on the high plateaus of the Andes and of Ethiopia. Laid on an ellipse, the distances give an equatorial radius of 6,378.8 km and a flattening of 1/291[9]; what is left, 0.70 km rms, is mostly the receivers' heights above sea level. The best plane through the same receivers misses them by 3,417 km rms.
 

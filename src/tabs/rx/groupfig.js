@@ -77,7 +77,7 @@ export function mountGpsGroup(root, tr) {
     const { globe, flat } = colors(cv), { parts, G, B } = state, wide = W > 560;
     ctx.fillStyle = "#fdfdfc"; ctx.fillRect(0, 0, W, H);
     const tiles = [
-      [null, null, globe, { R: `${num(G.R / 1000, 1)} km`, range: `± ${num(G.sigmaR / 1000, 1)} km`, r: heightCorr(state.parts.map((p) => p.x), G.c, G.R), rOf: tr("gq-rof", "height, sphere"), scatter: `${num(G.rms / 1000, 2)} km rms`, chi2nu: null, title: `${tr("gq-t1", "sphere through the group alone")} (${num(G.n)})` }],
+      [null, null, globe, { flags: "rx/rx-h2-b", R: `${num(G.R / 1000, 1)} km`, range: `± ${num(G.sigmaR / 1000, 1)} km`, r: heightCorr(state.parts.map((p) => p.x), G.c, G.R), rOf: tr("gq-rof", "height, sphere"), scatter: `${num(G.rms / 1000, 2)} km rms`, chi2nu: null, title: `${tr("gq-t1", "sphere through the group alone")} (${num(G.n)})` }],
       [`${num(G.planeRms / 1000, 1)} km rms`, tr("gq-t2", "left by the best plane through the same points"), flat],
       [`${num(G.spanKm)} km`, `${tr("gq-t3", "largest distance in the group; bulge of the sphere over it")} ${num(G.sagKm)} km`, globe],
     ];

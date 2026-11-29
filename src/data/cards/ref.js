@@ -10,7 +10,6 @@ export const SOURCES = {
   igra: "NOAA NCEI, Integrated Global Radiosonde Archive (IGRA v2).",
   kozlowski: "J. Kozlowski, \"One mile level line\" (2016), jessekozlowski.wordpress.com: Route 206 mile posts 27-28, New Jersey; GNSS marks (NAD83, CORS NJTW and NJGC) and reciprocal zenith angles; 2016 and 2018 sessions from his \"Zenith Angle Projects\" table.",
   osm: "Map data © OpenStreetMap contributors, ODbL (openstreetmap.org/copyright).",
-  schott: "C. A. Schott, The Transcontinental Triangulation and the American Arc of the Parallel, U.S. Coast and Geodetic Survey Special Publication No. 4 (1900): reciprocal zenith distances, Colorado, California, Round Top–Jackson Butte 1879.",
   mirages: "A. T. Young, An Introduction to Mirages (San Diego State University).",
   lehn: "W. H. Lehn, \"Atmospheric refraction and lake monsters\", Science 205 (1979) 183–185.",
   era5: "Copernicus Climate Change Service, ERA5 hourly data (13 June 2026, Caussols and the sea below); Météo-France AROME.",
@@ -36,8 +35,6 @@ export const CARDS = [
   // et de formules qui n'en avaient pas, puis la section laser
   { id: "layer", figs: ["refFxLayer"], fx: ["x:rf-gloss-nu"], fxFigs: false, src: ["mirages", "lehn"] },
   { id: "caus", figs: ["rfCausAir"], fx: ["rf-caus-fx"], src: ["young", "ams", "era5"], values: refValueLookup },
-  { id: "zen", figs: ["refFxZen"], fx: ["rf-fx-sp4"], fxFigs: false, src: ["schott"], values: refValueLookup },
-  { id: "zenhour", figs: ["refFigZenHour"], src: ["schott"], values: refValueLookup },
   { id: "igra", figs: ["refFigIgra"], src: ["igra"], values: refValueLookup },
   { id: "beam", figs: ["refFxLaser"], fx: ["rf-las-fx1"], fxFigs: false, src: ["fews"], values: refValueLookup },
   { id: "laser", figs: ["refLaserCanvas"], fx: ["rf-las-fx2"], src: ["slides", "brighton"], values: refValueLookup },

@@ -131,7 +131,7 @@ function readLines(s, T) {
     out.push([`${T("amr-tas")}: ${num(r.v)} km/h → R = ${num(R * r.v)} km`, REEL_COL.ink, true]);
     out.push([`${T("amr-sphere")} ${mn(SP.stress)} · ${T("amr-R")} ${num(R, 2)} ${T("amr-units")}`, TEAL, false]);
     // l'encadré de l'ajustement : une forme ajustée, pas une droite ; dispersion = rms des temps
-    out.fitBox = { R: R * r.v, r: "na", scatter: `${mn(SP.stress)} rms`, chi2nu: null, title: `${num(LINES.length)} ${T("amr-routes")}`, col: TEAL };
+    out.fitBox = { flags: "avia/avia-h2m", R: R * r.v, r: "na", scatter: `${mn(SP.stress)} rms`, chi2nu: null, title: `${num(LINES.length)} ${T("amr-routes")}`, col: TEAL };
   }
   if (r.err != null) {
     out.push([`${T("amr-err")}: ${num(ERR.rms, 1)}° rms (${NFIX})`, RED, true]);

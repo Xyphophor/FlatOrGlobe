@@ -33,7 +33,7 @@
   "enters-seis-v": "the wave speeds were established with distances measured on the globe.",
   "enters-surv-lvl": "documented cases compared with d²/8R.",
   "enters-surv-tri": "the spherical excess compared with the globe's prediction.",
-  "enters-surv-red": "the 1900 triangulation sides were reduced to sea level on the spheroid, and the corrected radius uses k = 0.13, a coefficient measured with the radius known. The 1977 EDM distances are raw slope distances; without k they give the measured section below.",
+  "enters-surv-red": "the sides of the old triangulations (US 1859–1895, Britain 1858) were reduced to sea level, and the corrected radius uses k = 0.13, a coefficient measured with the radius known. The 1977 EDM distances are raw slope distances; without k they give the measured section below.",
   "enters-sun-alm": "noon altitudes from an almanac computed for positions on the globe.",
   "enters-seis-mesh": "what turns the mesh's unit into kilometres is the speed of the law, established with distances measured on the globe; and the readings kept are those the ISC names \"P\" (compared with a travel-time table built on a spherical Earth), 25–95° from our own relocation, a selection made with a globe fit. The times alone give the shape; this is where the size enters.",
   "enters-seis-label": "no radius and no travel-time table in the fits, but the readings used are those the ISC names \"P\", a name it gives by comparing each arrival with a travel-time table built on a spherical Earth. A label-free check (the first reported arrival at each station) gives the same verdict.",

@@ -285,7 +285,7 @@ export const PROSE = [
  },
  {
   "t": "notes",
-  "html": "<b>Every reciprocal pair returns a radius, so ask all of them at once.</b> The relation needs no extra assumption: ζ₁ + ζ₂ − 180° = (1 − k)·d/R. Divide the distance by the excess and you have the <em>apparent</em> radius, the one an instrument reads before any correction; multiply by 1 − k and you have the geometric one. Thirty-two pairs are on file here — the seven NGS lines above and twenty-five from the transcontinental triangulation of 1900, spanning 18 to 157 km<sup class=\"ref\"><a href=\"#s-surv-n18\">[18]</a></sup>. <b>A plane predicts no radius at all:</b> it needs the sum to be 180° exactly, which puts R at infinity.",
+  "html": "<b>Every reciprocal pair returns a radius, so ask all of them at once.</b> The relation needs no extra assumption: ζ₁ + ζ₂ − 180° = (1 − k)·d/R. Divide the distance by the excess and you have the <em>apparent</em> radius, the one an instrument reads before any correction; multiply by 1 − k and you have the geometric one. Six hundred and forty-six pairs are on file here, 5 to 294 km long: the seven NGS lines above and the 639 lines of the US Coast and Geodetic Survey and the Ordnance Survey worked through in the next section<sup class=\"ref\"><a href=\"#s-surv-n26\">[26]</a></sup><sup class=\"ref\"><a href=\"#s-surv-n27\">[27]</a></sup>. Twenty-five of them, from the transcontinental triangulation of 1900, were the first ones on file here, from W. Bislin's tabulation<sup class=\"ref\"><a href=\"#s-surv-n18\">[18]</a></sup>; we read them again from Schott's pages and count them once. <b>A plane predicts no radius at all:</b> it needs the sum to be 180° exactly, which puts R at infinity.",
   "k": "sv-rad1"
  },
  {
@@ -300,8 +300,66 @@ export const PROSE = [
   "tag": "div",
   "class": "fig",
   "id": "",
-  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"sv-figR\"></div> <div class=\"fcap\">The same thirty-two pairs, read twice. Uncorrected they cluster near 7,150 km, about 12 % high — and that excess is not noise, it is refraction: R/(1 − k) is the effective radius the refraction tab derives from a temperature gradient, arrived at here from theodolites instead. Apply the page's one standard coefficient and the median lands within a few per cent of 6,371 km. Neither box goes anywhere near infinity, which is the only value a plane allows.</div> </div>",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"sv-figR\"></div> <div class=\"fcap\">The same 646 pairs, read twice. Uncorrected they cluster near 7,500 km, about 18 % high — and that excess is not noise, it is refraction: R/(1 − k) is the effective radius the refraction tab derives from a temperature gradient, arrived at here from theodolites instead. Apply the page's one standard coefficient and the median lands within a few per cent of 6,371 km. Neither box goes anywhere near infinity, which is the only value a plane allows.</div> </div>",
   "k": "x:sv-rad2"
+ },
+ {
+  "t": "h2",
+  "k": "sv-hsp4",
+  "html": "Six hundred and thirty-nine lines: the effective radius, measured"
+ },
+ {
+  "t": "notes",
+  "k": "sv-sp4a",
+  "html": "<b>The US Coast and Geodetic Survey measured both zenith angles of almost every line of its transcontinental triangulation,</b> to carry heights from the coast to the Rockies, and Charles Schott printed them station by station<sup class=\"ref\"><a href=\"#s-surv-n26\">[26]</a></sup>. We transcribed <span class=\"cv\" data-v=\"zenRows\">…</span> of them, in Colorado, California, around Mount Hamilton and across the Great Basin of Nevada and Utah, and checked each against Schott's own arithmetic: <span class=\"cv\" data-v=\"zenUsN\">…</span> lines were measured from both ends. In Great Britain and Ireland the Ordnance Survey did the same, and printed every mean zenith distance in 1858<sup class=\"ref\"><a href=\"#s-surv-n27\">[27]</a></sup>: we transcribed <span class=\"cv\" data-v=\"zenGbRows\">…</span> of them and found <span class=\"cv\" data-v=\"zenGbN\">…</span> lines seen from both ends. Together, <span class=\"cv\" data-v=\"zenN\">…</span> lines, the longest <span class=\"cv\" data-v=\"zenMaxS\">…</span> km, where the two angles exceed 180° by <span class=\"cv\" data-v=\"zenMaxE\">…</span>°. Both works are in the public domain. The twenty-five lines of 1900 among the pairs above are among them, read again from Schott's pages, and the pairs above now count every line of this section."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "sv-fx-sp4",
+  "fig": "svFxZen",
+  "lines": [
+   {
+    "tex": "E = \\zeta_1 + \\zeta_2 - 180° = \\frac{s}{R}(1-k)",
+    "fallback": "E = ζ₁ + ζ₂ − 180° = (s/R)(1 − k)"
+   },
+   {
+    "tex": "\\frac{s}{E} = \\frac{R}{1-k}",
+    "fallback": "s/E = R/(1 − k)"
+   }
+  ],
+  "gloss": "ζ₁ and ζ₂ are the zenith angles read at the two ends, s the length of the line from the triangulation: measured base lines and angles, not coordinates on an ellipsoid. On a sphere the two verticals differ by s/R and the refraction takes back k of it. So s/E is the effective radius R/(1 − k), the one this site uses for sightlines through the air, read from two angles and a length: <b><span class=\"cv\" data-v=\"zenReff\">…</span> km</b> in the median line, <span class=\"cv\" data-v=\"zenReffCo\">…</span> km in dry Colorado, <span class=\"cv\" data-v=\"zenReffBasin\">…</span> km in the Great Basin, <span class=\"cv\" data-v=\"zenReffCa\">…</span> km in California, <span class=\"cv\" data-v=\"zenReffGb\">…</span> km in Britain."
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "k": "sv-sp4b",
+  "html": "<b>The flat model, at its best.</b> On a plane both verticals are parallel: with straight light the two angles add to 180°, and with light bent toward the ground, as it is here, to less. Of the <span class=\"cv\" data-v=\"zenN\">…</span> lines, every sum is above 180°; the smallest excess is <span class=\"cv\" data-v=\"zenMinE\">…</span>″, on a line of <span class=\"cv\" data-v=\"zenMinS\">…</span> km, and the excess grows with the length of the line: their correlation is r = <span class=\"cv\" data-v=\"zenCorr\">…</span> (a plane gives r near 0), and the line through zero has the slope of an effective radius of <span class=\"cv\" data-v=\"zenFitReff\">…</span> km. Around it the excesses scatter by <span class=\"cv\" data-v=\"zenScat\">…</span>″, mostly the refraction changing from region to region, line to line and year to year; no reading error is printed for each line apart from the adjustment, so no χ²/ν is given. <b>What would vindicate it:</b> sums at or below 180°, or an excess that does not grow with the distance."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:sv-sp4-box",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"svFigZenBox\"></div> <div class=\"fcap\">The same lines as boxes: s/E, the effective radius R/(1 − k), one value per line, for each region and for all of them. Each box holds the middle half of the lines, the thick bar is the median, the whiskers reach the last line within 1.5 times the box’s width, and the lines beyond are drawn one by one. Every region sits near the 7,323 km of a 6,371 km sphere seen through standard air: lower in dry Colorado, where k is smaller, higher in Britain and on the Pacific coast, where k is larger. A plane gives no finite radius at all.</div> </div>"
+ },
+ {
+  "t": "notes",
+  "k": "sv-sp4c",
+  "html": "<b>The same line, hour by hour.</b> In September and October 1879 George Davidson's parties at Round Top, 3,173 m up in the Sierra Nevada, and at Jackson Butte in the foothills, 714 m, 72.4 km apart, read each other's zenith angle at the same hour for fourteen days, with thermometers and barometers at both ends<sup class=\"ref\"><a href=\"#s-surv-n26\">[26]</a></sup>. k is <span class=\"cv\" data-v=\"zenNight\">…</span> at night and falls to <span class=\"cv\" data-v=\"zenNoon\">…</span> in the early afternoon, every day: the air near the warm lower slope cools faster with height by day. The sum of the two angles stays above 180° at every one of the <span class=\"cv\" data-v=\"zenPairsH\">…</span> hours."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:sv-sp4-fig",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"svFigZenHour\"></div> <div class=\"fcap\">k on the Round Top–Jackson Butte line, hour by hour, September–October 1879: each dot one simultaneous pair of zenith angles, the line their mean. Dashed: the k predicted from the mean temperatures and pressures at the two ends only, k = 503·P/T²·(0.0342 + ΔT/Δh). It follows the night value and misses most of the afternoon dip, which happens in the air near the ground at the lower end, not in the average lapse between the two stations.</div> </div>"
+ },
+ {
+  "t": "notes",
+  "k": "sv-sp4d",
+  "html": "<b>Limits.</b> Most lines were not observed from both ends at the same moment, many not even in the same year, so the two angles did not see the same air: Schott and Clarke both say so, and it is part of the scatter. k as a number needs the Earth's radius (k = 1 − R·E/s, with R = 6,371 km); R/(1 − k) does not, which is why it is the quantity given above. The distances come from measured base lines carried through the triangles; that computation reduces the bases to sea level, by up to 3 parts in 10,000 for the bases of Colorado and Utah (the triangle section below gives every base, and the radius without the reduction), and allows for the spherical excess of the triangles, a few parts in 100,000. Clarke's lengths are in Ordnance feet, taken here as 0.3048 m. The reductions that bring each sightline to the station marks are the surveyors' own. <b>The British checks:</b> <span class=\"cv\" data-v=\"zenGbChecked\">…</span> of those reductions can be recomputed from the two heights and the distance, and all but <span class=\"cv\" data-v=\"zenGbFailed\">…</span> agree, which tests the figures we typed, the station names and the distances at once; Clarke himself computed <span class=\"cv\" data-v=\"zenTableN\">…</span> of these lines, and we find them all, <span class=\"cv\" data-v=\"zenTableWithin\">…</span> to 0.25″ and the others to <span class=\"cv\" data-v=\"zenTableMax\">…</span>″. His British lengths we read by script from the scan's text, keeping a side only when its two printed forms, or two triangles, agree. Lines seen from both ends with no side or no reduction printed (towers, base marks) are left out, as are sightlines to tide poles. On the <span class=\"cv\" data-v=\"zenSchottN\">…</span> lines where Schott gives the refraction, our k agrees with his to <span class=\"cv\" data-v=\"zenSchott\">…</span>."
  },
  {
   "t": "h2",
@@ -467,7 +525,69 @@ export const PROSE = [
  {
   "t": "notes",
   "k": "sv-tri4",
-  "html": "<b>What this does not do.</b> The surveys do not weigh the same. Schott's large western triangles fix the radius; Struve's and Maclear's agree within their spread; Delambre's, small (280 km² on average) and whose sums scatter by about 1.8″ around the line, come out low, 5,364 km; Roy's twelve usable triangles of the 1780s are too small for his angles, read to the second, and only bound the radius from below. The observed angles were first balanced at each station, which uses no figure of the Earth; the corrections that close each triangle on a spheroid are not used. The base lines are printed reduced to sea level, a correction of about one part in a million that uses the radius: the one place it enters, worth a few metres on R. Triangles that share stations are not independent, so each range is a bootstrap that resamples whole printed pages. Plumb lines leaning toward mountains, and the observers' habits, leave a small constant offset, −0.06″ when fitted on all the surveys; with it the radius comes to 6,373 km instead of 6,383. For comparison only, the mean radius of curvature of the ellipsoid is 6,371 to 6,376 km between 35° and 42° N, 6,367 to 6,370 km at the Cape and 6,387 km at 58° N."
+  "html": "<b>What this does not do.</b> The surveys do not weigh the same. Schott's large western triangles fix the radius; Struve's and Maclear's agree within their spread; Delambre's, small (280 km² on average) and whose sums scatter by about 1.8″ around the line, come out low, 5,364 km; Roy's twelve usable triangles of the 1780s are too small for his angles, read to the second, and only bound the radius from below. The observed angles were first balanced at each station, which uses no figure of the Earth; the corrections that close each triangle on a spheroid are not used. The base lines are printed reduced to sea level, the one place a radius enters: the two notes below give its size and the fit without it. Triangles that share stations are not independent, so each range is a bootstrap that resamples whole printed pages. Plumb lines leaning toward mountains, and the observers' habits, leave a small constant offset, −0.06″ when fitted on all the surveys; with it the radius comes to 6,373 km instead of 6,383. For comparison only, the mean radius of curvature of the ellipsoid is 6,371 to 6,376 km between 35° and 42° N, 6,367 to 6,370 km at the Cape and 6,387 km at 58° N."
+ },
+ {
+  "t": "notes",
+  "k": "sv-red1",
+  "html": "<b>The reduction to sea level, part 1: what it is and how big.</b> A base is measured with rods or tapes on the ground, at the height where it lies. On a globe the plumb lines at its two ends are not parallel: they meet at the centre, so between the same two verticals a length is longer up high than at sea level, by the factor (R + h)/R. Surveyors therefore print each base shortened to sea level, L·(1 − h/R): the one step where a radius enters the areas. Each volume prints the correction it applied to each of its <span class=\"cv\" data-v=\"redN\">…</span> bases (Kent Island is in both U.S. volumes): from <span class=\"cv\" data-v=\"redMinMM\">…</span> mm to <span class=\"cv\" data-v=\"redMaxM\">…</span> m on the <span class=\"cv\" data-v=\"redMaxL\">…</span> km El Paso base, <span class=\"cv\" data-v=\"redMaxH\">…</span> m up in Colorado; as a fraction of the length, from <span class=\"cv\" data-v=\"redMinF\">…</span> to <span class=\"cv\" data-v=\"redMaxF\">…</span>. The table gives them all."
+ },
+ {
+  "t": "table",
+  "id": "sv-tabRed",
+  "tbody": "sv-tbRed",
+  "k": "x:sv-cap-red",
+  "caption": "Every base line with its reduction to sea level, as the volume prints it (Schott, Delambre, Maclear, Roy, Struve; pages in the data file). Height: of the measuring bars above the sea. * computed here from the printed height (Olney, Salina). Roy's paper does not say whether the Hounslow Heath length was reduced; it is used as printed.",
+  "head": [
+   "Base",
+   "Survey",
+   "Length",
+   "Height",
+   "Reduction",
+   "Fraction"
+  ]
+ },
+ {
+  "t": "notes",
+  "k": "sv-red2",
+  "html": "<b>Part 2: the same fit without it.</b> Undo every reduction with the volume's own number: the bases are then the lengths as measured on the ground, and no radius is left anywhere in the areas. The same <span class=\"cv\" data-v=\"redN\">…</span> bases, the same angles, the same triangles give <b>R = <span class=\"cv\" data-v=\"redU\">…</span> km</b> (16–84 %: <span class=\"cv\" data-v=\"redUlo\">…</span> – <span class=\"cv\" data-v=\"redUhi\">…</span>), against <span class=\"cv\" data-v=\"redR\">…</span> km with the reductions: <span class=\"cv\" data-v=\"redDiff\">…</span> km, <span class=\"cv\" data-v=\"redPct\">…</span> %. The correlation of the excess with the area is still r = <span class=\"cv\" data-v=\"redUr\">…</span>. It cannot be otherwise: a length wrong by a fraction x changes the radius by the same x, so the reduction can only move R by its own size, a few parts in ten thousand; to make the surface a plane the lengths would have to be infinitely long, and the excess, which is in the angles, does not change at all. The angles have one reduction of their own, of each direction for the height of the signal sighted: less than 0.07″ on the steepest line, “fully covered by the observing error” (Schott)<sup class=\"ref\"><a href=\"#s-surv-n20\">[20]</a></sup>."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:sv-red-fig",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"svFigRed\"></div> <div class=\"fcap\">The two parts in one figure. Above, each base's reduction to sea level as a fraction of its length, one colour per survey, on a logarithmic scale: the largest, El Paso in Colorado, is three parts in ten thousand. Below, the radius from the same triangles, with the reduced bases and with the bases as measured on the ground: the two agree within a kilometre, far inside their spread. A plane needs R infinite, off this scale in both cases.</div> </div>"
+ },
+ {
+  "t": "notes",
+  "k": "sv-lat1",
+  "html": "<b>“Lateral refraction could make the excess.”</b> It is real: air warmer on one side of a sight line bends it sideways, and the directions read at its two ends are off. The surveyors knew it, sighted from high stations at chosen hours and averaged many rounds, and what is left of it is in the observed angles used here. To make an excess it would need three things it does not have. <b>The same sign everywhere:</b> a line bowing out of a triangle widens the two angles at its ends, a line bowing in narrows them, and which way it bows depends on where the warm air lies, line by line. <b>Growth with the area:</b> the excess goes as the square of the sides, A/R², while a sideways bend follows a length and a temperature gradient that change from line to line. <b>No cancellation:</b> a side inside a network belongs to two triangles, one on each side of it, and the same bend adds to one sum what it takes from the other (figure). Over two adjoining triangles the shared side's bend is gone; over a whole network only the outer sides are left, while the excess of a network is the sum of its triangles'."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:sv-lat-fig",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"svFigLat\"></div> <div class=\"fcap\">One shared side, two triangles. The sight line from A to B bows into the lower triangle; each end sees the other displaced the other way, so the angles of the upper triangle at A and B grow by δ and those of the lower one shrink by δ. Each sum is off by 2δ, in opposite directions, and the pair's summed excess E₁ + E₂ does not see the bend at all.</div> </div>"
+ },
+ {
+  "t": "notes",
+  "k": "sv-lat2",
+  "html": "<b>The test, on the data.</b> Among the triangles whose stations have printed positions, <span class=\"cv\" data-v=\"latN\">…</span> pairs share a side and lie on opposite sides of it; the positions only tell the two sides apart, each triangle is in one pair at most, and Roy's triangles, without positions, are left out. Summed, E₁ + E₂ against A₁ + A₂, the pairs are free of the shared sides' lateral refraction, and give <b>R = <span class=\"cv\" data-v=\"latR\">…</span> km</b> (16–84 %: <span class=\"cv\" data-v=\"latLo\">…</span> – <span class=\"cv\" data-v=\"latHi\">…</span>), r = <span class=\"cv\" data-v=\"latr\">…</span>, against <span class=\"cv\" data-v=\"latR1\">…</span> km for the triangles one by one. The residuals of the two triangles of a pair, which a shared bend would push in opposite directions, are only slightly anti-correlated, ρ = <span class=\"cv\" data-v=\"latRho\">…</span>: a common term of about <span class=\"cv\" data-v=\"latSig\">…</span>″ per triangle, at most <span class=\"cv\" data-v=\"latMax\">…</span>″ at two standard deviations, which the reading error of the shared direction, read at both of its ends, produces as well. The excess of the largest triangles is 75″."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:sv-lat-data",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"svFigLatData\"></div> <div class=\"fcap\">Above, each dot a pair of adjoining triangles on opposite sides of their shared side: the sum of their excesses against the square root of their summed area, on the same parabola as the triangles one by one. Below, the residual of one triangle of each pair against the other's: a shared sideways bend, alone, would line them up along the dashed diagonal; they form a round cloud with a slight lean.</div> </div>"
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "k": "sv-lat3",
+  "html": "<b>The plane, given its best chance.</b> Lateral refraction is its free parameter here, and it gets all of it: whatever the shared sides do is taken out by the pairs. <b>What would vindicate it:</b> pairs whose summed excess stops growing with their summed area, or residuals of adjoining triangles that mirror each other (ρ near −1). The pairs still give <span class=\"cv\" data-v=\"latR\">…</span> km and ρ is <span class=\"cv\" data-v=\"latRho\">…</span>."
  },
  {
   "t": "xrefs",

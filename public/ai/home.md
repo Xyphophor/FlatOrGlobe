@@ -30,6 +30,8 @@ Each section that shows evidence carries one of three labels. The rule is strict
 
 Sections without a label explain, tell history, answer objections or give the flat model its best case.
 
+**k** ○**d** ◐**m** ●k refraction, d distances, m other inputs; ○ the radius does not enter, ◐ it enters a little (size in the detail), ● it enters: then the box turns green, a check. Hover a mark for its detail.
+
 ## Geometry: the shape and the size
 
 Angles, distances, times and gravity measured at different places, each read against both models. None of these needs the Earth to move.
@@ -96,7 +98,7 @@ These eleven propose no measurement of their own, so they are set apart rather t
 
 - [Perspective](/ai/persp.md) — Four cubes moving away, a Sun that cannot set by perspective, sunbeams that fan out and close up again: what perspective shrinks, and what it cannot hide.
 
-- [Refraction](/ai/ref.md) — [measurement] [check] [prediction] Where R/(1 − k) comes from, and why one coefficient has to serve every tab.
+- [Refraction](/ai/ref.md) — [check] [prediction] Where R/(1 − k) comes from, and why one coefficient has to serve every tab.
 
 - [Surveying](/ai/surv.md) — [measurement] [check] Two centuries of professional procedure that exist only because flat arithmetic kept missing.
 

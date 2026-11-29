@@ -44,7 +44,7 @@
   "sv-th-planek": "k do plano",
   "sv-th-planedt": "dT/dh do plano",
   "sv-fig-radius-axis": "raio, milhares de km",
-  "sv-read-pairs": "{n} pares recíprocos, de 18 a 157 km",
+  "sv-read-pairs": "{n} pares recíprocos, de {a} a {b} km",
   "sv-read-uncorrected": "não corrigido <b>{v} km</b> · +{pc} %",
   "sv-read-k": "a k = 0,13 <b>{v} km</b> · {pc} %",
   "sv-read-infinity": "um plano exige o infinito",

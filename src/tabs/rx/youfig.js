@@ -86,7 +86,7 @@ export function mountGpsYou(root, tr, onSolved = () => {}) {
     // tuiles
     const tiles = [
       [`${num(r.dist / 1000, 1)} km`, tr("gu-t1", "your distance to the centre of the coordinates (the origin the solution started from)"), you],
-      [null, null, globe, { R: `${num(v.Rwith / 1000, 1)} km`, r: res.rB, rOf: tr("gq-rof", "height, sphere"), scatter: `${tr("gu-t2b", "without you")} ${num(v.R / 1000, 1)} km`, chi2nu: null, title: tr("gu-t2t", "sphere through the stations and you") }],
+      [null, null, globe, { flags: "rx/rx-h2-4", R: `${num(v.Rwith / 1000, 1)} km`, r: res.rB, rOf: tr("gq-rof", "height, sphere"), scatter: `${tr("gu-t2b", "without you")} ${num(v.R / 1000, 1)} km`, chi2nu: null, title: tr("gu-t2t", "sphere through the stations and you") }],
       [`${num(r.resid.rms, 1)} m rms`, `${tr("gu-t3", "your pseudorange residuals")}${r.fixGap != null ? `; ${num(r.fixGap, 1)} m ${tr("gu-t3b", "from the phone's own fix")}` : ""}`, globe],
     ];
     const cols = wide ? 3 : 1, tw = (W - 8 - 8 * cols) / cols, bsz = wide ? 10 : 9.5, th = Math.max(wide ? 52 : 40, ...tiles.filter((t) => t[3]).map((t) => fitBoxHeight({ ...t[3], size: bsz })));   // l'encadré de la sphère (core/fitbox.js)

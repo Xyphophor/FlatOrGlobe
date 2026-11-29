@@ -33,7 +33,7 @@
 // input data/sun/bsrn/dataset.json sha256:043cf5b893f5db55b04c88a61f775f04fd3b1a73c99f72986858f3fb1c5d00f3
 // input data/sun/romer/dataset.json sha256:e54547747fca516c269be51b8eeabfe5b1fa2d52485aad932a476c3f5847a51f
 // input data/surv/excess/dataset.json sha256:4cd6123336018fb5399f69d72e370108be778db69095e37b9cd8639ec911d0ce
-// input data/surv/zenith/dataset.json sha256:cd00f0e352f0b0963e44059c46adc2398375005be4350bfba90ebb1912741f01
+// input data/surv/zenith/dataset.json sha256:0aacb7ee0561f28aa28b6c126218ea2e5682574ad9db2c86300186a6dee1874a
 // The datasets compiled by fog (data/**/dataset.json), counted by the home showcase.
 // One dataset per line: [id, tab, kind, evidence (the best class its data can support), title]; unpublished contributions left out, published ones counted without their names
 export const DATASETS = [
@@ -70,5 +70,5 @@ export const DATASETS = [
  ["sun-bsrn","sun","archive","measure","One-minute global irradiance of the Baseline Surface Radiation Network (BSRN, ~40 stations, PANGAEA), March, June and December 2019: the length of the day measured"],
  ["sun-romer","sun","archive","measure","Eclipses of Jupiter's Galilean satellites timed from 1652 to 1983 (J. H. Lieske's compilation, 16,802 timings from 426 observatories, IMCCE Natural Satellites Data Center): Rømer reversed, the astronomical unit from Io's 8,822 with laboratory c"],
  ["surv-excess","surv","transcription","measure","Observed angle sums of survey triangles: Schott (USC&GS SP 4 and 7), Delambre & Méchain, Maclear, Roy, Struve; our transcription"],
- ["surv-zenith","ref","transcription","measure","Reciprocal zenith distances of the USC&GS Transcontinental Triangulation (Schott, Special Publication No. 4, 1900, Part II): Colorado, the California coast, Mount Hamilton, and Round Top-Jackson Butte hour by hour in 1879; our transcription"],
+ ["surv-zenith","surv","transcription","measure","Reciprocal zenith distances: USC&GS Transcontinental Triangulation (Schott, Special Publication No. 4, 1900, Part II: Colorado, California, Mount Hamilton, the Great Basin, Round Top-Jackson Butte hour by hour in 1879) and the Principal Triangulation of Great Britain (Clarke, 1858: all zenith distances of section IX, the sides of section VIII, and his 112 reciprocal pairs as a check); our transcriptions"],
 ];

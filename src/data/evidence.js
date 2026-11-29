@@ -40,7 +40,7 @@ export const EVIDENCE = {
   hh: { "hh-calch": { cls: P }, "hh-vh": { cls: P }, "hh-tabh": c("hh", "map"), "bd-h2": c("hh", "bord") },
   mag: { "28e313cb": { cls: P }, "mg-obs-h": c("mag", "igrf"), "mg-obs-hF": c("mag", "igrf") },
   obs: { "obs-h2theo": { cls: P }, "obs-6": { cls: P }, "obs-10": { cls: P }, "obs-21": { cls: P }, "obs-30": c("obs", "lidar") },
-  ref: { "rf-h6": c("ref", "k"), "rf-hsp4": { cls: M }, "rf-higra": c("ref", "igra"), "rf-hlas": { cls: P }, "rf-hair": c("ref", "air") },
+  ref: { "rf-h6": c("ref", "k"), "rf-higra": c("ref", "igra"), "rf-hlas": { cls: P }, "rf-hair": c("ref", "air") },
   cases: { "p2p-h": c("cases", "p2p") },
   rx: { "rx-h2-2": c("rx", "eph"), "rx-h2-4": c("rx", "eph"), "rx-h2-b": c("rx", "eph"), "rx-h2-m": { cls: P } },
   seis: { "sq-h2": { cls: P }, "sq-h4": { cls: P }, "sq-h7": c("seis", "v"), "sq-h8": c("seis", "v"), "sq-h9": c("seis", "v"), "sq-h10": c("seis", "v"),
@@ -52,7 +52,7 @@ export const EVIDENCE = {
   sat: { "sat-h2res": { cls: M }, "sat-h2fit": { cls: M }, "sat-h2ball": { cls: M }, "sat-h2kep": { cls: M } },
   moon: { "moon-h2llr": c("moon", "llr"), "moon-h2par": { cls: P }, "moon-h2ecl": c("moon", "ecl"), "moon-h2shape": { cls: M } },
   star: { "sky-h2c": { cls: P }, "st-h2a": { cls: P }, "st-h2b": { cls: P }, "st-h2e": { cls: P }, "st-h2f": { cls: P } },
-  surv: { cab55d9e: c("surv", "lvl"), "11ef0793": c("surv", "tri"), "sv-h2laser": c("surv", "red"), "sv-h2rapp": { cls: M }, "sv-h2tri": { cls: M } },
+  surv: { cab55d9e: c("surv", "lvl"), "11ef0793": c("surv", "tri"), "sv-h2laser": c("surv", "red"), "sv-hsp4": { cls: M }, "sv-h2rapp": { cls: M }, "sv-h2tri": { cls: M } },
   // onglets réécrits : clés i18n des titres (src/tabs/<tab>/index.js)
   sun: { "romer-h2": { cls: P }, "romer-m-h2": { cls: M }, "an-h2": c("sun", "alm"), "daily-h2": { cls: P }, "dial-h2": { cls: P }, "dl-h2": { cls: M } },
   twi: { "tw-h1": { cls: P }, "tw2-h2": { cls: P }, "tw-h2": { cls: P }, "tw-h6": { cls: P }, "tw-h3": { cls: P } },

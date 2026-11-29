@@ -62,6 +62,12 @@ for (const { key, c } of mounted) {
   const h1 = c.querySelector("h1");
   const title = h1 ? h1.textContent.replace(/\s+/g, " ").trim() : label(key);
   if (h1) h1.remove();
+  // les drapeaux du rayon (2026-11-29, core/rflags.js) : sur la page des symboles, ici leur texte (le lecteur n'a pas d'infobulle)
+  for (const box of c.querySelectorAll("aside.rflags")) {
+    const p = document.createElement("p");
+    p.textContent = `${box.getAttribute("aria-label")}: ` + [...box.querySelectorAll(".rf-chip")].map((x) => x.getAttribute("title")).join(" ") + ` ${box.querySelector(".rf-v")?.textContent ?? ""}.`;
+    box.replaceWith(p);
+  }
   const body = panelToMd(c, { xrefHref: (x, sec) => `/ai/${x}.md${sec ? `#${sec}` : ""}`, h2Suffix: evSuffix(key) });
   const lead = c.querySelector(".eyebrow");
   const md = `# ${title}\n\n` +

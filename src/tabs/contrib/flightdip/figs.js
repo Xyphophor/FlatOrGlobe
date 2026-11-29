@@ -111,7 +111,7 @@ export function mountFlightDip(container, t, lang, D) {
     });
     // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : l'ajustement tel quel ; χ²/ν avec l'erreur de chaque lecture
     // (affichage à 0,1°, accélération), r des abaissements contre √h ; en haut à gauche, où aucune lecture ne tombe
-    drawFitBox(ctx, padL + 6, padT + 4, { R: fitFace.R, range: `${num(fitFace.lo)}–${num(fitFace.hi)} km`, r: fitFace.r, scatter: `${num(fitFace.rms, 2)}° rms`, chi2nu: fitFace.chi2nu,
+    drawFitBox(ctx, padL + 6, padT + 4, { flags: "contrib/fd-h2", R: fitFace.R, range: `${num(fitFace.lo)}–${num(fitFace.hi)} km`, r: fitFace.r, scatter: `${num(fitFace.rms, 2)}° rms`, chi2nu: fitFace.chi2nu,
       title: `${num(fitFace.n)} ${t("fd-box-n", "readings, at face value")}`, col: COL.fit, size: W < 480 ? 9 : 10 });
     // légende
     const L = [[COL.globe, [5, 3], t("fd-l-globe", "globe, R = 6,371 km, straight light")], [COL.globe, [], t("fd-l-globea", "ticks: globe in the day's air")],

@@ -13,6 +13,7 @@
 import { xref, tabLabel } from "./tabs.js";
 import { renderSources } from "./citations.js";
 import { evBadge } from "./evidence.js";
+import { rfHtml } from "./rflags.js";
 import { videoHTML } from "./video.js";
 import { peopleHTML } from "./people.js";
 
@@ -92,12 +93,13 @@ export function renderProse(tab, blocks, { formulaClass = "formula", reading = n
       if (b.t === "table") n.tables++; else if (b.t === "exp") n.exps++; else if (b.t === "canvas") n.canvases++;
       // un titre traduit en bloc garde son badge de classe (epic17)
       out.push(b.t === "h2" ? whole.replace(/<\/h2>\s*$/, `${evBadge(tab, b.k)}</h2>`).replace(/^<h2(?![^>]*data-sec)/, `<h2 data-sec="${esc(b.k)}"`) : whole);
+      if (b.t === "h2") out.push(rfHtml(tab, b.k));   // 2026-11-29 : où le rayon pourrait entrer (src/data/radius-flags.js)
       continue;
     }
     switch (b.t) {
       case "eyebrow": out.push(`<p class="eyebrow">${tr(b)}</p>`); break;
       case "h1": out.push(`<h1>${tr(b)}</h1>`); break;
-      case "h2": out.push(`<h2 class="cnav-h2"${b.k ? ` data-sec="${esc(b.k)}"` : ""}>${tr(b)}${evBadge(tab, b.k)}</h2>`); break;   // epic17 : classe de preuve ; data-sec : lien profond (2026-10-04)
+      case "h2": out.push(`<h2 class="cnav-h2"${b.k ? ` data-sec="${esc(b.k)}"` : ""}>${tr(b)}${evBadge(tab, b.k)}</h2>${rfHtml(tab, b.k)}`); break;   // epic17 : classe de preuve ; data-sec : lien profond (2026-10-04)
       case "lead": out.push(`<p class="cnav-lead${b.opener ? " opener" : ""}">${tr(b)}</p>`); break;
       case "notes": out.push(`<p class="notes">${tr(b)}</p>`); break;
       case "notes-block": out.push(`<div class="notes">${trParas(b).map((p) => `<p>${p}</p>`).join("")}</div>`); break;

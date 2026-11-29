@@ -111,7 +111,7 @@ export function mountRadius(root, tr) {
     label(ctx, `${tr("rd-true", "dashed: the Earth's mean radius, 6,371 km")} · ${num(n)}/${num(rows.length)} ${tr("rd-routes", "routes")}`, hx, 26, { col: SOFT, font: "10.5px system-ui, sans-serif" });
     // l'encadré de l'ajustement (core/fitbox.js) : R, r, dispersion des routes déjà tombées (dès la troisième)
     const S = n >= 3 ? radiusSeries()[n - 1] : null;
-    if (S) drawFitBox(ctx, wide ? x1 - 4 : W - 6, wide ? y1 - 4 : H - 4, { R: S.R, r: S.r, scatter: `${num(S.scatter)} min`, chi2nu: null, title: `${num(n)} ${tr("rd-routes", "routes")}`, col: globe, size: wide ? 10.5 : 9.5, align: "right", valign: "bottom" });   // en bas à droite : là où ne tombe aucune route
+    if (S) drawFitBox(ctx, wide ? x1 - 4 : W - 6, wide ? y1 - 4 : H - 4, { flags: "avia/avia-h2rf", R: S.R, r: S.r, scatter: `${num(S.scatter)} min`, chi2nu: null, title: `${num(n)} ${tr("rd-routes", "routes")}`, col: globe, size: wide ? 10.5 : 9.5, align: "right", valign: "bottom" });   // en bas à droite : là où ne tombe aucune route
 
     // globe : la vue va du milieu de la route précédente au milieu de celle-ci
     const r = rows[Math.max(0, cur)], u = cur >= 0 ? phase(r, st.t) : 0;

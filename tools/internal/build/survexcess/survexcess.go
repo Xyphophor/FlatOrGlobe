@@ -34,8 +34,12 @@
 // Heron's formula. A pair of stations printed with incompatible lengths (a
 // misprinted station name, e.g. Buffalo/Flat Top in SP7 p. 155) is never
 // used to pass from one triangle to the next. The only place a radius
-// enters: the base lengths are printed reduced to sea level, a correction of
-// about h/R ≈ 1e-6; the page says so.
+// enters: the base lengths are printed reduced to sea level, L·(1 − h/R), from
+// 3e-7 (Dauphin Island) to 3.2e-4 (El Paso, 2,063 m) of the length. Each volume's
+// own reduction is in Pubs (Base.Red); the output also gives the fit with every
+// base as measured on the ground (`unreduced`, the reduction undone with those
+// printed numbers): 6,384 km instead of 6,383 (2026-11-29). A length wrong by a
+// fraction x moves R by the same x, so no reduction can make the surface flat.
 //
 // # Checks (the build fails on any unexplained discrepancy)
 //
@@ -122,9 +126,23 @@ type Pub struct {
 }
 
 // Base is a measured base line between two stations.
+//
+// Red is the reduction to sea level the volume applies to the measured length, in the printed unit
+// (negative: the length shrinks), and H the height above the sea it was computed from (printed unit,
+// 0 when not printed); RedFrom says where Red comes from: "printed" (the number in the volume),
+// "height" (computed here from the printed height, L·H/ρ, with the volume's ρ when printed, else
+// 6,371 km: Olney, Salina), "" when the volume does not say (Roy's Hounslow Heath, NaN). This is the
+// one place a radius enters the areas (2026-11-29, owner: show its size, then the fit without it).
+// Sources: SP4 pp. 68-69 (American Bottom), 81 (Olney), 136-137 (Holton), 154-155 (El Paso), 182
+// (St Albans), 200-201 (Salt Lake), 233 (Salina), 47 (Kent Island), Yolo p. 188; SP7 pp. 25 (Epping),
+// 42 (Massachusetts), 47 (Fire Island), 76 (Atlanta), 92 (Dauphin Island); Delambre t. 2 pp. 43-44
+// (Melun) and 54-55 (Perpignan); Maclear p. 317 and the length table; Roy 1790 p. 24 (Romney Marsh);
+// Struve vol. 1 p. 75 (ψ, the six bases). Page numbers as printed.
 type Base struct {
-	A, B string
-	L    float64
+	A, B    string
+	L       float64
+	Red, H  float64
+	RedFrom string
 }
 
 // Pubs, in output order. SP7 bases: the synopsis of base lines (printed p. 100);
@@ -132,24 +150,24 @@ type Base struct {
 var Pubs = []Pub{
 	{ID: "sp4", Kind: "schott", Unit: 1, Cite: "C. A. Schott, The Transcontinental Triangulation and the American Arc of the Parallel, USC&GS Special Publication No. 4 (1900)",
 		Bases: []Base{
-			{"Am. Bot. Low. Base", "Am. Bot. Up. Base", 7266.884},
-			{"El Paso East Base", "El Paso West Base", 11289.176},
-			{"Holton North Base", "Holton South Base", 5500.570},
-			{"Kent I. N. Base", "Kent I. S. Base", 8687.545},
-			{"Olney East Base", "Olney West Base", 6590.780},
-			{"S. L. Northwest Base", "S. L. Southeast Base", 11198.677},
-			{"Salina East Base", "Salina West Base", 6552.446},
-			{"St. Albans East Base", "St. Albans West Base", 3870.403},
-			{"Yolo N. W. Base", "Yolo S. E. Base", 17486.512},
+			{"Am. Bot. Low. Base", "Am. Bot. Up. Base", 7266.884, -0.1521, 133.2, "printed"},
+			{"El Paso East Base", "El Paso West Base", 11289.176, -3.6464, 2062.65, "printed"},
+			{"Holton North Base", "Holton South Base", 5500.570, -0.2455, 283.86, "printed"},
+			{"Kent I. N. Base", "Kent I. S. Base", 8687.545, -0.0069, 5.0, "printed"},
+			{"Olney East Base", "Olney West Base", 6590.780, -6590.780 * 147.85 / 6371000, 147.85, "height"},
+			{"S. L. Northwest Base", "S. L. Southeast Base", 11198.677, -2.2775, 1296.8, "printed"},
+			{"Salina East Base", "Salina West Base", 6552.446, -6552.446 * 370.4 / 6382634.6, 370.4, "height"},
+			{"St. Albans East Base", "St. Albans West Base", 3870.403, -0.1096, 180.48, "printed"},
+			{"Yolo N. W. Base", "Yolo S. E. Base", 17486.512, -0.06806, 26.8, "printed"},
 		}},
 	{ID: "sp7", Kind: "schott", Unit: 1, Cite: "C. A. Schott, The Eastern Oblique Arc of the United States and Osculating Spheroid, USC&GS Special Publication No. 7 (1902)",
 		Bases: []Base{
-			{"Epping West Base", "Epping East Base", 8715.9422},
-			{"Massachusetts North Base", "Massachusetts South Base", 17326.3763},
-			{"Fire Island East Base", "Fire Island West Base", 14058.9709},
-			{"Kent Island North Base", "Kent Island South Base", 8687.5446},
-			{"Atlanta Northeast Base", "Atlanta Southwest Base", 9338.4778},
-			{"Dauphin Island West Base", "Dauphin Island East Base", 10661.8376},
+			{"Epping West Base", "Epping East Base", 8715.9422, -0.1044, 75.25, "printed"},
+			{"Massachusetts North Base", "Massachusetts South Base", 17326.3763, -0.1220, 44.83, "printed"},
+			{"Fire Island East Base", "Fire Island West Base", 14058.9709, -0.0060, 2.75, "printed"},
+			{"Kent Island North Base", "Kent Island South Base", 8687.5446, -0.0069, 5.0, "printed"},
+			{"Atlanta Northeast Base", "Atlanta Southwest Base", 9338.4778, -0.4710, 321.5, "printed"},
+			{"Dauphin Island West Base", "Dauphin Island East Base", 10661.8376, -0.0031, 0, "printed"},
 		}},
 	// Delambre & Méchain: the two bases "en arc" in toises (t. 2, 1807, p. 56); a toise is
 	// 864 lignes and the metre 443.296 lignes (the law of 1799), 1.949036591 m.
@@ -158,21 +176,21 @@ var Pubs = []Pub{
 	// about 1e-3 only (his own spheroid and reductions): PosTol 5e-3 still catches a misread minute.
 	{ID: "delambre", Kind: "delambre", Unit: 864 / 443.296, LonOrigin: 2 + 22.0/60 + 34.0/3600, PosTol: 5e-3, PosSoft: true, Cite: "J.-B. Delambre and P. Méchain, Base du système métrique décimal (Paris, 1806-1810), t. 1 pp. 513-542, t. 2 pp. 56 and 800-841",
 		Bases: []Base{
-			{"Lieursaint", "Melun", 6075.90},
-			{"Vernet", "Salces", 6006.25},
+			{"Lieursaint", "Melun", 6075.90, -0.07735, 41.00, "printed"},
+			{"Vernet", "Salces", 6006.25, -0.0173489, 10.92, "printed"},
 		},
 		Aliases: map[string]string{"Bayonvilliers": "Bayonvillers", "Ste -Montaine": "Ste.-Montaine"}},
 	// Maclear: the Zwartland base (Δ1, printed p. 534), English feet; positions from the
 	// Royal Observatory's meridian, 18°28′39″ E (drawing only).
 	{ID: "maclear", Kind: "generic", Unit: 0.3048, LonOrigin: 18 + 28.0/60 + 39.0/3600, PosTol: 2e-4,
 		Cite:  "T. Maclear, Verification and Extension of La Caille's Arc of Meridian at the Cape of Good Hope (London, 1866), pp. 533-558 and 589",
-		Bases: []Base{{"West End of Base", "East End of Base", 42819.065}}},
+		Bases: []Base{{"West End of Base", "East End of Base", 42819.065, -0.38750, 189.46, "printed"}}},
 	// Roy: the Hounslow Heath base, Hampton Poor-house to King's Arbour (triangle I, printed
 	// p. 64) and the Romney Marsh base of verification, High Nook to Ruckinge (triangle XXIII,
 	// printed p. 68), English feet. No station positions are printed: not drawn on the maps.
 	{ID: "roy", Kind: "generic", Unit: 0.3048,
 		Cite:    "W. Roy, An account of the trigonometrical operation whereby the distance between the meridians of the Royal Observatories of Greenwich and Paris has been determined, Phil. Trans. 80 (1790), pp. 64-79",
-		Bases:   []Base{{"Hampton Poor-house", "King's Arbour", 27404.7}, {"High Nook near Dymchurch", "Ruckinge", 28532.92}},
+		Bases:   []Base{{"Hampton Poor-house", "King's Arbour", 27404.7, math.NaN(), 0, ""}, {"High Nook near Dymchurch", "Ruckinge", 28532.92, -0.166 / 12, 15.67, "printed"}},
 		Aliases: map[string]string{"High Nook": "High Nook near Dymchurch"}},
 
 	// Struve: the six bases reduced to sea level, toises (vol. 1, printed p. 76), the toise of
@@ -180,12 +198,12 @@ var Pubs = []Pub{
 	{ID: "struve", Kind: "generic", Unit: 864 / 443.296,
 		Cite: "F. G. W. Struve, Arc du méridien de 25° 20′ entre le Danube et la mer Glaciale, vol. 1 (St Petersburg, 1860), pp. 76, 96-102 and 111-143",
 		Bases: []Base{
-			{"Katko", "Woibifer", 2315.13307},
-			{"Ponedeli", "Jakschti", 6055.16232},
-			{"Ossownitza", "Tschekuzk", 5719.64316},
-			{"Kusmin", "Pogarelaja", 4563.97153},
-			{"Romankautzi", "Sselischtsche", 2910.09451},
-			{"Taschbunar I", "Waissal", 2770.24614},
+			{"Katko", "Woibifer", 2315.13307, -0.03950, 55.96, "printed"},
+			{"Ponedeli", "Jakschti", 6055.16232, -0.08974, 48.52, "printed"},
+			{"Ossownitza", "Tschekuzk", 5719.64316, -0.14090, 80.64, "printed"},
+			{"Kusmin", "Pogarelaja", 4563.97153, -0.20194, 145.05, "printed"},
+			{"Romankautzi", "Sselischtsche", 2910.09451, -0.13151, 147.95, "printed"},
+			{"Taschbunar I", "Waissal", 2770.24614, -0.02332, 27.53, "printed"},
 		}}}
 
 // Cols is the header of a transcription page.
@@ -997,6 +1015,10 @@ type Result struct {
 	Ambiguous     int      // station pairs printed with incompatible lengths
 	Points        []Point
 	Fit           Fit
+	PointsU       []Point   // the same triangles, areas from the unreduced bases
+	FitU          Fit       // their fit
+	Bases         []BaseRow // every base with its reduction to sea level
+	Lat           Lateral   // the lateral-refraction test on pairs of adjoining triangles
 	PerPub        map[string]Fit
 	Areas         map[*Tri]Area
 	Pos           map[string]map[string][]Position
@@ -1010,6 +1032,13 @@ type Result struct {
 	UnreachedList []string
 	PosWarn       []string // positions contradicting their sides in a PosSoft source (not drawn)
 	Inputs        []string
+}
+
+// BaseRow is one base of one volume, for the output.
+type BaseRow struct {
+	Pub  string
+	Base Base
+	Unit float64
 }
 
 // Compute reads, checks and fits everything.
@@ -1076,10 +1105,18 @@ func Compute(root string) (*Result, error) {
 			carriers = append(carriers, t)
 		}
 		bases := make([]Base, len(pub.Bases))
+		unred := make([]Base, len(pub.Bases)) // the lengths as measured on the ground: the reduction to sea level undone
 		for i, b := range pub.Bases {
-			bases[i] = Base{b.A, b.B, b.L * pub.Unit}
+			bases[i] = Base{A: b.A, B: b.B, L: b.L * pub.Unit}
+			red := b.Red
+			if math.IsNaN(red) {
+				red = 0 // not stated (Roy's Hounslow Heath): left as printed
+			}
+			unred[i] = Base{A: b.A, B: b.B, L: (b.L - red) * pub.Unit}
+			res.Bases = append(res.Bases, BaseRow{Pub: pub.ID, Base: b, Unit: pub.Unit})
 		}
 		areas, amb := PlaneAreas(carriers, bases)
+		areasU, _ := PlaneAreas(carriers, unred)
 		res.Ambiguous += amb
 		var pts []Point
 		for _, t := range good {
@@ -1091,6 +1128,9 @@ func Compute(root string) (*Result, error) {
 			}
 			res.Areas[t] = a
 			pts = append(pts, Point{E: t.Obs(), A: a.A, Pub: pub.ID, Page: t.Page})
+			if u, ok := areasU[t]; ok {
+				res.PointsU = append(res.PointsU, Point{E: t.Obs(), A: u.A, Pub: pub.ID, Page: t.Page})
+			}
 		}
 		res.Points = append(res.Points, pts...)
 		if len(pts) > 2 {
@@ -1168,6 +1208,10 @@ func Compute(root string) (*Result, error) {
 		allSides = append(allSides, pubSides...)
 	}
 	res.Fit = Do(res.Points, 1)
+	// the same fit with every base as measured on the ground, its reduction to sea level undone: no radius
+	// anywhere in the areas (2026-11-29)
+	res.FitU = Do(res.PointsU, 1)
+	res.Lat = LateralPairs(res)
 	// alternative: the same fit with Heron on the PRINTED sides (which went through a computed excess)
 	var printed []Point
 	for _, t := range res.Tris {
@@ -1226,6 +1270,11 @@ func (res *Result) File() preset.File {
 		{K: "triangles", V: len(res.Tris)}, {K: "misprints", V: res.Misprints},
 		{K: "unreached", V: res.Unreached}, {K: "ambiguous", V: res.Ambiguous},
 		{K: "Rprinted", V: pyjson.Round(res.RPrinted, 1)},
+		{K: "unreduced", V: fitObj(res.FitU)},
+		{K: "bases", V: baseRows(res.Bases)},
+		{K: "lateral", V: pyjson.Obj{{K: "pairs", V: res.Lat.Pairs}, {K: "fit", V: fitObj(res.Lat.Fit)}, {K: "rho", V: pyjson.Round(res.Lat.Rho, 3)},
+			{K: "cov", V: pyjson.Round(res.Lat.Cov, 3)}, {K: "sdRes", V: pyjson.Round(res.Lat.SDRes, 3)}, {K: "sigmaMax", V: pyjson.Round(res.Lat.SigmaMax, 3)},
+			{K: "pts", V: latPts(res.Lat.Pts)}}},
 		{K: "flatNP", V: flatObj(res.FlatNP)}, {K: "flatBest", V: flatObj(res.FlatBest)},
 	}, pyjson.Indented(1)) + ";\n")
 	// stations with a position, per publication; triangles: [pub, page, eps ″, area km², depth, i, j, k]
@@ -1285,4 +1334,168 @@ func (res *Result) Summary() string {
 	return fmt.Sprintf("%d triangles (%d misprints left out, %d not reached from a base, %d ambiguous pairs), fit %d (−%d): R = %.0f km (%.0f–%.0f); %d sides checked against positions (%d contradicted, not drawn); flat map, pole: %.3f–%.3f, best centre (%.1f, %.1f): %.4f–%.4f",
 		len(res.Tris), res.Misprints, res.Unreached, res.Ambiguous, res.Fit.N, res.Fit.Dropped, res.Fit.R, res.Fit.Lo, res.Fit.Hi, res.PosChecked, len(res.PosWarn),
 		res.FlatNP.Lo, res.FlatNP.Hi, res.FlatBest.Lat0, res.FlatBest.Lon0, res.FlatBest.Lo, res.FlatBest.Hi)
+}
+
+// baseRows: [pub, end A, end B, length m, reduction m (null: not stated), height m (null: not printed),
+// reduction / length, where the reduction comes from].
+func baseRows(rows []BaseRow) []any {
+	out := make([]any, 0, len(rows))
+	for _, r := range rows {
+		b := r.Base
+		var red, h, frac any
+		if !math.IsNaN(b.Red) {
+			red = pyjson.Round(b.Red*r.Unit, 4)
+			frac = pyjson.Round(b.Red/b.L, 9)
+		}
+		if b.H != 0 {
+			h = pyjson.Round(b.H*r.Unit, 1)
+		}
+		out = append(out, []any{r.Pub, b.A, b.B, pyjson.Round(b.L*r.Unit, 3), red, h, frac, b.RedFrom})
+	}
+	return out
+}
+
+// Lateral is the test of lateral refraction on adjoining triangles (2026-11-29, owner, after the objection that
+// sideways refraction of the horizontal angles could make the excess). A sight line bent sideways shows each end
+// displaced away from the side the line bows to, so the interior angles at both its ends grow when it bows out of the
+// triangle and shrink when it bows in. Two triangles on OPPOSITE sides of one shared side see the same bend with opposite
+// signs: what it adds to one sum it takes from the other. So (1) the pair's summed excess E₁ + E₂ against its summed area
+// A₁ + A₂ is free of the shared side's lateral refraction, and gives the radius again; (2) if lateral refraction of the
+// shared sides mattered, the residuals of the two triangles (observed excess minus the fit's K·A) would be ANTI-correlated:
+// cov(r₁, r₂) = −σ²_shared. Which side of the shared line each third vertex lies on comes from the printed station
+// positions (sign of a cross product in a local plane: geometry only, no length or radius); pairs are disjoint (each
+// triangle in at most one pair, sides taken in sorted order) and Roy's triangles, without positions, are left out.
+type Lateral struct {
+	Pairs    int
+	Fit      Fit          // pairs as points: E₁ + E₂ against A₁ + A₂
+	Rho, Cov float64      // correlation and covariance (″²) of the two residuals of each pair
+	SDRes    float64      // SD of the single residuals in the pairs (″)
+	SigmaMax float64      // shared-side lateral refraction allowed by the covariance at 2σ (″, one triangle)
+	Pts      [][4]float64 // E₁, A₁ km², E₂, A₂ km²
+}
+
+func LateralPairs(res *Result) Lateral {
+	type key struct {
+		pub string
+		p   pair
+	}
+	sides := map[key][]*Tri{}
+	var keys []key
+	for t := range res.Areas {
+		loc := res.Loc[t]
+		if loc[0] == nil || loc[1] == nil || loc[2] == nil {
+			continue
+		}
+		st := t.Stations()
+		for i := 0; i < 3; i++ {
+			k := key{t.Pub, mkpair(st[(i+1)%3], st[(i+2)%3])}
+			if sides[k] == nil {
+				keys = append(keys, k)
+			}
+			sides[k] = append(sides[k], t)
+		}
+	}
+	sort.Slice(keys, func(i, j int) bool {
+		if keys[i].pub != keys[j].pub {
+			return keys[i].pub < keys[j].pub
+		}
+		if keys[i].p[0] != keys[j].p[0] {
+			return keys[i].p[0] < keys[j].p[0]
+		}
+		return keys[i].p[1] < keys[j].p[1]
+	})
+	// which side of the line a–b the third vertex of t is on (+1 / −1), in a local plane
+	sideOf := func(t *Tri, a, b string) float64 {
+		st, loc := t.Stations(), res.Loc[t]
+		var pa, pb, pc *Position
+		for i := 0; i < 3; i++ {
+			switch st[i] {
+			case a:
+				pa = loc[i]
+			case b:
+				pb = loc[i]
+			default:
+				pc = loc[i]
+			}
+		}
+		if pa == nil || pb == nil || pc == nil {
+			return 0
+		}
+		c := math.Cos(pa.Lat * math.Pi / 180)
+		bx, by := (pb.Lon-pa.Lon)*c, pb.Lat-pa.Lat
+		cx, cy := (pc.Lon-pa.Lon)*c, pc.Lat-pa.Lat
+		return math.Copysign(1, bx*cy-by*cx)
+	}
+	used := map[*Tri]bool{}
+	var L Lateral
+	var pts []Point
+	K := res.Fit.K
+	var r1s, r2s []float64
+	for _, k := range keys {
+		ts := sides[k]
+		sort.Slice(ts, func(i, j int) bool { return ts[i].Page < ts[j].Page || (ts[i].Page == ts[j].Page && ts[i].K < ts[j].K) })
+	outer:
+		for i := 0; i < len(ts); i++ {
+			if used[ts[i]] {
+				continue
+			}
+			si := sideOf(ts[i], k.p[0], k.p[1])
+			for j := i + 1; j < len(ts); j++ {
+				if used[ts[j]] || ts[j] == ts[i] {
+					continue
+				}
+				if sj := sideOf(ts[j], k.p[0], k.p[1]); si != 0 && sj == -si {
+					a, b := ts[i], ts[j]
+					used[a], used[b] = true, true
+					e1, a1, e2, a2 := a.Obs(), res.Areas[a].A, b.Obs(), res.Areas[b].A
+					pts = append(pts, Point{E: e1 + e2, A: a1 + a2, Pub: a.Pub, Page: a.Page})
+					r1s, r2s = append(r1s, e1-K*a1), append(r2s, e2-K*a2)
+					L.Pts = append(L.Pts, [4]float64{e1, a1 / 1e6, e2, a2 / 1e6})
+					break outer
+				}
+			}
+		}
+	}
+	L.Pairs = len(pts)
+	if L.Pairs < 3 {
+		return L
+	}
+	L.Fit = Do(pts, 2)
+	// residual covariance, with the single residuals beyond 3 SD of all left out (outliers of the main fit)
+	all := append(append([]float64(nil), r1s...), r2s...)
+	sd := sampleSD(all)
+	var x, y []float64
+	for i := range r1s {
+		if math.Abs(r1s[i]) < 3*sd && math.Abs(r2s[i]) < 3*sd {
+			x, y = append(x, r1s[i]), append(y, r2s[i])
+		}
+	}
+	n := float64(len(x))
+	mx, my := 0.0, 0.0
+	for i := range x {
+		mx += x[i]
+		my += y[i]
+	}
+	mx, my = mx/n, my/n
+	sxy, sxx, syy := 0.0, 0.0, 0.0
+	for i := range x {
+		sxy += (x[i] - mx) * (y[i] - my)
+		sxx += (x[i] - mx) * (x[i] - mx)
+		syy += (y[i] - my) * (y[i] - my)
+	}
+	L.Cov = sxy / (n - 1)
+	L.Rho = sxy / math.Sqrt(sxx*syy)
+	L.SDRes = math.Sqrt((sxx + syy) / (2*n - 2))
+	// the covariance's standard error ≈ σ²·√((1 + ρ²)/(n − 1)); the shared-side variance allowed at 2σ is −cov + 2·se
+	se := L.SDRes * L.SDRes * math.Sqrt((1+L.Rho*L.Rho)/(n-1))
+	L.SigmaMax = math.Sqrt(math.Max(0, -L.Cov+2*se))
+	return L
+}
+
+func latPts(p [][4]float64) []any {
+	out := make([]any, len(p))
+	for i, q := range p {
+		out[i] = []any{pyjson.Round(q[0], 2), pyjson.Round(q[1], 2), pyjson.Round(q[2], 2), pyjson.Round(q[3], 2)}
+	}
+	return out
 }

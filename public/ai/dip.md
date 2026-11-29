@@ -85,6 +85,8 @@ This is what a mathematician calls an **envelope**: a family of straight lines w
 
 ## Measuring the Earth from one dip angle [evidence: measurement]
 
+Where the radius could enter: refraction: left in, not corrected. Not corrected: al-Bīrūnī could not, and the tab says it makes his radius about 15 % too large. distances: measured on the ground. The mountain's height, measured from the plain with angles and a measured base. inputs: as observed. His dip angle, as he reports it. No flag flips: measurement.
+
 **The mathematics behind it**, curvature as the turn of the vertical between the eye and the horizon, and the same calculation run on readings taken on a plane, which gives no radius: [Curvature](/ai/kappa.md#ka-h2dip).
 
 Turn the formula around. If you can measure your height h and the dip δ, you can solve for R — no satellites, no travel, no second observer:
@@ -110,6 +112,8 @@ An astrolabe, a hill in the Salt Range, and an answer within a fraction of a per
 > **Who did it first: al‑Bīrūnī, around 1018.** The Persian scholar Abū Rayḥān al‑Bīrūnī carried out exactly this measurement from a hill at Nandana, in the Salt Range of what is now Pakistan. He first obtained the hill's height by triangulating it from the plain below, then used an astrolabe to measure the dip of the horizon — reporting roughly 34 arcminutes — and applied the same relation R = h·cos δ/(1 − cos δ). Depending on which cubit he used, his answer corresponds to an Earth radius of about 6,300–6,340 km, within a fraction of a percent of the modern 6,371 km[10]. Eratosthenes had measured the Earth some 1,250 years earlier, but by a completely different route — comparing midday shadow angles at two latitudes — so the *dip method* is credited to al‑Bīrūnī. His accuracy involved some luck: as the table above shows, refraction biases this method by more than 10%, and he had no way to correct for it.
 
 ## Your own dip, measured on a photograph — and the radius it gives [evidence: check — Where the radius enters: the camera's level is set by summits whose angles need their distances in km.]
+
+Where the radius could enter: refraction: correction uses R. That day's air traced along the ray over a sphere. distances: km computed with R. The summits that set the camera's level need their distances in km, from coordinates. inputs: local corrections only. Angles measured on the photograph. A flag flips: check.
 
 The page's author photographed the sea from the plateau de Caussols on 13 June 2026 at 15:23, the eye 1,210 m above it — the photograph used in the Caussols figure above. It can measure the dip itself, without assuming a globe. The sea horizon lies at the same depression all the way round, on a globe and on a plane alike (where that depression is zero), so its slope in the picture gives the camera's roll, and its height is left free. The level is fixed by the two nearby summits, the dome of the Puy de Tourrettes and the Pic de Courmettes, about 7 km off, whose elevation angles come from the LiDAR terrain with flat trigonometry — no curvature at all, the choice most favourable to a plane (with the globe's own geometry they move by under 2′). The scale is the camera's EXIF focal length: one pixel is 1.27′. The horizon is found in 1,350 columns of open sea, scattering 0.9 px about a straight line; the summits are matched to 2.6 px rms. Result: the sea horizon lies **65.0′** below the level. A plane says 0′.
 

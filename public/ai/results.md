@@ -16,7 +16,7 @@ Several tabs do more than check that a radius of 6,371 km fits: they run the mea
 
 [measurement] **Measurements alone: R = 6,374 ± 3 km**, from 5 independent methods, 1.2 standard errors from the mean radius of 6,371 km.
 
-[check] **Checks, kept apart:** R = 6,365 ± 153 km from 5 methods, 0.0 standard errors from 6,371 km.
+[check] **Checks, kept apart:** R = 6,423 ± 153 km from 5 methods, 0.3 standard errors from 6,371 km.
 
 A plane has no radius: the surveying, theodolite and dip methods return an infinite one, and the others find no distances that fit.
 
@@ -33,20 +33,20 @@ A plane has no radius: the surveying, theodolite and dip methods return an infin
 | [Satellites](/ai/sat.md) | Satellite Doppler: receivers' distance from the centre of the orbits | 79 receivers | 6,374 km | 6,365–6,378 km | ± 3 km (1 ⊕ 2) | 96.1 % | −0.8 σ |
 | [Dip](/ai/dip.md) | Al-Bīrūnī: a hill's height and the dip of the horizon, c. 1018 (quoted) | 1 measurement | 6,320 km | 6,300–6,340 km | ± 822 km (0 ⊕ 822) | 0.0 % | −0.1 σ |
 | **[check] Checks: the radius entered their data at some point** | | | | | | | |
-| [Seismology](/ai/seis.md) | Earthquake surface waves: travel time over distance · Where the radius enters: the wave speeds were established with distances measured on the globe. | 479 arrivals | 6,675 km | 5,830–7,041 km | ± 240 km (51 ⊕ 235) | 35.5 % | +1.6 σ |
-| [Surveying](/ai/surv.md) | Reciprocal zenith angles between survey stations · Where the radius enters: the 1900 triangulation sides were reduced to sea level on the spheroid, and the corrected radius uses k = 0.13, a coefficient measured with the radius known. The 1977 EDM distances are raw slope distances; without k they give the measured section below. | 32 pairs | 6,226 km | 6,174–6,322 km | ± 330 km (24 ⊕ 329) | 18.8 % | −0.4 σ |
-| [Theodolite](/ai/ct.md) | Stars setting behind a mountain crest · Where the radius enters: crest angles from distances in km computed from coordinates and map heights. | 28 cases | 6,380 km | 6,043–7,281 km | ± 257 km (217 ⊕ 137) | 31.0 % | +0.1 σ |
-| [Aviation](/ai/avia.md) | An aircraft's weight flying east and west (Eötvös) · Where the radius enters: NOAA removed the Eötvös effect with the GRS80 radii; putting it back needs those radii. | 18 pairs of lines | 6,209 km | 6,115–6,271 km | ± 45 km (34 ⊕ 30) | not counted | −1.0 σ |
-| [Dip](/ai/dip.md) | The author's photograph of the sea from Caussols: the dip of the horizon, with that day's air · Where the radius enters: the camera's level is set by summits whose angles need their distances in km. | 6 variants | 5,645 km | 5,463–6,060 km | ± 494 km (0 ⊕ 494) | 8.4 % | −1.5 σ |
-| [Observation](/ai/obs.md) | The author's sunset of 10 January 2026: the Sun touching a ridge · Where the radius enters: the ridge's distance from the terrain model, the Sun from an ephemeris. | 1 contact | 5,915 km | 5,402–6,478 km | ± 574 km (118 ⊕ 562) | 6.2 % | −0.8 σ |
-| [Moon](/ai/moon.md) | Laser ranges to the Moon from Grasse (station's distance from the centre) · Where the radius enters: the Moon's direction (declination, hour angle) comes from a lunar theory, and the station's geocentric latitude uses the ellipsoid's flattening. | 55 passes | 6,366 km | 6,364–6,368 km | ± 3 km (0 ⊕ 3) | not counted | 0.0 σ |
-| [Orbit](/ai/orb.md) | Doppler shift of the Sun, HARPS-N (local radius at 28.75° N) · Where the radius enters: the observed velocity is rebuilt by adding back a barycentric correction computed from ephemerides, and the Sun's declination comes from one. | 462 days | 6,362 km | 6,351–6,371 km | ± 1 km (1 ⊕ 1) | not counted | 0.0 σ |
+| [Seismology](/ai/seis.md) | Earthquake surface waves: travel time over distance · Where the radius enters: the wave speeds were established with distances measured on the globe. | 479 arrivals | 6,675 km | 5,830–7,041 km | ± 240 km (51 ⊕ 235) | 36.1 % | +1.3 σ |
+| [Surveying](/ai/surv.md) | Reciprocal zenith angles between survey stations · Where the radius enters: the sides of the old triangulations (US 1859–1895, Britain 1858) were reduced to sea level, and the corrected radius uses k = 0.13, a coefficient measured with the radius known. The 1977 EDM distances are raw slope distances; without k they give the measured section below. | 646 pairs | 6,544 km | 6,360–6,643 km | ± 346 km (10 ⊕ 346) | 17.4 % | +0.4 σ |
+| [Theodolite](/ai/ct.md) | Stars setting behind a mountain crest · Where the radius enters: crest angles from distances in km computed from coordinates and map heights. | 28 cases | 6,380 km | 6,043–7,281 km | ± 257 km (217 ⊕ 137) | 31.6 % | −0.2 σ |
+| [Aviation](/ai/avia.md) | An aircraft's weight flying east and west (Eötvös) · Where the radius enters: NOAA removed the Eötvös effect with the GRS80 radii; putting it back needs those radii. | 18 pairs of lines | 6,209 km | 6,115–6,271 km | ± 45 km (34 ⊕ 30) | not counted | −1.3 σ |
+| [Dip](/ai/dip.md) | The author's photograph of the sea from Caussols: the dip of the horizon, with that day's air · Where the radius enters: the camera's level is set by summits whose angles need their distances in km. | 6 variants | 5,645 km | 5,463–6,060 km | ± 494 km (0 ⊕ 494) | 8.5 % | −1.6 σ |
+| [Observation](/ai/obs.md) | The author's sunset of 10 January 2026: the Sun touching a ridge · Where the radius enters: the ridge's distance from the terrain model, the Sun from an ephemeris. | 1 contact | 5,915 km | 5,402–6,478 km | ± 574 km (118 ⊕ 562) | 6.3 % | −0.9 σ |
+| [Moon](/ai/moon.md) | Laser ranges to the Moon from Grasse (station's distance from the centre) · Where the radius enters: the Moon's direction (declination, hour angle) comes from a lunar theory, and the station's geocentric latitude uses the ellipsoid's flattening. | 55 passes | 6,366 km | 6,364–6,368 km | ± 3 km (0 ⊕ 3) | not counted | −0.4 σ |
+| [Orbit](/ai/orb.md) | Doppler shift of the Sun, HARPS-N (local radius at 28.75° N) · Where the radius enters: the observed velocity is rebuilt by adding back a barycentric correction computed from ephemerides, and the Sun's declination comes from one. | 462 days | 6,362 km | 6,351–6,371 km | ± 1 km (1 ⊕ 1) | not counted | −0.4 σ |
 
 ### The two results in detail
 
 **Measurements only** (5 of 5 kept): weighted by the inverse of their variances, **R = 6,374 ± 3 km**, 1.2 standard errors from the mean radius of 6,371 km. χ² = 0.8 for 4 degrees of freedom (Birge ratio 0.46). The most precise, Satellite Doppler: receivers' distance from the centre of the orbits, carries 96 % of the weight; one vote per measurement would give 6,385 km. Set aside at more than 3 standard deviations from the others: none.
 
-**Checks**, kept apart because the radius entered their data at some point, even when it was taken out again (5 of 8 counted): R = 6,365 ± 153 km, 0.0 standard errors from 6,371 km; χ² = 4.6 for 4 degrees of freedom. Shown but not counted: An aircraft's weight flying east and west (Eötvös) ; Laser ranges to the Moon from Grasse (station's distance from the centre) ; Doppler shift of the Sun, HARPS-N (local radius at 28.75° N). Set aside: none. This second result is never mixed into the first.
+**Checks**, kept apart because the radius entered their data at some point, even when it was taken out again (5 of 8 counted): R = 6,423 ± 153 km, 0.3 standard errors from 6,371 km; χ² = 4.5 for 4 degrees of freedom. Shown but not counted: An aircraft's weight flying east and west (Eötvös) ; Laser ranges to the Moon from Grasse (station's distance from the centre) ; Doppler shift of the Sun, HARPS-N (local radius at 28.75° N). Set aside: none. This second result is never mixed into the first.
 
 ### Lines shown but not counted
 

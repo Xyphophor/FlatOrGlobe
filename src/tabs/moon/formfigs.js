@@ -1,4 +1,5 @@
 // Figures de l'onglet moon (epic19).
+import { figFlagBox } from "../../core/rflags.js";
 import { FIG } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { llrRadii, passPoints, passCost, stationRadius } from "./logic.js";
@@ -48,6 +49,7 @@ function figLlrData(tr) {
   L.rows.forEach((r, i) => f.dot(bx(r.R), by - 4 - (i % 4) * 5, { r: 2.4, c: C.globe }));
   f.line(bx(L.q.med), by - 26, bx(L.q.med), by + 6, { c: C.globe, w: 2 });
   f.note(4, 292, tr("fx-llrd-3", "radius from each pass (km) · grey: reference ellipsoid at the station"), { size: 9.5 });
+  figFlagBox(f, 6, 302, { flags: "moon/moon-h2llr" });   // où le rayon pourrait entrer (2026-11-29)
   axesStamp(f, tr, tr("fx-llrd-st", "log residual"));
   return f;
 }

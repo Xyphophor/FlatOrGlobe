@@ -187,6 +187,8 @@ Dependent variable
 
 ## The reverse-engineering, done for real [evidence: check — Where the radius enters: the wave speeds were established with distances measured on the globe.]
 
+Where the radius could enter: refraction: none (no light ray). None: seismic waves, no light ray. distances: angles only, no km. The great-circle angle from the epicentre's and the stations' coordinates, taken as angles. inputs: made with a globe. The wave speeds were established with distances measured on the globe. A flag flips: check.
+
 **Speed × time over angle, run on trips simulated on a sphere and on the flat-earth map**: one radius on the sphere, a radius that depends on the route on the plane: [Curvature](/ai/kappa.md#ka-h2trav).
 
 Experiment 1e above is a recipe for redoing this measurement yourself: download one earthquake, keep the surface wave, read off arrival times, and plot them against distance both ways. This section is that recipe already carried out — not on numbers this page computed, but on 479 real Rayleigh-wave (LR) arrivals picked by real seismograph networks for nine real earthquakes between 2004 and 2022, pulled from the same public bulletin Experiment 1e's tooling talks to.[13] Every row is one instrument's own reading of its own trace.
@@ -219,6 +221,8 @@ Nothing here is fitted to land near 6,371 km: t is a real clock-to-clock arrival
 > **This box is wider than the others on this page, and that is expected.** A few percent of median offset and about a quarter of the range in spread is real crustal heterogeneity: Rayleigh waves at 18–22 s run measurably faster under ocean basins than under continents, and these paths mix both.[15] Other agencies' picks, or purely teleseismic distances, do not tighten it — the spread is in the wave, not in the bookkeeping. It is far below the 60–100% a flat map would need. Real data with its honest scatter, landing in the right place without being tuned to, is worth more than a perfect line computed from the model under test.
 
 ## Correcting for where the wave actually travelled [evidence: check — Where the radius enters: the wave speeds were established with distances measured on the globe.]
+
+Where the radius could enter: refraction: none (no light ray). None: seismic waves, no light ray. distances: angles only, no km. Great-circle angles from coordinates, taken as angles. inputs: made with a globe. The wave speeds, ocean and continent, were established with distances measured on the globe. A flag flips: check.
 
 The cause named above is testable, not just citable. A 20 s wave samples the top of the mantle under thin oceanic crust but stays inside the thicker, slower crust under a continent. For each of the 479 paths, the fraction of the great-circle route over open ocean can be measured from real coastlines, and one global oceanic and one global continental group velocity, both published independently from the same ISC data family as these arrivals,[16] blended by that fraction — *before* looking at any radius, so the correction stays as non-circular as the raw version.
 
@@ -420,6 +424,8 @@ The through-line. The Foucault tab measures the angle between your floor and the
 **See also**[Gravity](/ai/grav.md)[Distances](/ai/dist.md)[Surveying](/ai/surv.md)[Atmosphere](/ai/atmo.md)
 
 ## Does a shape come out of the times alone? [evidence: check — Where the radius enters: what turns the mesh's unit into kilometres is the speed of the law, established with distances measured on the globe; and the readings kept are those the ISC names "P" (compared with a travel-time table built on a spherical Earth), 25–95° from our own relocation, a selection made with a globe fit. The times alone give the shape; this is where the size enters.]
+
+Where the radius could enter: refraction: none (no light ray). None: seismic waves, no light ray. distances: none used. None: the mesh is built from arrival times alone, without coordinates. inputs: made with a globe. What turns the mesh's unit into kilometres is the speed of the law, established with distances measured on the globe; the readings kept are those the ISC names “P”. A flag flips: check.
 
 The mesh of flight times in the Aviation tab, with another pure measure. Take the P arrivals of the 261 earthquakes above, at the 138 stations that read at least 120 of them: 19,813 readings, each one a time and nothing else. No epicentre, no station coordinate, no radius, no Earth model. Every earthquake and every station is a free point, on a plane (two numbers each) or in space (three), and the points move until the times fit one law, *t* = *c*_0 + *g*(*u*): *u* the distance between the two points, *c*_0 a free origin time for each earthquake, *g* one free curve for all of them, because deep paths are faster. The unit of length is the one the law starts with: a kilometre never enters.
 

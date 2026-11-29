@@ -86,7 +86,9 @@ export function mountEot(root, tr) {
     ctx.stroke();
     ctx.strokeStyle = INK; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(cx(6371), iy0); ctx.lineTo(cx(6371), iy1); ctx.stroke(); ctx.setLineDash([]);
     // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : pas de χ²/ν (aucune erreur publiée par lecture du gravimètre)
-    drawFitBox(ctx, ix1, iy0 + 4, { R: D.fit.km, r: D.fit.corr, scatter: `${num(D.fit.rms, 1)} mGal rms`, chi2nu: null, title: `${num(D.fit.n)} ${tr("eo-pairs", "pairs of lines")}`, col: globe, size: wide ? 9.5 : 9, align: "right" });
+    // drapeaux du rayon (2026-11-29) : en large seulement ; le médaillon étroit n'a pas la place (l'encadré de la page et la
+    // figure de l'ajustement joint les portent toujours)
+    drawFitBox(ctx, ix1, iy0 + 4, { flags: wide ? "avia/avia-h2eo" : null, R: D.fit.km, r: D.fit.corr, scatter: `${num(D.fit.rms, 1)} mGal rms`, chi2nu: null, title: `${num(D.fit.n)} ${tr("eo-pairs", "pairs of lines")}`, col: globe, size: wide ? 9.5 : 9, align: "right" });
     label(ctx, tr("eo-inset", "rms (mGal) vs the radius R put in the correction (km)"), ix0, iy0 - 8, { col: SOFT, font: "9.5px system-ui, sans-serif" });
   };
   const next = () => { st.from = st.to; st.to = (st.to + 1) % MODELS.length; st.t = 0; };

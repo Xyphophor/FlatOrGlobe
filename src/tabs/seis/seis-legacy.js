@@ -226,7 +226,7 @@ function seisRadiusFigGeneric(S, hostId, altSuffix, stampSuffix, F = null){
   // l'encadré de l'ajustement de tous les séismes (core/fitbox.js) : la médiane, r des temps contre Δ/v, la dispersion ; pas de
   // χ²/ν, les pointés LR n'ont pas d'erreur publiée
   if (F) { const s = ST[ST.length - 1], a = F[F.length - 1];
-    figFitBox(f, 376, trueLabelY + 14, { R: `${Math.round(s.med).toLocaleString(document.documentElement.lang || "en")} km`, r: a.r, scatter: `${fbNum(a.scat, 1)} min`, chi2nu: null,
+    figFitBox(f, 376, trueLabelY + 14, { flags: host.id === "seisRadiusFig" ? "seis/sq-h7" : "seis/sq-h8", R: `${Math.round(s.med).toLocaleString(document.documentElement.lang || "en")} km`, r: a.r, scatter: `${fbNum(a.scat, 1)} min`, chi2nu: null,
       title: t("sq-radius-all").replace("{k}", S.length - 1).replace(/<[^>]+>/g, ""), col: FIG.C.ink, align: "right" }); }
   f.notToScale(ST[ST.length - 1].n + stampSuffix);
   f.mountIn(host);

@@ -8,6 +8,8 @@ Seventy kilometres from Marseille, on the Calern plateau, a telescope fires lase
 
 ## Laser ranges from Grasse: the radius from times of flight [evidence: check — Where the radius enters: the Moon's direction (declination, hour angle) comes from a lunar theory, and the station's geocentric latitude uses the ellipsoid's flattening.]
 
+Where the radius could enter: refraction: corrected, no R in it. The air's delay as corrected in the archive's normal points, from the pressure and temperature at the telescope; no radius in it (not recomputed here). distances: none used. None: ranges are times of flight. inputs: made with a globe. The Moon's direction comes from a lunar theory, and the station's latitude uses the ellipsoid's flattening. A flag flips: check.
+
 **Each point is a time of flight, about 2.5 s there and back,** and the archive gives 55 passes of six hours or more from Grasse between 2015 and 2025[1][2]. The distance from the Earth's centre to the reflector changes smoothly over a night. The distance from the observatory does not: it carries the observatory's own circle around the axis. For a trial radius R, subtract the observatory's part and see how smooth what is left is. One value makes it smooth to a metre.
 
 $$\rho = \tfrac12\,c\,\tau,\qquad \rho^2 = D^2 - 2DR\cos Z + R^2$$

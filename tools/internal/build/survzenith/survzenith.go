@@ -17,6 +17,22 @@
 // sightlines, measured: s comes from the triangulation (bases and angles, no radius), E from two angles. That is a
 // measure in the sense of rule 10. k itself needs R (k = 1 − R·E/s): a check, with R = 6,371 km as its unit.
 //
+// The same part II also covers the Great Basin lines from Round Top to Pikes Peak (pp. 312-328 of the print), whose
+// Pikes Peak rows are printed a second time there and counted once.
+//
+// A. R. Clarke, Account of the Observations and Calculations of the Principal Triangulation (Ordnance Survey, 1858;
+// public domain). Section IX (pp. 514-539) prints every mean zenith distance of Great Britain and Ireland with the
+// height of the telescope, the number of observations, the height of the object and the reduction (object − telescope)
+// divided by the distance, which brings the sightline to the same height at both ends. Section VIII (pp. 425-495)
+// prints the sides of the triangles, from the measured bases of Lough Foyle and Salisbury Plain and the angles, as
+// log₁₀ feet and feet (sides.csv, extracted from the scan's text layer by research/clarke_sides.py). Each reduction is
+// recomputed from the two heights and the side (agreement 0.25″ or 1.2 %): that checks the digits, the station names
+// and the distance at once. A line is dropped when its recomputed reductions disagree at least as often as they agree.
+// Each direction is the mean of its rows weighted by the number of observations (heliostat and pile together), only
+// rows with a printed reduction. The surveys were not simultaneous (p. 510). Pages 543-548 print 112 reciprocal pairs
+// Clarke computed himself for the refraction, with z + z′ − 180° and k = (1 − (z + z′ − 180°)/v)/2, half the k used
+// here: our pairs are compared with them. Distances are in Ordnance feet, taken as 0.3048 m.
+//
 // Lines observed in different years are Schott's "non-simultaneous reciprocal" lines: the refraction is not the same at
 // both ends, which is part of the scatter. The hourly Round Top-Jackson Butte pairs are simultaneous to the hour.
 package survzenith
@@ -39,6 +55,8 @@ import (
 const (
 	Dir    = "data/surv/zenith/sp4/transcription"
 	Out    = "src/data/presets/ref-zenith.js"
+	DirGB  = "data/surv/zenith/clarke"
+	footM  = 0.3048 // Ordnance standard foot to metres (differs from it by a few parts in 10⁵, far below the scatter)
 	REarth = 6371.0 // km, only as the unit of k (check)
 	arcsec = math.Pi / 180 / 3600
 	// Round Top - Jackson Butte (SP 4 p. 280): s = 72,372.6 m; heights about 3,173 and 714 m
@@ -69,6 +87,8 @@ type Pair struct {
 type Result struct {
 	Rows   []Row
 	Pairs  []Pair
+	GB     []GBPair // Clarke 1858, Great Britain
+	Stats  GBStats
 	Hourly [][]any // [hour, n, mean k, min, max, mean E″]
 	PerDay []any   // [date, hour, k]
 	Meteo  [][]float64
@@ -107,8 +127,10 @@ func region(page string) string {
 		return "Colorado"
 	case p < 300:
 		return "California"
+	case p < 317:
+		return "Hamilton"
 	}
-	return "Hamilton"
+	return "Great Basin"
 }
 
 func readCSV(path string) ([]map[string]string, error) {
@@ -162,7 +184,7 @@ func Compute(root string) (*Result, error) {
 			}
 			row := Row{Page: m["page"], Station: m["station"], Object: m["object"], Flag: m["flag"], Days: f(m["days"]),
 				Obs: obs, Red: red, RedLevel: f(m["red_level"]), RedEcc: f(m["red_ecc"]), LogS: f(m["log_s"]), Year: m["year"]}
-			if !math.IsNaN(obs) {
+			if !math.IsNaN(obs) && !strings.HasPrefix(row.Flag, "misprint") {
 				if d := obs + row.RedLevel + row.RedEcc - red; math.Abs(d) > 0.051 {
 					r.Bad = append(r.Bad, fmt.Sprintf("p%s %s -> %s: observed + reductions differ from reduced by %.1f″", row.Page, row.Station, row.Object, d))
 				}
@@ -219,6 +241,15 @@ func Compute(root string) (*Result, error) {
 		if k.a > k.b {
 			continue
 		}
+		// pp. 333-334 print the Pikes Peak lines of p. 261 again: counted once, and the two printings must agree
+		if first, ok := last[key{"Colorado", k.a, k.b}]; ok && k.g == "Great Basin" {
+			if again := last[k]; math.Abs(first.Red-again.Red) > 0.05 {
+				r.Bad = append(r.Bad, fmt.Sprintf("%s -> %s printed twice: %.1f″ and %.1f″", k.a, k.b, math.Mod(first.Red, 60), math.Mod(again.Red, 60)))
+			}
+			if _, back := last[key{"Colorado", k.b, k.a}]; back {
+				continue
+			}
+		}
 		ra, rb := last[k], last[key{k.g, k.b, k.a}]
 		if rb.Station == "" {
 			continue
@@ -243,6 +274,9 @@ func Compute(root string) (*Result, error) {
 			p.SchottM = m
 		}
 		r.Pairs = append(r.Pairs, p)
+	}
+	if err := r.clarke(root); err != nil {
+		return nil, err
 	}
 	if err := r.hourly(root); err != nil {
 		return nil, err
@@ -354,7 +388,11 @@ func (r *Result) Summary() string {
 		ks = append(ks, p.K)
 		minE = math.Min(minE, p.E)
 	}
-	return fmt.Sprintf("%d rows checked, %d reciprocal lines: every sum above 180° (smallest excess %.0f″), median R/(1−k) %.0f km, median k %.3f; %d hourly simultaneous pairs",
+	var gb []float64
+	for _, p := range r.GB {
+		gb = append(gb, p.Reff)
+	}
+	return fmt.Sprintf("Clarke 1858: %d rows, %d reductions recomputed (%d disagree), %d reciprocal lines (no side %d, no reduction %d, rejected %d), table %d/%d found, %d within 0.25″; median R/(1−k) %.0f km; Schott: ", r.Stats.Rows, r.Stats.Checked, r.Stats.Failed, len(r.GB), r.Stats.NoSide, r.Stats.NoReduction, r.Stats.Rejected, r.Stats.TableFound, r.Stats.Table, r.Stats.TableWithin, med(gb)) + fmt.Sprintf("%d rows checked, %d reciprocal lines: every sum above 180° (smallest excess %.0f″), median R/(1−k) %.0f km, median k %.3f; %d hourly simultaneous pairs",
 		len(r.Rows), len(r.Pairs), minE, med(reff), med(ks), len(r.PerDay))
 }
 
@@ -382,7 +420,19 @@ func (r *Result) File() preset.File {
 	for _, p := range pairs {
 		b.WriteString(" " + pyjson.Dumps(p, pyjson.Compact) + ",\n")
 	}
-	b.WriteString("];\n// Round Top - Jackson Butte 1879, 72.37 km: [hour 1-24, n, mean k, min k, max k, mean E″]\n")
+	st := r.Stats
+	b.WriteString("];\n// Clarke 1858, sections VIII and IX: [number here, station, station, s km, E = ζ₁ + ζ₂ − 180° (″), s/E = R/(1−k) km, k with R = 6,371 km, Clarke's k (half of ours) if among his 112 pairs, else null]\n")
+	b.WriteString("export const ZEN_GB = [\n")
+	for i, p := range r.GB {
+		var ck any
+		if !math.IsNaN(p.ClarkeK) {
+			ck = p.ClarkeK
+		}
+		b.WriteString(" " + pyjson.Dumps([]any{i + 1, p.A, p.B, pyjson.Round(p.S, 3), pyjson.Round(p.E, 1), pyjson.Round(p.Reff, 0), pyjson.Round(p.K, 4), ck}, pyjson.Compact) + ",\n")
+	}
+	b.WriteString("];\n// what the checks did: [rows, reductions recomputed, disagreeing, his table pairs, found again, within 0.25″, largest difference ″]\n")
+	b.WriteString("export const ZEN_GB_CHECKS = " + pyjson.Dumps([]any{st.Rows, st.Checked, st.Failed, st.Table, st.TableFound, st.TableWithin, pyjson.Round(st.TableMaxDiff, 1)}, pyjson.Compact) + ";\n")
+	b.WriteString("// Round Top - Jackson Butte 1879, 72.37 km: [hour 1-24, n, mean k, min k, max k, mean E″]\n")
 	b.WriteString("export const ZEN_HOURLY = " + pyjson.Dumps(hourly, pyjson.Compact) + ";\n")
 	b.WriteString("// the same, one simultaneous pair each: [date, hour, k, E″]\nexport const ZEN_HOURLY_DAYS = [\n")
 	for _, p := range r.PerDay {
@@ -394,7 +444,241 @@ func (r *Result) File() preset.File {
 		Out: Out, Command: "build surv-zenith",
 		Inputs: r.Inputs,
 		Notes: []string{"Reciprocal zenith distances of Schott, USC&GS Special Publication No. 4 (1900), Part II, our transcription;",
-			"checked: observed + reductions = reduced, means of components, log s from both ends."},
+			"checked: observed + reductions = reduced, means of components, log s from both ends.",
+			"And of Clarke, Principal Triangulation (1858): zenith distances of section IX (pp. 514-539), sides of section VIII;",
+			"checked: reductions recomputed from heights and distances, and his 112 reciprocal pairs (pp. 543-548) found again."},
 		Body: b.String(),
 	}
+}
+
+// GBPair is one reciprocal line of Clarke (1858).
+type GBPair struct {
+	A, B          string
+	S, E, Reff, K float64 // km, ″, km, and k with R = 6,371 km
+	NA, NB        int     // observations at each end
+	ClarkeK       float64 // as printed in his table of 112 pairs, NaN if the line is not in it
+}
+
+// GBStats counts what the checks of section IX did.
+type GBStats struct {
+	Rows, Checked, Failed          int // rows transcribed; rows whose reduction was recomputed; of which disagreeing
+	NoSide, NoReduction, Rejected  int // directions seen from both ends but not paired
+	Table, TableFound, TableWithin int // his 112 pairs: found again, and within 0.25″
+	TableMaxDiff                   float64
+}
+
+type gbRow struct {
+	station, object, flag string
+	z, red, tel, obj      float64
+	n                     int
+}
+
+// rowAlias merges the two names under which section IX lists one station (surface and top of a tower).
+var rowAlias = map[string]string{"Leith Hill": "Leith Hill Tower", "Maker Church Tower": "Maker Tower", "Bardon": "Bardon Hill", "Swaffham Tower": "Swaffham Spire"}
+
+func line(a, b string) [2]string {
+	if a > b {
+		a, b = b, a
+	}
+	return [2]string{a, b}
+}
+
+// clarke reads the zenith distances of section IX and the sides of section VIII, pairs the lines observed from both ends,
+// and checks the result against Clarke's own 112 reciprocal pairs.
+func (r *Result) clarke(root string) error {
+	read := func(rel string) ([]map[string]string, error) {
+		r.Inputs = append(r.Inputs, rel)
+		return readCSV(filepath.Join(root, rel))
+	}
+	glob := func(dir string) ([]string, error) {
+		files, err := filepath.Glob(filepath.Join(root, dir, "p*.csv"))
+		sort.Strings(files)
+		for i, fn := range files {
+			rel, _ := filepath.Rel(root, fn)
+			files[i] = filepath.ToSlash(rel)
+		}
+		return files, err
+	}
+	sides := map[[2]string]float64{} // log10 feet
+	recs, err := read(DirGB + "/sides.csv")
+	if err != nil {
+		return err
+	}
+	for _, m := range recs {
+		sides[line(m["station_a"], m["station_b"])] = f(m["log_s_ft"])
+	}
+	rows := map[[2]string][]gbRow{} // by direction
+	files, err := glob(DirGB + "/angles")
+	if err != nil {
+		return err
+	}
+	for _, fn := range files {
+		recs, err := read(fn)
+		if err != nil {
+			return err
+		}
+		for _, m := range recs {
+			z, err := dms(m["z_d"], m["z_m"], m["z_s"])
+			if err != nil {
+				return fmt.Errorf("%s: %w", fn, err)
+			}
+			n, err := strconv.Atoi(m["obs"])
+			if err != nil {
+				return fmt.Errorf("%s: %w", fn, err)
+			}
+			obj := m["object"]
+			if a, ok := rowAlias[obj]; ok {
+				obj = a
+			}
+			x := gbRow{station: m["station"], object: obj, flag: m["flag"], z: z, n: n, red: f(m["reduction"]), tel: f(m["telescope_ft"]), obj: f(m["object_ft"])}
+			rows[[2]string{x.station, x.object}] = append(rows[[2]string{x.station, x.object}], x)
+			r.Stats.Rows++
+		}
+	}
+	// 1: recompute each reduction, (object − telescope)/distance: +1 agrees, −1 does not, 0 not applicable
+	status := func(x gbRow) int {
+		l, ok := sides[line(x.station, x.object)]
+		if !ok || x.flag != "" || math.IsNaN(x.red) || math.IsNaN(x.tel) {
+			return 0
+		}
+		h := x.obj
+		if math.IsNaN(h) {
+			h = 0
+		}
+		pred := (h - x.tel) / math.Pow(10, l) / arcsec
+		if math.Abs(pred-x.red) <= math.Max(0.25, 0.012*math.Abs(pred)) {
+			return 1
+		}
+		return -1
+	}
+	var dirs [][2]string
+	for d, v := range rows {
+		dirs = append(dirs, d)
+		for _, x := range v {
+			if st := status(x); st != 0 {
+				r.Stats.Checked++
+				if st < 0 {
+					r.Stats.Failed++
+				}
+			}
+		}
+	}
+	sort.Slice(dirs, func(i, j int) bool {
+		return dirs[i][0] < dirs[j][0] || dirs[i][0] == dirs[j][0] && dirs[i][1] < dirs[j][1]
+	})
+	// 2: pair
+	for _, d := range dirs {
+		back, ok := rows[[2]string{d[1], d[0]}]
+		if d[0] >= d[1] || !ok {
+			continue
+		}
+		l, ok := sides[line(d[0], d[1])]
+		if !ok {
+			r.Stats.NoSide++
+			continue
+		}
+		yes, no := 0, 0
+		for _, g := range [][]gbRow{rows[d], back} {
+			for _, x := range g {
+				switch status(x) {
+				case 1:
+					yes++
+				case -1:
+					no++
+				}
+			}
+		}
+		if no > 0 && no >= yes {
+			r.Stats.Rejected++
+			continue
+		}
+		var z [2]float64
+		var n [2]int
+		for i, g := range [][]gbRow{rows[d], back} {
+			sum := 0.0
+			for _, x := range g {
+				if math.IsNaN(x.red) || status(x) < 0 || strings.HasPrefix(x.flag, "misprint") {
+					continue
+				}
+				sum += float64(x.n) * (x.z + x.red)
+				n[i] += x.n
+			}
+			z[i] = sum / float64(n[i])
+		}
+		if n[0] == 0 || n[1] == 0 {
+			r.Stats.NoReduction++
+			continue
+		}
+		s := math.Pow(10, l) * footM / 1000
+		e := z[0] + z[1] - 180*3600
+		r.GB = append(r.GB, GBPair{A: d[0], B: d[1], S: s, E: e, Reff: s / (e * arcsec), K: 1 - REarth*e*arcsec/s, NA: n[0], NB: n[1], ClarkeK: math.NaN()})
+	}
+	return r.clarkeTable(root, glob, read)
+}
+
+// clarkeTable reads Clarke's table of 112 pairs, checks it against its own columns and against our pairs.
+func (r *Result) clarkeTable(root string, glob func(string) ([]string, error), read func(string) ([]map[string]string, error)) error {
+	names := map[string]string{}
+	recs, err := read(DirGB + "/table_names.csv")
+	if err != nil {
+		return err
+	}
+	for _, m := range recs {
+		names[m["table"]] = m["section_ix"]
+	}
+	name := func(n string) string {
+		if a, ok := names[n]; ok {
+			return a
+		}
+		return n
+	}
+	ours := map[[2]string]int{}
+	for i, p := range r.GB {
+		ours[line(p.A, p.B)] = i
+	}
+	files, err := glob(DirGB + "/transcription")
+	if err != nil {
+		return err
+	}
+	var vs []float64
+	for _, fn := range files {
+		recs, err := read(fn)
+		if err != nil {
+			return err
+		}
+		for _, m := range recs {
+			za, e1 := dms(m["za_d"], m["za_m"], m["za_s"])
+			zb, e2 := dms(m["zb_d"], m["zb_m"], m["zb_s"])
+			if e1 != nil || e2 != nil {
+				return fmt.Errorf("%s: bad angle on line %s", fn, m["no"])
+			}
+			r.Stats.Table++
+			e, printed, v, ck := za+zb-180*3600, f(m["excess"]), f(m["v"]), f(m["k_clarke"])
+			if math.Abs(e-printed) > 0.151 && !strings.HasPrefix(m["flag"], "misprint") {
+				r.Bad = append(r.Bad, fmt.Sprintf("Clarke %s: angles give %.1f″, printed %.1f″", m["no"], e, printed))
+			}
+			if k := (1 - printed/v) / 2; math.Abs(k-ck) > 0.00016 {
+				r.Bad = append(r.Bad, fmt.Sprintf("Clarke %s: k %.4f, printed %.4f", m["no"], k, ck))
+			}
+			vs = append(vs, v/math.Pow(10, f(m["log_s_ft"])))
+			i, ok := ours[line(name(m["station_a"]), name(m["station_b"]))]
+			if !ok {
+				continue
+			}
+			r.Stats.TableFound++
+			r.GB[i].ClarkeK = ck
+			d := math.Abs(r.GB[i].E - e)
+			r.Stats.TableMaxDiff = math.Max(r.Stats.TableMaxDiff, d)
+			if d <= 0.25 {
+				r.Stats.TableWithin++
+			}
+		}
+	}
+	mid := med(vs)
+	for i, q := range vs {
+		if math.Abs(q/mid-1) > 0.003 {
+			r.Bad = append(r.Bad, fmt.Sprintf("Clarke table row %d: v and distance disagree", i+1))
+		}
+	}
+	return nil
 }

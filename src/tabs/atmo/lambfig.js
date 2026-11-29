@@ -80,7 +80,7 @@ function figPool(t, lang) {
     const TG = TONGA_STATIONS.filter((s) => s.a1 != null && s.a2 != null && okT.has(s.id)), tT = med(TG.map((s) => s.a1 + s.a2));
     const kg = krakGapFits(), KG = kg.rows.filter((_, i) => kg.globe.keep[i]), kr = krakRadii(), tK = med(kr.rows.filter((_, i) => kr.keep[i]).map((r) => r.T));
     const gx = [...TG.map((s) => 1 - tongaTheta(s) / Math.PI), ...KG.map((r) => 1 - r.theta / 180)], gy = [...TG.map((s) => (s.a2 - s.a1) / tT), ...KG.map((r) => r.gap / tK)];
-    figFitBox(f, W - pr, yA + 28, { R: P.med, range: `± ${km(P.sigma)} km`, r: pearson(gx, gy), rOf: t("fb-gapn", "gap ÷ lap, Tonga + Krakatoa"), scatter: `${km(sd)} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${all.length} ${t("fb-laps", "laps")}`, col: C.globe, align: "right" }); }
+    figFitBox(f, W - pr, yA + 28, { flags: "atmo/lp-h1", R: P.med, range: `± ${km(P.sigma)} km`, r: pearson(gx, gy), rOf: t("fb-gapn", "gap ÷ lap, Tonga + Krakatoa"), scatter: `${km(sd)} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${all.length} ${t("fb-laps", "laps")}`, col: C.globe, align: "right" }); }
   return f;
 }
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { equilateralExcessArcsec, sagittaM, zenRow, radiiFromPairs, stats, dms } from "./logic.js";
+import { equilateralExcessArcsec, sagittaM, zenRow, radiiFromPairs, radiiFromLines, stats, dms } from "./logic.js";
 import { SV_TRI, SV_ZEN, SURV_TRI } from "../../data/presets/surv.js";
 
 test("Gauss's equal-area equilateral (82.2 km) gives 14.86″ against the measured 14.85″ -- the tab's best number", () => {
@@ -26,6 +26,20 @@ test("32 reciprocal pairs return a finite radius clustered near 6,371 km after r
   assert.equal(raw.length, 32);
   const a = stats(raw), b = stats(corrected);
   assert.ok(Math.abs(a.med - 7150) < 200, `uncorrected median ~7150: ${a.med}`);
+  assert.ok(Math.abs(b.med - 6371) / 6371 < 0.05, `corrected median within 5% of 6371: ${b.med}`);
+});
+
+test("the radius pool: the seven NGS lines and all of Schott's and Clarke's reciprocal lines, Bislin's 25 counted once", async () => {
+  const { ZEN_ALL } = await import("./zenith.js");
+  // les 25 lignes de Bislin sont parmi celles de Schott (même longueur au mètre près, excès à 6″ près)
+  for (const t of SV_TRI) {
+    const E = (t[1] + t[2] - 180) * 3600;
+    assert.ok(ZEN_ALL.some((p) => Math.abs(p[3] - t[0]) < 0.002 && Math.abs(p[4] - E) < 7), `Bislin ${t[0]} km in Schott`);
+  }
+  const { raw, corrected } = radiiFromLines(SV_ZEN, ZEN_ALL);
+  assert.equal(raw.length, SV_ZEN.length + ZEN_ALL.length);
+  assert.ok(raw.every((x) => x > 0 && isFinite(x)), "every sum above 180°: a finite positive radius");
+  const b = stats(corrected);
   assert.ok(Math.abs(b.med - 6371) / 6371 < 0.05, `corrected median within 5% of 6371: ${b.med}`);
 });
 

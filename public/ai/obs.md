@@ -105,6 +105,8 @@ Expand the sphere formula and the plane's answer falls out first, followed by a 
 
 ## 10 January 2026: one sunset, four ways [evidence: check — Where the radius enters: the ridge's distance from the terrain model, the Sun from an ephemeris.]
 
+Where the radius could enter: refraction: correction uses R. Corrected with k from 0.09 to 0.17. distances: km computed with R. The ridge's distance from a terrain model. inputs: made with a globe. The Sun's position from an ephemeris. A flag flips: check.
+
 The same kind of appointment as the Celestial theodolite tab's 24 November, on the evening of 10 January 2026, when a P900 on a tripod was aimed in advance at the notch where the globe's Sun was due to set. The three drawn panels share that camera — direction, zoom, instant. **A**: the globe, the ephemeris Sun and the ridge with standard refraction. **B**: the same Sun over a plane, whose far ridge stands higher (the globe's ridge dashed). **C**: the plane with its own Sun, a lamp 5,000 km above the point under the real Sun — about 33° right of the frame and 23° up, never setting. **D**: the video itself. **E** and **F**: the same instant seen from above, as in the Azimuth tab — the globe with the point beneath the Sun and the great circle from this viewpoint to it, and the Gleason flat-earth map, where the Sun's bearing, laid off straight from the viewpoint, misses that point.
 
 *[Figure: The same instant on the globe: the Sun's rays, the point beneath the Sun, and the great circle from the viewpoint to it]*

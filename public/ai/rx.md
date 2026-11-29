@@ -73,6 +73,8 @@ x: your position (three unknowns) · δt_sys: your phone's clock, one unknown pe
 
 ## 4.4 Solving from the centre of the Earth [evidence: check — Where the radius enters: satellite orbits broadcast in the WGS84 frame, whose scale was fixed by stations on the ellipsoid.]
 
+Where the radius could enter: refraction: corrected, no R in it. Corrected by the receiver with the broadcast models of the air; no radius in them. distances: none used. None: ranges are times of flight. inputs: made with a globe. Satellite orbits broadcast in the WGS84 frame. A flag flips: check.
+
 The equation is not linear in x, so it is solved in steps. Start from the origin of the coordinates — the centre of the Earth, with no idea where the phone is — compute what each pseudorange should be, compare with the measured one, and move x and the clocks by the least-squares correction. The troposphere, the ionosphere and the 10° elevation mask enter from the fourth step, once x is close enough to have a local horizon. Each instant of your log is solved alone, from the origin again; instants whose residuals exceed 100 m rms are dropped, with no limit on where the position may land; the rest are averaged.
 
 $$\mathbf{H}\,\delta\mathbf{x} = \mathbf{y}, \qquad \delta\mathbf{x} = (\mathbf{H}^{T}\mathbf{H})^{-1}\mathbf{H}^{T}\mathbf{y}, \qquad \mathbf{x}_0 = (0,\ 0,\ 0)$$
@@ -86,6 +88,8 @@ $$\hat{x} = q\cdot\text{round}(x/q), \qquad \sigma = q/\sqrt{12}$$
 x: one coordinate of your solved position · q: the step you chose · x̂: what the code carries · σ: the standard deviation of a rounding error spread evenly over ±q/2, used to weight each participant in the group's fit. The check digits[9] catch a mistyped code; they do not stop anyone from inventing one.
 
 ## 4.6 The group's sphere [evidence: check — Where the radius enters: satellite orbits broadcast in the WGS84 frame, whose scale was fixed by stations on the ellipsoid.]
+
+Where the radius could enter: refraction: corrected, no R in it. Corrected by the receivers with the broadcast models of the air. distances: none used. None: ranges are times of flight. inputs: made with a globe. Satellite orbits broadcast in the WGS84 frame. A flag flips: check.
 
 What makes the radius measurable is the bulge: over the distance L the surface rises above the straight line by s, at true scale in the figure. The sphere through the group is found in two steps — a linear first guess, then least squares on the true distances to the surface — and its uncertainty from the rounding and from the real scatter.
 

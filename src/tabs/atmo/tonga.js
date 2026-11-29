@@ -125,7 +125,7 @@ function figRes(t, lang) {
   // droite, et la dispersion est l'écart type des rayons des stations gardées
   { const rd = numbers().radii.lap, Rs = rd.rows.filter((_, i) => rd.keep[i]).map((r) => r.R);
     const ok = new Set(rd.rows.filter((_, i) => rd.keep[i]).map((r) => r.id)), G = TONGA_STATIONS.filter((s) => s.a1 != null && s.a2 != null && ok.has(s.id));   // r : l'intervalle entre passages contre 2π − 2θ, une droite, stations gardées (règle des 3 σ)
-    figFitBox(f, W - pr, y + 70, { R: res.med, range: `± ${km(res.sigma)} km`, r: pearson(G.map((s) => 2 * Math.PI - 2 * tongaTheta(s)), G.map((s) => s.a2 - s.a1)), rOf: t("fb-gap", "gap, 2π − 2θ"), scatter: `${km(sdOf(Rs))} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${Rs.length} ${t("fb-st", "stations")}`, col: C.globe, align: "right" }); }
+    figFitBox(f, W - pr, y + 70, { flags: "atmo/tg-h1", R: res.med, range: `± ${km(res.sigma)} km`, r: pearson(G.map((s) => 2 * Math.PI - 2 * tongaTheta(s)), G.map((s) => s.a2 - s.a1)), rOf: t("fb-gap", "gap, 2π − 2θ"), scatter: `${km(sdOf(Rs))} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${Rs.length} ${t("fb-st", "stations")}`, col: C.globe, align: "right" }); }
   axesStamp(f, t, t("tg-res-s", "ticks: the alternative reductions"));
   return f;
 }

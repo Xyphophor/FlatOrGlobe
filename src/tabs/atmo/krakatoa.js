@@ -102,7 +102,7 @@ function figRes(t, lang) {
   // droite, et la dispersion est l'écart type des rayons des stations gardées
   { const rd = numbers().radii, Rs = rd.rows.filter((_, i) => rd.keep[i]).map((r) => r.R);
     const g = numbers().gap, gk = g.rows.filter((_, i) => g.globe.keep[i]);   // r : l'intervalle I → II contre 2π − 2θ
-    figFitBox(f, W - pr, y + 70, { R: res.med, range: `± ${km(res.sigma)} km`, r: pearson(gk.map((r) => 2 * Math.PI - 2 * RAD(r.theta)), gk.map((r) => r.gap)), rOf: t("fb-gap", "gap, 2π − 2θ"), scatter: `${km(sdOf(Rs))} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${Rs.length} ${t("fb-st", "stations")}`, col: C.globe, align: "right" }); }
+    figFitBox(f, W - pr, y + 70, { flags: "atmo/kr-h1", R: res.med, range: `± ${km(res.sigma)} km`, r: pearson(gk.map((r) => 2 * Math.PI - 2 * RAD(r.theta)), gk.map((r) => r.gap)), rOf: t("fb-gap", "gap, 2π − 2θ"), scatter: `${km(sdOf(Rs))} km (${t("fb-sd", "SD")})`, chi2nu: null, title: `${Rs.length} ${t("fb-st", "stations")}`, col: C.globe, align: "right" }); }
   axes(f, t, t("tg-res-s", "ticks: the alternative reductions"));
   return f;
 }

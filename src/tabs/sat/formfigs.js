@@ -99,7 +99,7 @@ function figBall(tr) {
   f.note(4, 224, tr("fx-ball-1", "distance from the centre of the orbits (km) against latitude"), { size: 9.5 });
   // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : une ellipse ajustée, pas une droite ; dispersion = rms des distances
   const kept = keptStations(D), rms = Math.sqrt(kept.reduce((q, s) => q + (s.r - E.a * (1 - E.f * Math.sin(s.lat * Math.PI / 180) ** 2)) ** 2, 0) / kept.length);
-  figFitBox(f, X1, 236, { R: `${fbNum(E.a, 1)} km`, r: pearson(kept.map((s) => Math.sin(s.lat * Math.PI / 180) ** 2), kept.map((s) => s.r)), rOf: "r, sin²φ", scatter: `${fbNum(rms, 2)} km rms`, chi2nu: null, title: `${fbNum(kept.length)} ${tr("fx-ball-2", "receivers")} · a, 1/f = ${fbNum(1 / E.f)}`, col: C.globe, align: "right" });
+  figFitBox(f, X1, 236, { flags: "sat/sat-h2ball", R: `${fbNum(E.a, 1)} km`, r: pearson(kept.map((s) => Math.sin(s.lat * Math.PI / 180) ** 2), kept.map((s) => s.r)), rOf: "r, sin²φ", scatter: `${fbNum(rms, 2)} km rms`, chi2nu: null, title: `${fbNum(kept.length)} ${tr("fx-ball-2", "receivers")} · a, 1/f = ${fbNum(1 / E.f)}`, col: C.globe, align: "right" });
   axesStamp(f, tr, tr("fx-ball-st", "axis from 6,350 km"));
   return f;
 }

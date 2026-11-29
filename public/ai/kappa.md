@@ -54,7 +54,7 @@ $${C = 2\pi R \sin\frac{r}{R} \approx 2\pi r - \frac{\pi}{3}\,K\,r^{3}}$$
 
 **The circumference of a circle drawn on the surface.** r is the radius walked along the ground, C the circumference, R the sphere's radius and K = 1/R². The second form holds on any surface for small r: K = 3(2πr − C)/(π r³).
 
-**Every radius on this site is one of these.** The surveyors' triangles add their angles ([1,458 triangles, Surveying](/ai/surv.md#sv-h2tri)); the reciprocal zenith angles of two stations are the triangle with its third corner at the centre ([Elevation angles](/ai/elev.md#2a51c10f), [97 lines, Refraction](/ai/ref.md#rf-hsp4)); the dip of the horizon is the turn of the vertical between the eye and the horizon ([Dip](/ai/dip.md#84acea2b)); Eratosthenes compared two verticals against the same sunlight ([Gravity](/ai/grav.md#gv-h1)); seismic waves and airliners divide a speed times a time by the angle between two places ([Seismology](/ai/seis.md#sq-h7), [Aviation](/ai/avia.md#avia-h2rf)). Each measures an angle and a length, and divides.
+**Every radius on this site is one of these.** The surveyors' triangles add their angles ([1,458 triangles, Surveying](/ai/surv.md#sv-h2tri)); the reciprocal zenith angles of two stations are the triangle with its third corner at the centre ([Elevation angles](/ai/elev.md#2a51c10f), [639 lines, Surveying](/ai/surv.md#sv-hsp4)); the dip of the horizon is the turn of the vertical between the eye and the horizon ([Dip](/ai/dip.md#84acea2b)); Eratosthenes compared two verticals against the same sunlight ([Gravity](/ai/grav.md#gv-h1)); seismic waves and airliners divide a speed times a time by the angle between two places ([Seismology](/ai/seis.md#sq-h7), [Aviation](/ai/avia.md#avia-h2rf)). Each measures an angle and a length, and divides.
 
 ## “It assumes the globe”: run the calculation on a plane
 
@@ -90,7 +90,7 @@ $${\cos\delta = \frac{R}{R+h}} \;\Rightarrow\; \delta \approx \sqrt{\frac{2h}{R}
 
 $${z_A + z_B - 180^\circ = \frac{d}{R}}$$
 
-**Reciprocal zenith angles.** z_A and z_B are the angles from the vertical at each station to the other, d the distance between them, the excess in radians. On a plane the excess is 0 at every distance. With air, light curves down on both surfaces: on the sphere the excess shrinks to d(1 − k)/R, and on a plane the sum falls BELOW 180° by d/ρ, 7.0′ for 100 km with k = 0.13 (ρ = R/k = 49,008 km). The 97 lines surveyed in Colorado and California from 1859 to 1895 all exceed 180°, by 6′ to 56′ ([Refraction](/ai/ref.md#rf-hsp4)).
+**Reciprocal zenith angles.** z_A and z_B are the angles from the vertical at each station to the other, d the distance between them, the excess in radians. On a plane the excess is 0 at every distance. With air, light curves down on both surfaces: on the sphere the excess shrinks to d(1 − k)/R, and on a plane the sum falls BELOW 180° by d/ρ, 7.0′ for 100 km with k = 0.13 (ρ = R/k = 49,008 km). The 639 lines surveyed in the western United States and in Great Britain in the 1800s all exceed 180°, by up to 2.4° ([Surveying](/ai/surv.md#sv-hsp4)).
 
 ## Triangles of 50 to 15,000 km²
 
@@ -137,7 +137,7 @@ $${v\,t = R\,\theta},\qquad \cos\theta = \sin\varphi_1\sin\varphi_2 + \cos\varph
 | Method (real readings) | Plane, 1 reading | Plane, all | Sphere, all |
 | --- | --- | --- | --- |
 | Dip of the horizon ([Dip](/ai/dip.md#84acea2b)) | 45,804,941 km | no radius (r = -0.13) | 6,393 km (r = 1.000) |
-| Reciprocal zenith angles ([Refraction](/ai/ref.md#rf-hsp4)) | negative | no radius (r = 0.10) | 6,372 km (r = 1.000) |
+| Reciprocal zenith angles ([Surveying](/ai/surv.md#sv-hsp4)) | negative | no radius (r = 0.10) | 6,372 km (r = 1.000) |
 | Triangles ([Surveying](/ai/surv.md#sv-h2tri)) | 40,950 km | 215,215 km … ∞ (r = -0.01) | 6,368 km (r = 0.998) |
 | Circle round a post | none (C > 2πr) | no radius (r = -0.06) | 6,387 km (r = 0.998) |
 | Speed × time over angle, flat-earth map ([Aviation](/ai/avia.md#avia-h2rf), [Seismology](/ai/seis.md#sq-h7)) | 6,301 km | 7,676 km, χ²/ν = 253 | 6,371 km, χ²/ν = 0.93 |
@@ -145,7 +145,7 @@ $${v\,t = R\,\theta},\qquad \cos\theta = \sin\varphi_1\sin\varphi_2 + \cos\varph
 
 **So the calculation does not assume the globe.** Given readings from a plane, four of the six methods return what a plane is: a slope compatible with zero, an infinite radius, readings that do not correlate with distance or area. The two others, Eratosthenes under the flat model's nearby Sun and speed × time on the flat-earth map, return a radius that changes with where it is measured. Given readings from a sphere, all six return its radius, and the readings line up. With one or two readings, either surface can give a plausible number: one reading always gives a radius, and any two correlate perfectly. The answer is in the many.
 
-**What the real readings do.** They behave like the sphere's column: the excess of 1,458 triangles grows with their area, the sums of 97 pairs of zenith angles all exceed 180° and grow with the length, the dip grows as the square root of the height, from a beach to an airliner. Each tab linked above shows its readings, its refraction and its flat-model best case. What would have vindicated the plane: readings like the plane's column, with no slope, at every size.
+**What the real readings do.** They behave like the sphere's column: the excess of 1,458 triangles grows with their area, the sums of 639 pairs of zenith angles all exceed 180° and grow with the length, the dip grows as the square root of the height, from a beach to an airliner. Each tab linked above shows its readings, its refraction and its flat-model best case. What would have vindicated the plane: readings like the plane's column, with no slope, at every size.
 
 **See also**[Math](/ai/math.md)[Physics](/ai/phys.md)[Surveying](/ai/surv.md)[Dip](/ai/dip.md)[Elevation angles](/ai/elev.md)[Refraction](/ai/ref.md)[Maps](/ai/map.md)[Gravity](/ai/grav.md)[Results](/ai/results.md)
 

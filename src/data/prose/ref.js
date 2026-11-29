@@ -39,7 +39,7 @@ export const PROSE = [
  {
   "t": "fcap",
   "k": "refReel-cap",
-  "html": "<b>The whole tab in under a minute.</b> Light bending in thinning air; the same curvature taken from the ray and from the ground, which leaves R/(1 − k); why ordinary refraction lifts distant objects over a plane instead of hiding them; 97 reciprocal lines of the 1800s, all above the plane's zero; one line hour by hour in 1879; the k of 300,000 radiosondes of 2026, by day and by night; the 2019 Worthing–Brighton laser test redone in the air its own thermometers measured; the air each model needs for the dip measured at Caussols. Every number is the page's own. Click to pause."
+  "html": "<b>The whole tab in under a minute.</b> Light bending in thinning air; the same curvature taken from the ray and from the ground, which leaves R/(1 − k); why ordinary refraction lifts distant objects over a plane instead of hiding them; 639 reciprocal lines of the 1800s, all above the plane's zero; one line hour by hour in 1879; the k of 300,000 radiosondes of 2026, by day and by night; the 2019 Worthing–Brighton laser test redone in the air its own thermometers measured; the air each model needs for the dip measured at Caussols. Every number is the page's own. Click to pause."
  },
  {
   "t": "formula",
@@ -440,7 +440,7 @@ export const PROSE = [
   "t": "callout",
   "flat": true,
   "k": "rf-r206b",
-  "html": "<b>Where the radius enters here.</b> A GNSS receiver measures its position in a frame centred on the Earth's centre of mass, the point the satellites orbit, and its latitude and longitude are the direction of that position, corrected for the flattening. Seen from the centre, two receivers 1.5 km apart are γ = s/|r| apart, where |r|, about 6,369 km, is their distance from the centre as the satellite system gives it. The radius is measured, not assumed, but it comes from the satellite ephemerides: k = 1 − ε/γ is the old formula k = 1 − ε·R/s with the GNSS radius in place of 6,371 km. This line measures k, not R, and it counts as a check like the rest of this section. Its lesson is the spread: near the ground k is weather, and it takes either sign.",
+  "html": "<b>Where the radius enters here.</b> A GNSS receiver measures its position in a frame centred on the Earth's centre of mass, the point the satellites orbit, and its latitude and longitude are the direction of that position, corrected for the flattening. Seen from the centre, two receivers 1.5 km apart are γ = s/|r| apart, where |r|, about 6,369 km, is their distance from the centre as the satellite system gives it. The radius is measured, not assumed, but it comes from the satellite ephemerides: k = 1 − ε/γ is the old formula k = 1 − ε·R/s with the GNSS radius in place of 6,371 km. This line measures k, not R, and it counts as a check like the rest of this section. Its lesson is the spread: near the ground k is weather, and it takes either sign."
  },
  {
   "t": "notes",
@@ -596,57 +596,6 @@ export const PROSE = [
  },
  {
   "t": "h2",
-  "k": "rf-hsp4",
-  "html": "Ninety-seven lines surveyed in 1859–1895: the effective radius, measured"
- },
- {
-  "t": "notes",
-  "k": "rf-sp4a",
-  "html": "<b>The US Coast and Geodetic Survey measured both zenith angles of almost every line of its transcontinental triangulation,</b> to carry heights from the coast to the Rockies, and Charles Schott printed them station by station<sup class=\"ref\"><a href=\"#s-ref-n16\">[16]</a></sup>. We transcribed <span class=\"cv\" data-v=\"zenRows\">…</span> of them, in eastern Colorado, along the California coast and inland, and around Mount Hamilton, and checked every line against Schott's own arithmetic. <span class=\"cv\" data-v=\"zenN\">…</span> lines were measured from both ends. Schott computed the refraction of each one; on the <span class=\"cv\" data-v=\"zenSchottN\">…</span> lines he gives, our k agrees with his to <span class=\"cv\" data-v=\"zenSchott\">…</span>."
- },
- {
-  "t": "formula",
-  "flat": false,
-  "style": "border-left-color:var(--globe)",
-  "k": "rf-fx-sp4",
-  "fig": "refFxZen",
-  "lines": [
-   {
-    "tex": "E = \\zeta_1 + \\zeta_2 - 180° = \\frac{s}{R}(1-k)",
-    "fallback": "E = ζ₁ + ζ₂ − 180° = (s/R)(1 − k)"
-   },
-   {
-    "tex": "\\frac{s}{E} = \\frac{R}{1-k}",
-    "fallback": "s/E = R/(1 − k)"
-   }
-  ],
-  "gloss": "ζ₁ and ζ₂ are the zenith angles read at the two ends, s the length of the line from the triangulation (bases and angles, no radius). On a sphere the two verticals differ by s/R and the refraction takes back k of it. So s/E is the effective radius R/(1 − k), the one this site uses for sightlines through the air, read from two angles and a length: <b><span class=\"cv\" data-v=\"zenReff\">…</span> km</b> in the median line, <span class=\"cv\" data-v=\"zenReffCo\">…</span> km in dry Colorado, <span class=\"cv\" data-v=\"zenReffCa\">…</span> km on the California coast."
- },
- {
-  "t": "callout",
-  "flat": true,
-  "k": "rf-sp4b",
-  "html": "<b>The flat model, at its best.</b> On a plane both verticals are parallel: with straight light the two angles add to 180°, and with light bent toward the ground, as it is here, to less. Of the <span class=\"cv\" data-v=\"zenN\">…</span> lines, every sum is above 180°; the smallest excess is <span class=\"cv\" data-v=\"zenMinE\">…</span>″, on a line of <span class=\"cv\" data-v=\"zenMinS\">…</span> km, and the excess grows with the length of the line: their correlation is r = <span class=\"cv\" data-v=\"zenCorr\">…</span> (a plane gives r near 0), and the line through zero has the slope of an effective radius of <span class=\"cv\" data-v=\"zenFitReff\">…</span> km. Around it the excesses scatter by <span class=\"cv\" data-v=\"zenScat\">…</span>″, mostly the refraction changing from line to line and from year to year; Schott prints no reading error for each line apart from the adjustment, so no χ²/ν is given. <b>What would vindicate it:</b> sums at or below 180°, or an excess that does not grow with the distance."
- },
- {
-  "t": "notes",
-  "k": "rf-sp4c",
-  "html": "<b>The same line, hour by hour.</b> In September and October 1879 George Davidson's parties at Round Top, 3,173 m up in the Sierra Nevada, and at Jackson Butte in the foothills, 714 m, 72.4 km apart, read each other's zenith angle at the same hour for fourteen days, with thermometers and barometers at both ends<sup class=\"ref\"><a href=\"#s-ref-n16\">[16]</a></sup>. k is <span class=\"cv\" data-v=\"zenNight\">…</span> at night and falls to <span class=\"cv\" data-v=\"zenNoon\">…</span> in the early afternoon, every day: the air near the warm lower slope cools faster with height by day. The sum of the two angles stays above 180° at every one of the <span class=\"cv\" data-v=\"zenPairsH\">…</span> hours."
- },
- {
-  "t": "raw",
-  "class": "fig",
-  "id": "",
-  "k": "x:rf-sp4-fig",
-  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"refFigZenHour\"></div> <div class=\"fcap\">k on the Round Top–Jackson Butte line, hour by hour, September–October 1879: each dot one simultaneous pair of zenith angles, the line their mean. Dashed: the k predicted from the mean temperatures and pressures at the two ends only, k = 503·P/T²·(0.0342 + ΔT/Δh). It follows the night value and misses most of the afternoon dip, which happens in the air near the ground at the lower end, not in the average lapse between the two stations.</div> </div>"
- },
- {
-  "t": "notes",
-  "k": "rf-sp4d",
-  "html": "<b>Limits.</b> Many lines were observed from each end in a different year, so the two angles did not see the same air: Schott called them non-simultaneous, and they carry part of the scatter. k as a number needs the Earth's radius (k = 1 − R·E/s, with R = 6,371 km); R/(1 − k) does not, which is why it is the quantity given above. The reductions to the station mark and for eccentricity are Schott's, a few seconds at most, and the distances are those of the adjusted triangulation."
- },
- {
-  "t": "h2",
   "k": "rf-higra",
   "html": "k in the air of 2026: 300,000 radiosondes"
  },
@@ -714,7 +663,7 @@ export const PROSE = [
  {
   "t": "notes",
   "k": "rf-las2",
-  "html": "<b>Why at night.</b> A laser spot is lost in daylight beyond a few kilometres, so these tests are made after dark. Night is when the air near the surface departs most from the standard 0.13. The radiosondes of the section above give a median k in the lowest layer of <span class=\"cv\" data-v=\"igDay\">…</span> by day and <span class=\"cv\" data-v=\"igNight\">…</span> by night, and the air in which a globe looks flat, k ≥ 1, in <span class=\"cv\" data-v=\"igGe1N\">…</span> % of the night soundings against <span class=\"cv\" data-v=\"igGe1D\">…</span> % of the daytime ones.<sup class=\"ref\"><a href=\"#s-ref-n11\">[11]</a></sup> Davidson's line of 1879 shows the same swing on one line: k <span class=\"cv\" data-v=\"zenNight\">…</span> at night, <span class=\"cv\" data-v=\"zenNoon\">…</span> in the early afternoon.<sup class=\"ref\"><a href=\"#s-ref-n16\">[16]</a></sup> Those layers are tens to hundreds of metres thick. The metre just above water bends far more."
+  "html": "<b>Why at night.</b> A laser spot is lost in daylight beyond a few kilometres, so these tests are made after dark. Night is when the air near the surface departs most from the standard 0.13. The radiosondes of the section above give a median k in the lowest layer of <span class=\"cv\" data-v=\"igDay\">…</span> by day and <span class=\"cv\" data-v=\"igNight\">…</span> by night, and the air in which a globe looks flat, k ≥ 1, in <span class=\"cv\" data-v=\"igGe1N\">…</span> % of the night soundings against <span class=\"cv\" data-v=\"igGe1D\">…</span> % of the daytime ones.<sup class=\"ref\"><a href=\"#s-ref-n11\">[11]</a></sup> Davidson's line of 1879 (<a class=\"xref\" href=\"#tab-surv/sv-hsp4\" data-xref=\"surv\" data-sec=\"sv-hsp4\">Surveying tab</a>) shows the same swing on one line: k <span class=\"cv\" data-v=\"zenNight\">…</span> at night, <span class=\"cv\" data-v=\"zenNoon\">…</span> in the early afternoon.<sup class=\"ref\"><a href=\"#s-ref-n16\">[16]</a></sup> Those layers are tens to hundreds of metres thick. The metre just above water bends far more."
  },
  {
   "t": "notes",

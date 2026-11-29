@@ -7,6 +7,7 @@
 // (buildHome) ; ici chaque carte DESSINE sa figure avec le même générateur
 // FIG (src/core/symbols.js drawHomeFig -- rattrapage UC11). Le schéma
 // d'ouverture de ct (ctFigOpen) vit dans son moteur porté, importé ici.
+import { rfLegend } from "../../core/rflags.js";
 import { makeT } from "../../core/i18n.js";
 import { groupTabs } from "../../data/tabgroups.js";
 import { tabLabel, tabExists } from "../../core/tabs.js";
@@ -107,7 +108,7 @@ export default {
   _legend() {
     const lang = document.documentElement.lang || "en", te = makeT(lang, "evidence");
     return `<section class="ev-legend" id="homeLegend"><h2>${te("legend-h")}</h2><p>${te("legend-p")}</p><ul>` +
-      EV_CLASSES.map((c) => `<li>${evChip(c, lang).trim()} ${te(`legend-${c}`)}</li>`).join("") + `</ul><p>${te("legend-none")}</p></section>`;
+      EV_CLASSES.map((c) => `<li>${evChip(c, lang).trim()} ${te(`legend-${c}`)}</li>`).join("") + `</ul><p>${te("legend-none")}</p><p><span class="rflags rf-measure" style="margin:0 6px 0 0"><span class="rf-chip"><b>k</b> ○</span><span class="rf-chip rf-warn"><b>d</b> ◐</span><span class="rf-chip rf-flip"><b>m</b> ●</span></span>${rfLegend(lang)}</p></section>`;   // drapeaux du rayon (2026-11-29)
   },
 
   teardown() { this._reel?.stop(); },

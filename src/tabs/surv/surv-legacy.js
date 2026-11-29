@@ -6,9 +6,11 @@
 // formulaire global de l'onglet sim) : ici ces lectures retombent sur les
 // valeurs par défaut de la page (R = 6371 km, k = 0.13) quand l'élément
 // n'existe pas -- voir legacy-helpers.js.
+import { figFlagBox } from "../../core/rflags.js";
 import { setupCanvas, niceLen } from "../../core/canvas.js";
 import { $, DEG, RAD, fillPresetSelect, fmtAngle, fmtDist, fmtDiff, expNum, dipSetRate, dipHm } from "../../core/legacy-helpers.js";
 import { FIG } from "../../core/fig.js";
+import { ZEN_ALL } from "./zenith.js";
 import { norm3, addS } from "../../core/camera3d.js";
 import { magRot, magPoly, magPanelBox, magLat2r, magSgn } from "../mag/shared.js";
 import { drawGlobe25, globeVec } from "../../core/globe25d.js";
@@ -16,7 +18,8 @@ import { makeT } from "../../core/i18n.js";
 const TD = Math.PI / 180;
 
 let t = (k) => k;
-export function setSurvLang(lang) { t = makeT(lang, "surv"); }
+let svLang = "en";
+export function setSurvLang(lang) { t = makeT(lang, "surv"); svLang = lang; }
 
 // ---- Tab 7: geodetic surveying ----
 const SURV = { lvl: 0, tri: 0 };
@@ -287,19 +290,21 @@ const SV_TRI = [
   [123.697,90.461667,90.525028],[108.825,90.519806,90.331972],[122.287,90.140250,90.827722],
   [112.907,89.990417,90.914944],
 ];
+// 2026-11-29 : les sept lignes NGS et toutes les lignes réciproques de Schott et Clarke (section sv-hsp4) ; les 25 lignes de
+// Bislin (SV_TRI) sont parmi celles de Schott et ne comptent plus deux fois (radiiFromLines de logic.js, même calcul)
 function svRadii(){
   const raw = [];
-  SV_TRI.forEach(t => raw.push(t[0] / ((t[1] + t[2] - 180) * Math.PI / 180)));
   SV_ZEN.forEach(o => raw.push((o.d/1000) / ((svDms(o.z1) + svDms(o.z2) - 180) * Math.PI / 180)));
+  ZEN_ALL.forEach(p => raw.push(p[3] / (p[4] / 3600 * Math.PI / 180)));
   return [[t("sv-no-correction"), raw, "flat"],
           ["k = 0.13", raw.map(x => 0.87 * x), "globe"]];
 }
 function svFigR(){
   const C = FIG.C, S = svRadii();
   const f = FIG.make({ w:380, h:176,
-    alt:"Earth radius from 32 reciprocal zenith angle pairs, uncorrected and with standard refraction" });
+    alt:`Earth radius from ${S[0][1].length} reciprocal zenith angle pairs, uncorrected and with standard refraction` });
   const ST = S.map(q => ctStats(q[1]));
-  const VMAX = 8000, X0 = 116, X1 = 340;
+  const VMAX = 9000, X0 = 116, X1 = 340;   // 8 000 avant 2026-11-29 : les lignes britanniques vont jusqu’à 8 800 km
   const bx = v => Math.max(X0 - 6, Math.min(X1 + 10, X0 + v / VMAX * (X1 - X0)));
   [0, 2000, 4000, 6000, 8000].forEach(v => {
     f.dash(bx(v), 26, bx(v), 118, { c:"#e7e3da", dash:"3 3" });
@@ -318,14 +323,20 @@ function svFigR(){
     s.out.forEach(o => f.dot(bx(o), y, { r:2.2, c:col }));
   });
   f.note(4, 156, t("sv-fig-radius-axis"));
+  figFlagBox(f, 6, 172, { flags: "surv/sv-h2laser", lang: svLang });   // 2026-11-29 : où le rayon pourrait entrer
   f.notToScale(ST[0].n + " reciprocal pairs");
   f.mountIn($("sv-figR"));
+}
+// la plus courte et la plus longue des paires, en km entiers
+function svSpan(){
+  const d = [...SV_ZEN.map(o => o.d / 1000), ...ZEN_ALL.map(p => p[3])];
+  return [Math.min(...d), Math.max(...d)].map(x => Math.round(x).toLocaleString(svLang));
 }
 function svReadR(){
   const S = svRadii(), a = ctStats(S[0][1]), b = ctStats(S[1][1]);
   const pc = m => ((m - 6371) / 6371 * 100).toFixed(1);
   $("sv-readR").innerHTML =
-    `<span>${t("sv-read-pairs").replace("{n}", a.n)}</span>` +
+    `<span>${t("sv-read-pairs").replace("{n}", a.n.toLocaleString(svLang)).replace("{a}", svSpan()[0]).replace("{b}", svSpan()[1])}</span>` +
     `<span class="f">${t("sv-read-uncorrected").replace("{v}", a.med.toFixed(0)).replace("{pc}", pc(a.med))}</span>` +
     `<span class="g">${t("sv-read-k").replace("{v}", b.med.toFixed(0)).replace("{pc}", pc(b.med))}</span>` +
     `<span>${t("sv-read-infinity")}</span>`;

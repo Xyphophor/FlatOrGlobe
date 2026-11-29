@@ -33,6 +33,8 @@ class Fig {
     this.stamped = false;
   }
   add(e) { this.svg.appendChild(e); return e; }
+  /** Agrandit la figure vers le bas (2026-11-29 : l'encadré des drapeaux sous un graphe ne doit pas être coupé). */
+  grow(h) { if (h > this.h) { this.h = Math.ceil(h); this.svg.setAttribute("viewBox", `0 0 ${this.w} ${this.h}`); } }
 
   /* ---- traits ---------------------------------------------------------- */
   line(x1, y1, x2, y2, o = {}) {

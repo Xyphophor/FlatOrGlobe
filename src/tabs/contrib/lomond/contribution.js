@@ -121,7 +121,8 @@ export default {
   figs: { lmFxFrac: figFrac, lmFxK: figK },
   // sa ligne et son paragraphe dans la statistique de l'air de l'onglet ref (2026-11-13), chargés à la demande
   air: () => import("./air.js"),
-  canaries: ["East Lomond", "Bass Rock", "KenRDKAB", "contrib-lomond", "lmAnim", "LOM_SITE"],
+  // « East Lomond » seul est aussi une station de la triangulation de Clarke (src/data/presets/ref-zenith.js)
+  canaries: ["East Lomond Hill", "Bass Rock", "KenRDKAB", "contrib-lomond", "lmAnim", "LOM_SITE"],
   photos: ["photos/contrib-lomond-"],
   start(container, tv, lang) {
     return Promise.all([import("../../../data/presets/contrib-lomond.js"), import("./anim.js")]).then(([D, { mountLomond }]) => {

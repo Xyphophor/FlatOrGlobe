@@ -6,6 +6,7 @@
 // formulaire global de l'onglet sim) : ici ces lectures retombent sur les
 // valeurs par défaut de la page (R = 6371 km, k = 0.13) quand l'élément
 // n'existe pas -- voir legacy-helpers.js.
+import { figFlagBox } from "../../core/rflags.js";
 import { exportBusy } from "../../core/motion.js";
 import { setupCanvas, niceLen } from "../../core/canvas.js";
 import { $, DEG, RAD, fillPresetSelect, fmtAngle, fmtDist, fmtDiff, expNum, dipSetRate, dipHm } from "../../core/legacy-helpers.js";
@@ -705,6 +706,7 @@ function ctFigR(){
     s.out.forEach(o => f.dot(bx(o), y, { r:2.2, c:col }));
   });
   f.note(4, 190, "recovered radius, thousands of km");
+  figFlagBox(f, 6, 194, { flags: "ct/ct-h2h" });   // où le rayon pourrait entrer (2026-11-29)
   f.notToScale(ST[0].n + " cases beyond 20 km");
   f.mountIn($("ct-figR"));
 }

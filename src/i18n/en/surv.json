@@ -45,7 +45,7 @@
   "sv-th-planek": "plane k",
   "sv-th-planedt": "plane dT/dh",
   "sv-fig-radius-axis": "radius, thousands of km",
-  "sv-read-pairs": "{n} reciprocal pairs, 18 to 157 km",
+  "sv-read-pairs": "{n} reciprocal pairs, {a} to {b} km",
   "sv-read-uncorrected": "uncorrected <b>{v} km</b> · +{pc} %",
   "sv-read-k": "at k = 0.13 <b>{v} km</b> · {pc} %",
   "sv-read-infinity": "a plane requires infinity",

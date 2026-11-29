@@ -172,7 +172,7 @@ function readLines(s, T) {
     out.push([`${T("msr-v0")}: ${num(r.v, 1)} km/s → R = ${num(100 * r.v * M.space.R)} km`, REEL_COL.ink, true]);
     out.push([`${T("msr-shape")} · ${T("msr-space")} ${sec(M.space.stress)} · ${T("msr-radial")} ${num(r.rel * 100, 1)} %`, TEAL, false]);
     // l'encadré de l'ajustement (core/fitbox.js) : une forme ajustée, pas une droite ; dispersion = rms des temps P
-    out.fitBox = { R: 100 * r.v * M.space.R, r: "na", scatter: `${sec(M.space.stress)} rms`, chi2nu: null, title: `${num(NS)} ${T("msr-stations")}`, col: TEAL };
+    out.fitBox = { flags: "seis/ms-h2", R: 100 * r.v * M.space.R, r: "na", scatter: `${sec(M.space.stress)} rms`, chi2nu: null, title: `${num(NS)} ${T("msr-stations")}`, col: TEAL };
   }
   if (r.law) {
     const w = r.law, name = w.tag === "fit" ? T("msr-fitted") : w.tag === "linear" ? T("msr-const") : `${T("msr-shift")} ${w.tag.replace("-", "−")}`;

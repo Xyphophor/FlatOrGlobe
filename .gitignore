@@ -65,3 +65,4 @@ __pycache__/
 # dont les données restent hors git : ils disent d'où vient le fichier, son hash, et pourquoi il n'est pas là
 !/data/**/
 !/data/**/*.explain
+/data/surv/zenith/clarke/raw/**

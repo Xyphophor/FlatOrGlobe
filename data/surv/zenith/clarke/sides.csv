@@ -1,0 +1,793 @@
+station_a,station_b,log_s_ft,source
+Acklam Wold,Botton Head,5.16125,feet
+Acklam Wold,Clifton Beacon,5.37311,feet
+Acklam Wold,Crowle,5.20677,feet
+Acklam Wold,Garforth Cliff,5.20354,feet
+Acklam Wold,Great Whernside,5.42072,feet
+Acklam Wold,York Minster,4.85478,feet
+Arbury Hill,Bardon Hill,5.25641,feet
+Arbury Hill,Broadway Tower,5.19937,feet
+Arbury Hill,Dunstable,5.30314,agreeing
+Arbury Hill,Hanslope Spire,4.97902,feet
+Arbury Hill,Malvern,5.40979,feet
+Arbury Hill,Naseby Tower,4.90392,feet
+Arbury Hill,White Horse Hill,5.39840,feet
+Arrenig,Cyrn-y-Brain,5.12567,feet
+Arrenig,Garreg,5.22743,feet
+Arrenig,Llanelian,5.09247,agreeing
+Axedge,Bardon Hill,5.37004,feet
+Axedge,Holme Moss,5.05201,feet
+Axedge,Ingleborough,5.54975,feet
+Axedge,Lincoln Minster,5.49066,feet
+Axedge,Mowcopt,4.85806,feet
+Axedge,Pendle Hill,5.38805,feet
+Axedge,Snowdon,5.67279,feet
+Axedge,Whittle,5.23794,feet
+Back Tor,Clifton Beacon,5.02781,feet
+Back Tor,Crowle,5.30938,agreeing
+Back Tor,Holme Moss,4.77558,feet
+Back Tor,Lincoln Minster,5.42116,agreeing
+Baconsthorpe Tower,Bunwell Tower,5.16028,agreeing
+Baconsthorpe Tower,Docking Tower,5.07489,feet
+Baconsthorpe Tower,Hingham Tower,5.07593,feet
+Baconsthorpe Tower,Norwich Spire,4.99227,feet
+Baconsthorpe Tower,Swaffham Spire,5.13329,feet
+Ballycreen,Forth,5.35056,feet
+Ballycreen,Precelly,5.70085,feet
+Ballycreen,Snowdon,5.70545,feet
+Ballycreen,Tara,4.93751,feet
+Balsham Tower,Cambridge Obsy,4.76489,feet
+Balsham Tower,Ely Minster,4.99008,feet
+Balsham Tower,Lawshall Tower,4.96100,feet
+Balsham Tower,Swaffham Spire,5.31279,feet
+Balsham Tower,Tharfield,4.95414,feet
+Balsham Tower,Thaxted Spire,4.81652,feet
+Banstead,Chingford,5.10106,feet
+Banstead,Epping Poor House,5.20667,feet
+Banstead,Hanger Hill Tower,4.89029,feet
+Banstead,Leith Hill Tower,4.79725,feet
+Banstead,Severndroog,4.91965,feet
+Banstead,St Paul's,4.88374,agreeing
+Bardon Hill,Broadway Tower,5.44254,feet
+Bardon Hill,Buckminster Spire,5.15025,feet
+Bardon Hill,Lincoln Minster,5.40947,feet
+Bardon Hill,Long Mount,5.54205,feet
+Bardon Hill,Malvern,5.50264,feet
+Bardon Hill,Mowcopt,5.38966,feet
+Bardon Hill,Naseby Tower,5.13802,feet
+Bardon Hill,Tilton,5.01581,feet
+Barrow Hill,Blackdown,5.49842,feet
+Barrow Hill,Hensbarrow,5.42952,feet
+Barrow Hill,Pillesdon,5.46416,feet
+Barrow Hill,Ryder's Hill,5.04667,feet
+Baurtregaum,Bencorr,5.67626,feet
+Baurtregaum,Brandon,4.98140,feet
+Baurtregaum,Keeper,5.60433,feet
+Beachy Head,Ditchling,5.00899,feet
+Beachy Head,Dunnose,5.53083,table
+Beachy Head,Frittenfield,5.33540,feet
+Beachy Head,Leith Hill Tower,5.33162,feet
+Beacon Hill,Butser Hill,5.27048,feet
+Beacon Hill,Coringdon,5.32457,feet
+Beacon Hill,Dunnose,5.37864,feet
+Beacon Hill,Inkpen,4.93072,feet
+Beacon Hill,Mendip,5.27651,feet
+Beacon Hill,Milk Hill,4.88216,feet
+Beacon Hill,Stoke Hill,4.92655,feet
+Beacon Hill,Swyre Barrow,5.35740,feet
+Beacon Hill,Westbury Down,5.00211,feet
+Beacon Hill,Wingreen,5.05889,feet
+Ben Cheilt,Ben Clibrig,5.30352,feet
+Ben Cheilt,Ben Hutig,5.36739,feet
+Ben Cheilt,Ben Macdui,5.66324,feet
+Ben Cheilt,Corryhabbie,5.55458,feet
+Ben Cheilt,Cowhythe,5.43388,feet
+Ben Cheilt,Dunnet Head,5.10444,feet
+Ben Cheilt,Knock,5.46788,feet
+Ben Cheilt,Mormonth,5.56877,feet
+Ben Cheilt,South Ronaldshay,5.27386,feet
+Ben Cleugh,Ben Lawers,5.20427,table
+Ben Cleugh,Ben Lomond,5.24548,feet
+Ben Cleugh,Ben Macdui,5.51034,feet
+Ben Cleugh,Ben Nevis,5.52480,table
+Ben Cleugh,Calton Hill,5.16540,feet
+Ben Cleugh,Dunrich,5.40510,feet
+Ben Cleugh,East Lomond,5.05475,feet
+Ben Cleugh,Glashmeal,5.42136,feet
+Ben Cleugh,Goat Fell,5.55201,table
+Ben Cleugh,Hart Fell,5.46828,table
+Ben Cleugh,Merrick,5.61129,table
+Ben Cleugh,Mount Battock,5.54092,table
+Ben Cleugh,Sayrs Law,5.40925,feet
+Ben Clibrig,Ben Hutig,5.06847,feet
+Ben Clibrig,Ben Macdui,5.65297,feet
+Ben Clibrig,Ben Wyvis,5.31359,feet
+Ben Clibrig,Corryhabbie,5.60487,feet
+Ben Clibrig,Dunnet Head,5.40573,feet
+Ben Clibrig,Fashven,5.18161,feet
+Ben Clibrig,Fitty Hill,5.67036,feet
+Ben Clibrig,Monach,5.56590,feet
+Ben Clibrig,Scarabin,5.19896,feet
+Ben Clibrig,Storr,5.63913,feet
+Ben Clibrig,Wart Hill Hoy,5.50202,feet
+Ben Heynish,"Ben More, Mull",5.26570,feet
+Ben Heynish,"Ben More, South Uist",5.48115,feet
+Ben Heynish,Ben Tartevil,5.45321,feet
+Ben Heynish,Storr,5.61456,feet
+Ben Hutig,Ben Wyvis,5.50373,feet
+Ben Hutig,Cnoc-ghiubhais,4.95785,feet
+Ben Hutig,Dunnet Head,5.34611,feet
+Ben Hutig,Fashven,4.87000,feet
+Ben Hutig,Fitty Hill,5.59341,feet
+Ben Hutig,North Rona,5.50904,feet
+Ben Hutig,Scarabin,5.33083,feet
+Ben Hutig,South Ronaldshay,5.49206,feet
+Ben Hutig,Wart Hill Hoy,5.40976,feet
+Ben Lawers,Ben Lomond,5.18800,feet
+Ben Lawers,Ben Macdui,5.34547,feet
+Ben Lawers,"Ben More, Mull",5.56241,feet
+Ben Lawers,Ben Nevis,5.26093,table
+Ben Lawers,Calton Hill,5.47943,feet
+Ben Lawers,East Lomond,5.36317,feet
+Ben Lawers,Glashmeal,5.32036,feet
+Ben Lawers,Goat Fell,5.59102,feet
+Ben Lawers,Hart Fell,5.65121,feet
+Ben Lawers,Jura,5.63569,table
+Ben Lawers,Mamsuil,5.50952,feet
+Ben Lawers,Merrick,5.71265,feet
+Ben Lawers,Sayrs Law,5.60836,feet
+Ben Lomond,"Ben More, Mull",5.46726,feet
+Ben Lomond,Ben Nevis,5.36908,feet
+Ben Lomond,Calton Hill,5.48907,feet
+Ben Lomond,Dunrich,5.57204,feet
+Ben Lomond,Goat Fell,5.37281,feet
+Ben Lomond,Hart Fell,5.58195,feet
+Ben Lomond,Jura,5.47629,feet
+Ben Lomond,Knocklayd,5.70120,feet
+Ben Lomond,Merrick,5.58593,feet
+Ben Lomond,Sayrs Law,5.62393,feet
+Ben Macdui,Ben Nevis,5.45432,feet
+Ben Macdui,Ben Wyvis,5.45614,feet
+Ben Macdui,Corryhabbie,5.13736,feet
+Ben Macdui,Dudwick,5.54284,agreeing
+Ben Macdui,Glashmeal,4.97220,feet
+Ben Macdui,Mamsuil,5.47441,feet
+Ben Macdui,Mount Battock,5.27887,feet
+Ben Macdui,Sayrs Law,5.69059,feet
+Ben Macdui,Scarabin,5.62375,feet
+Ben Macdui,Scournalapich,5.47208,feet
+"Ben More, Mull","Ben More, South Uist",5.60014,feet
+"Ben More, Mull",Ben Nevis,5.38877,feet
+"Ben More, Mull",Ben Tartevil,5.43151,feet
+"Ben More, Mull",Goat Fell,5.52749,feet
+"Ben More, Mull",Jura,5.28072,feet
+"Ben More, Mull",Merrick,5.75375,feet
+"Ben More, South Uist",Ben Nevis,5.68727,feet
+"Ben More, South Uist",Cleisham,5.43844,feet
+"Ben More, South Uist",Jura,5.74794,feet
+"Ben More, South Uist",Mamsuil,5.63386,table
+"Ben More, South Uist",Scournalapich,5.64709,feet
+"Ben More, South Uist",Storr,5.37556,feet
+Ben Nevis,Ben Wyvis,5.52253,feet
+Ben Nevis,Corryhabbie,5.61443,feet
+Ben Nevis,Jura,5.58509,feet
+Ben Nevis,Mamsuil,5.25055,feet
+Ben Nevis,Scournalapich,5.32108,feet
+Ben Nevis,Storr,5.54353,feet
+Ben Tartevil,Slieve Snaght,5.42716,feet
+Ben Tartevil,Trostan,5.40745,feet
+Ben Wyvis,Corryhabbie,5.47436,feet
+Ben Wyvis,Knock,5.55047,agreeing
+Ben Wyvis,Scarabin,5.44033,feet
+Ben Wyvis,Scournalapich,5.53247,feet
+Bencorr,Brandon,5.67698,feet
+Bencorr,Keeper,5.63820,feet
+Bencorr,Knockalongy,5.52592,feet
+Bencorr,Nephin,5.31493,feet
+Bencorr,Slieve More,5.28472,feet
+Berkhampstead,Chingford,4.71710,feet
+Berkhampstead,Dunstable,5.00421,feet
+Berkhampstead,Epping Poor House,4.77357,feet
+Berkhampstead,Leith Hill Tower,5.34072,feet
+Berkhampstead,Severndroog,5.05663,feet
+Berkhampstead,St Paul's,4.94879,feet
+Berkhampstead,Tharfield,4.98842,feet
+Berkhampstead,Thaxted Spire,5.10669,feet
+Berkhampstead,Wrotham,5.26884,feet
+Black Comb,Criffel,5.41067,feet
+Black Comb,Ingleborough,5.30542,feet
+Black Comb,Merrick,5.60445,agreeing
+Black Comb,Pendle Hill,5.41995,feet
+Black Comb,Sca Fell,4.88074,feet
+Black Comb,Snowdon,5.66609,feet
+Black Comb,South Berule,5.46199,feet
+Black Comb,Whittle,5.49764,agreeing
+Blackdown,Coringdon,5.11877,feet
+Blackdown,Dunnose,5.49740,table
+Blackdown,High Wilhays,5.53016,agreeing
+Blackdown,Horton's Gazebo,5.17818,agreeing
+Blackdown,Nodes Beacon,5.36881,agreeing
+Blackdown,Pillesdon,4.89830,agreeing
+Blackdown,Ryder's Hill,5.50337,feet
+Blackdown,Swyre Barrow,5.03975,feet
+Blackheddon,Cheviot,4.86730,feet
+Blackheddon,Lumsden,5.05542,feet
+Blackheddon,Mordington,4.83519,agreeing
+Blackheddon,Sayrs Law,5.23217,feet
+Blue Hill,Brimmond,4.55680,feet
+Blue Hill,Dudwick,5.09364,feet
+Blue Hill,Layton,4.84978,feet
+Blue Hill,Little Stirling,5.16741,feet
+Blue Hill,Mormonth,5.27081,feet
+Blue Hill,Mount Battock,5.12563,feet
+Blue Hill,Over Hill,4.76995,feet
+Blue Hill,Tarbathy,4.64628,feet
+Boston Tower,Buckminster Spire,5.21044,feet
+Boston Tower,Docking Tower,5.16380,feet
+Boston Tower,Easton Tower,5.21956,feet
+Boston Tower,Lincoln Minster,5.16426,feet
+Boston Tower,Lynn Tower,5.09770,feet
+Boston Tower,Swaffham Spire,5.29884,feet
+Boston Tower,Walpole St Peter's,5.02721,feet
+Botton Head,Cheviot,5.65369,feet
+Botton Head,Cross Fell,5.50042,feet
+Botton Head,Easington,4.89099,feet
+Botton Head,Great Whernside,5.33161,feet
+Botton Head,Water Crag,5.33959,feet
+Botton Head,Wordeslow,5.24788,feet
+Botton Head,York Minster,5.21003,feet
+Brandon,Cambridge Obsy,5.13602,feet
+Brandon,Ely Minster,4.90318,feet
+Brandon,Hingham Tower,5.01043,feet
+Brandon,Lawshall Tower,4.97505,feet
+Brandon,South Lopham Tower,4.92390,feet
+Brandon,Swaffham Spire,4.95308,feet
+Brandon Down,Burleigh Moor,5.17839,feet
+Brandon Down,Collier Law,4.80065,feet
+Brandon Down,Easington,5.27936,feet
+Brandon Down,Water Crag,5.17031,feet
+Brandon Down,Wordeslow,4.80255,feet
+Brassa,Fair Isle,5.37139,feet
+Brassa,Fetlar,5.26503,feet
+Brassa,Foula,5.26058,feet
+Brassa,Ronas,5.20567,feet
+Brassa,Saxavord,5.41358,feet
+Brassa,Yell,5.18245,agreeing
+Brimmond,Dudwick,5.01041,feet
+Brimmond,Knock,5.26494,feet
+Brimmond,Layton,4.76065,feet
+Brimmond,Mormonth,5.21045,feet
+Brimmond,Mount Battock,5.11121,feet
+Brimmond,Over Hill,4.60126,feet
+Broadway Tower,Cradle,5.46425,feet
+Broadway Tower,Malvern,5.06810,feet
+Broadway Tower,White Horse Hill,5.24236,feet
+Brown Willy,Deadman,5.15373,feet
+Brown Willy,Dunkery,5.49704,feet
+Brown Willy,Hensbarrow,4.95816,feet
+Brown Willy,High Wilhays,4.85181,feet
+Brown Willy,Lundy Island,5.32445,feet
+Brown Willy,Paracombe,5.43732,feet
+Brown Willy,Trevose Head,5.00501,feet
+Buckminster Spire,Easton Tower,4.87018,feet
+Buckminster Spire,Lincoln Minster,5.21268,feet
+Buckminster Spire,Tilton,4.82755,feet
+Bunwell Tower,Laxfield Tower,4.93982,feet
+Bunwell Tower,Mickfield Tower,5.00807,feet
+Bunwell Tower,Norwich Spire,4.80628,agreeing
+Bunwell Tower,South Lopham Tower,4.66092,agreeing
+Bunwell Tower,Swaffham Spire,5.05417,feet
+Bunwell Tower,Tofts Tower,4.99555,feet
+Burleigh Moor,Collier Law,5.32446,feet
+Burleigh Moor,Easington,4.62612,agreeing
+Burleigh Moor,Wordeslow,5.11420,feet
+Burnswark,Criffel,4.96680,feet
+Burnswark,Cross Fell,5.34179,feet
+Burnswark,Hart Fell,5.06872,feet
+Burnswark,Merrick,5.39728,feet
+Burnswark,Sca Fell,5.37014,feet
+Butser Hill,Coringdon,5.42430,feet
+Butser Hill,Dean Hill,5.19351,feet
+Butser Hill,Ditchling,5.30783,feet
+Butser Hill,Dunnose,5.14803,feet
+Butser Hill,Inkpen,5.24621,feet
+Butser Hill,Leith Hill Tower,5.19773,feet
+Butser Hill,Nodes Beacon,5.23659,feet
+Butser Hill,Wingreen,5.41479,feet
+Calton Hill,Dunrich,5.14556,feet
+Calton Hill,East Lomond,5.02219,feet
+Calton Hill,Kellie Law,5.13063,feet
+Cambridge Obsy,Ely Minster,4.88635,feet
+Cheviot,Collier Law,5.41628,feet
+Cheviot,Cross Fell,5.46553,feet
+Cheviot,Dunrich,5.33872,feet
+Cheviot,Hart Fell,5.41838,feet
+Cheviot,Lumsden,5.19654,feet
+Cheviot,Mordington,5.08390,feet
+Cheviot,Sayrs Law,5.23766,feet
+Cheviot,Sca Fell,5.63951,feet
+Cheviot,Wisp,5.26735,feet
+Cheviot,Wordeslow,5.43903,feet
+Chingford,Leith Hill Tower,5.27394,feet
+Chingford,Severndroog,4.80269,feet
+Chingford,Wrotham,5.12593,feet
+Cleisham,Cnoc-ghiubhais,5.62197,feet
+Cleisham,Monach,5.23842,feet
+Cleisham,Ru Rea,5.31972,feet
+Cleisham,Scournalapich,5.60864,table
+Cleisham,Storr,5.31659,feet
+Clifton Beacon,Crowle,5.00965,feet
+Clifton Beacon,Great Whernside,5.48705,feet
+Clifton Beacon,Gringley Beacon,4.87552,feet
+Clifton Beacon,Holme Moss,5.16846,feet
+Clifton Beacon,Lincoln Minster,5.23122,feet
+Clifton Beacon,North End of Base,4.86529,agreeing
+Clifton Beacon,York Minster,5.27098,feet
+Cnoc-ghiubhais,Fashven,4.25345,table
+Cnoc-ghiubhais,Monach,5.42693,feet
+Cnoc-ghiubhais,North Rona,5.40045,feet
+Cnoc-ghiubhais,Storr,5.66003,feet
+Collier Law,Cross Fell,5.04430,feet
+Collier Law,Easington,5.40089,feet
+Collier Law,Merrington Church,4.94237,feet
+Collier Law,Water Crag,5.09811,feet
+Collier Law,Wordeslow,5.07788,feet
+Coringdon,Dean Hill,5.21874,feet
+Coringdon,Dunnose,5.26403,feet
+Coringdon,Horton's Gazebo,4.92529,feet
+Coringdon,Nodes Beacon,5.02034,feet
+Coringdon,Pillesdon,5.31368,table
+Coringdon,Swyre Barrow,4.41414,feet
+Coringdon,Wingreen,5.12182,feet
+Corryhabbie,Cowhythe,5.21085,feet
+Corryhabbie,Knock,5.08107,feet
+Corryhabbie,Mamsuil,5.58120,table
+Corryhabbie,Mormonth,5.39386,feet
+Corryhabbie,Mount Battock,5.23134,feet
+Corryhabbie,Scarabin,5.51742,feet
+Corryhabbie,Scournalapich,5.56598,table
+Cradle,Dunkery,5.48689,feet
+Cradle,Malvern,5.26738,feet
+Cradle,Mendip,5.47455,feet
+Cradle,Precelly,5.57130,feet
+Cradle,White Horse Hill,5.57767,feet
+Criffel,Cross Fell,5.40816,feet
+Criffel,Dunrich,5.39536,feet
+Criffel,Goat Fell,5.61367,agreeing
+Criffel,Hart Fell,5.24841,feet
+Criffel,Merrick,5.27980,feet
+Criffel,Sca Fell,5.29754,feet
+Criffel,Slieve Donard,5.74834,feet
+Criffel,South Berule,5.56081,feet
+Criffel,Wisp,5.27153,feet
+Croghan,Cuilcagh,5.52207,feet
+Croghan,Keeper,5.48642,feet
+Croghan,Kippure,5.33465,feet
+Croghan,Lyons Hill,5.21401,feet
+Croghan,Slieve Donard,5.62642,feet
+Cross Fell,Dunrich,5.54337,feet
+Cross Fell,Great Whernside,5.34958,feet
+Cross Fell,Hart Fell,5.50654,feet
+Cross Fell,Ingleborough,5.29428,feet
+Cross Fell,Merrick,5.64955,feet
+Cross Fell,Sca Fell,5.25184,feet
+Cross Fell,Water Crag,5.09959,feet
+Cross Fell,Wisp,5.37122,feet
+Crowborough,Ditchling,4.91604,feet
+Crowborough,Fairlight,5.09783,feet
+Crowborough,Leith Hill Tower,5.10905,feet
+Crowborough,Paddlesworth,5.35641,feet
+Crowborough,Wrotham,4.99992,agreeing
+Crowle,Garforth Cliff,5.12555,feet
+Crowle,Gringley Beacon,4.87432,feet
+Crowle,Lincoln Minster,5.17972,feet
+Cuilcagh,Keeper,5.73100,agreeing
+Cuilcagh,Kippure,5.69216,feet
+Cuilcagh,Knockalongy,5.30789,feet
+Cuilcagh,Nephin,5.53283,feet
+Cuilcagh,Sawel,5.44601,feet
+Cuilcagh,Slieve Donard,5.60738,feet
+Cuilcagh,Slieve League,5.40110,feet
+Cuilcagh,Slieve Snaght,5.57673,feet
+Cundtham,Knocklayd,5.26268,feet
+Cundtham,Sawel,5.12819,feet
+Cyrn-y-Brain,Delamere,5.10197,agreeing
+Cyrn-y-Brain,Garreg,4.98890,feet
+Cyrn-y-Brain,Holme Moss,5.52679,feet
+Cyrn-y-Brain,Llanelian,5.16379,feet
+Cyrn-y-Brain,Long Mount,5.28531,feet
+Cyrn-y-Brain,Mowcopt,5.32875,feet
+Cyrn-y-Brain,Snowdon,5.29832,feet
+Cyrn-y-Brain,Whittle,5.48184,agreeing
+Danbury Spire,Epping Cupola,5.01039,feet
+Danbury Spire,Frittenfield,5.29173,feet
+Danbury Spire,Gad's Hill,5.05351,feet
+Danbury Spire,Lawshall Tower,5.21382,feet
+Danbury Spire,Naughton Tower,5.21587,feet
+Danbury Spire,Norwood,5.09746,feet
+Danbury Spire,Severndroog,5.17110,feet
+Danbury Spire,St Peter's Tower,5.36370,feet
+Danbury Spire,Stoke Tower,5.08877,feet
+Danbury Spire,Thaxted Spire,5.00620,feet
+Danbury Spire,Walton Tower,5.23146,feet
+Danbury Spire,Wrotham,5.20439,feet
+Deadman,Goonhilly,5.03758,feet
+Deadman,Hensbarrow,4.77302,feet
+Deadman,High Wilhays,5.39817,feet
+Deadman,Karnbonellis,5.00478,agreeing
+Deadman,Ryder's Hill,5.37384,feet
+Deadman,St Agnes Beacon,5.00897,feet
+Dean Hill,Dunnose,5.26368,feet
+Dean Hill,Horton's Gazebo,4.97258,feet
+Dean Hill,Inkpen,5.09748,feet
+Dean Hill,Milk Hill,5.12743,feet
+Dean Hill,Nodes Beacon,5.13116,feet
+Dean Hill,Southampton,4.85519,feet
+Dean Hill,Stoke Hill,5.11021,feet
+Dean Hill,Westbury Down,5.14723,feet
+Dean Hill,Wingreen,5.02569,feet
+Deerness,Dunnet Head,5.19474,feet
+Deerness,South Ronaldshay,4.85678,feet
+Deerness,Wart Hill Hoy,5.05291,feet
+Delamere,Holme Moss,5.32209,feet
+Delamere,Mowcopt,5.04460,feet
+Delamere,Whittle,5.27050,feet
+Ditchling,Dunnose,5.43606,feet
+Ditchling,Fairlight,5.22518,feet
+Ditchling,Leith Hill Tower,5.06884,feet
+Ditchling,Wrotham,5.24632,feet
+Divis,Knocklayd,5.31610,feet
+Divis,Merrick,5.57880,feet
+Divis,Sawel,5.35968,agreeing
+Divis,Slieve Snaght,5.54382,feet
+Divis,South Berule,5.52297,feet
+Divis,Trostan,5.20758,feet
+Divis,Vicar's Carn,5.22524,feet
+Docking Tower,Lynn Tower,4.86789,feet
+Docking Tower,Swaffham Spire,4.97110,feet
+Docking Tower,Walpole St Peter's,5.03597,feet
+Drung Point,South End of Base,4.69996,agreeing
+Dublin Observatory,Kippure,4.88298,feet
+Dudwick,Knock,5.19240,feet
+Dudwick,Little Stirling,4.65814,agreeing
+Dudwick,Mormonth,4.79839,agreeing
+Dudwick,Mount Battock,5.35160,feet
+Dunkery,High Wilhays,5.30084,feet
+Dunkery,Mendip,5.37996,feet
+Dunkery,Paracombe,4.80011,feet
+Dunkery,Pillesdon,5.33596,feet
+Dunkery,Precelly,5.59492,feet
+Dunnet Head,Fashven,5.46853,feet
+Dunnet Head,Scarabin,5.22861,feet
+Dunnet Head,South Ronaldshay,4.96022,feet
+Dunnet Head,Wart Hill Hoy,4.92864,feet
+Dunnose,Horton's Gazebo,5.29403,feet
+Dunnose,Inkpen,5.43919,feet
+Dunnose,Nodes Beacon,4.91128,feet
+Dunnose,Southampton,5.07099,feet
+Dunnose,Swyre Barrow,5.31820,feet
+Dunnose,Wingreen,5.39684,feet
+Dunrich,Hart Fell,4.87437,feet
+Dunrich,Sayrs Law,5.16468,feet
+Dunrich,Wisp,5.05853,feet
+Dunstable,Epping Cupola,5.20475,feet
+Dunstable,Epping Poor House,5.20475,agreeing
+Dunstable,Hanslope Spire,5.04935,feet
+Dunstable,Keysoe Spire,5.15513,feet
+Dunstable,Leith Hill Tower,5.40466,feet
+Dunstable,Naseby Tower,5.34135,feet
+Dunstable,Tharfield,5.10114,feet
+Dunstable,White Horse Hill,5.40893,feet
+Dunstable,Wrotham,5.43691,feet
+Easington,Water Crag,5.43744,agreeing
+Easington,Wordeslow,5.20753,feet
+East Lomond,Glashmeal,5.36616,feet
+East Lomond,Kellie Law,4.95284,feet
+East Lomond,Lumsden,5.38152,feet
+East Lomond,Mount Battock,5.44052,feet
+East Lomond,Sayrs Law,5.26272,feet
+Easton Tower,Ely Minster,5.28189,feet
+Easton Tower,Keysoe Spire,5.14657,feet
+Easton Tower,Walpole St Peter's,5.22004,feet
+Ely Minster,Keysoe Spire,5.21447,feet
+Ely Minster,Swaffham Spire,5.11948,feet
+Ely Minster,Tharfield,5.18855,feet
+Ely Minster,Walpole St Peter's,5.08199,feet
+Epping Cupola,Gad's Hill,5.11814,feet
+Epping Cupola,Severndroog,4.94452,feet
+Epping Cupola,Tharfield,5.07797,feet
+Epping Cupola,Thaxted Spire,5.01592,feet
+Epping Cupola,Wrotham,5.16509,feet
+Epping Poor House,Leith Hill Tower,5.34897,feet
+Epping Poor House,Severndroog,4.94452,feet
+Epping Poor House,St Paul's,4.93395,feet
+Epping Poor House,Wrotham,5.16509,feet
+Fair Isle,Fitty Hill,5.43498,feet
+Fair Isle,Foula,5.36794,feet
+Fair Isle,North Ronaldshay Lighthouse,5.17479,agreeing
+Fair Isle,Ronas,5.55956,feet
+Fair Isle,Stronsay,5.37541,feet
+Fairlight,Paddlesworth,5.16876,feet
+Fairlight,Wrotham,5.25000,feet
+Fashven,Monach,5.44752,feet
+Fashven,North Rona,5.42795,agreeing
+Fashven,Wart Hill Hoy,5.50689,feet
+Fetlar,Ronas,5.03845,feet
+Fetlar,Saxavord,4.88042,feet
+Fitty Hill,Foula,5.54915,feet
+Fitty Hill,North Ronaldshay Lighthouse,5.09064,feet
+Fitty Hill,Stronsay,5.04542,feet
+Fitty Hill,Wart Hill Hoy,5.18943,feet
+Forth,Precelly,5.62712,feet
+Forth,Tara,5.20274,feet
+Foula,North Ronaldshay Lighthouse,5.44857,feet
+Foula,Ronas,5.26946,feet
+Foula,Yell,5.37153,feet
+Four Mile Stone,Milk Hill,4.97305,feet
+Four Mile Stone,Stoke Hill,4.86481,feet
+Four Mile Stone,Westbury Down,4.92246,feet
+Frittenfield,Leith Hill Tower,5.44219,agreeing
+Frittenfield,Norwood,4.88167,feet
+Frittenfield,Paddlesworth,4.88827,feet
+Frittenfield,St Peter's Tower,5.16372,feet
+Frittenfield,Walton Tower,5.41781,agreeing
+Frittenfield,Wrotham,5.12162,feet
+Gad's Hill,Norwood,4.92627,feet
+Gad's Hill,Severndroog,4.97342,feet
+Gad's Hill,Wrotham,4.73421,feet
+Garforth Cliff,Great Whernside,5.28648,feet
+Garforth Cliff,Holme Moss,5.15361,feet
+Garreg,Llanelian,4.97837,feet
+Garreg,Snowdon,5.27627,feet
+Glashmeal,Mamsuil,5.57876,feet
+Glashmeal,Mount Battock,5.10806,feet
+Glashmeal,Sayrs Law,5.60278,feet
+Goat Fell,Hart Fell,5.57919,feet
+Goat Fell,Knocklayd,5.44372,feet
+Goat Fell,Merrick,5.36705,feet
+Goat Fell,South Berule,5.74060,feet
+Goonhilly,Hensbarrow,5.17326,feet
+Goonhilly,Karn Galver,5.04475,feet
+Goonhilly,Karnbonellis,4.70742,feet
+Goonhilly,Pertinny,5.04860,feet
+Goonhilly,Ryder's Hill,5.53726,feet
+Gorleston Tower,Happisburgh Tower,4.99875,feet
+Gorleston Tower,Norwich Spire,4.98235,feet
+Great Ormes Head,Gwaunysgaer,5.00020,agreeing
+Great Whernside,Holme Moss,5.35900,feet
+Great Whernside,Ingleborough,4.93255,feet
+Great Whernside,Pendle Hill,5.09614,feet
+Great Whernside,Sca Fell,5.44769,feet
+Great Whernside,Whittle,5.27765,feet
+Great Whernside,Wordeslow,5.44599,feet
+Great Whernside,York Minster,5.32181,feet
+Gringley Beacon,Lincoln Minster,4.99778,feet
+Gringley Beacon,North End of Base,4.64684,agreeing
+Gwaunysgaer,Moelfre Issa,4.67559,agreeing
+Hanger Hill Tower,Leith Hill Tower,5.10621,feet
+Hanger Hill Tower,Severndroog,4.92625,feet
+Hanger Hill Tower,St Ann's,4.83822,feet
+Hanger Hill Tower,Wrotham,5.18495,feet
+Hanslope Spire,Keysoe Spire,5.01121,feet
+Hanslope Spire,Tharfield,5.25946,feet
+Happisburgh Tower,Norwich Spire,4.93947,feet
+Happisburgh Tower,Tofts Tower,5.07436,feet
+Hart Fell,Merrick,5.38595,feet
+Hart Fell,Sayrs Law,5.34304,feet
+Hart Fell,Sca Fell,5.54488,feet
+Hart Fell,Wisp,5.00421,feet
+Hensbarrow,High Wilhays,5.33808,feet
+Hensbarrow,Karn Galver,5.30556,feet
+Hensbarrow,Karnbonellis,5.08178,feet
+Hensbarrow,Karnminnis,5.25712,feet
+Hensbarrow,Lundy Island,5.45941,table
+Hensbarrow,Pertinny,5.33879,feet
+Hensbarrow,Ryder's Hill,5.34397,feet
+Hensbarrow,St Agnes Beacon,4.98724,feet
+Hensbarrow,Trevose Head,4.89272,feet
+High Wilhays,Lundy Island,5.36717,feet
+High Wilhays,Mendip,5.59117,feet
+High Wilhays,Paracombe,5.26086,feet
+High Wilhays,Pillesdon,5.44131,feet
+High Wilhays,Precelly,5.69221,feet
+High Wilhays,Ryder's Hill,4.85181,feet
+Hingham Tower,Lawshall Tower,5.21826,feet
+Hingham Tower,Norwich Spire,4.86619,feet
+Hingham Tower,Swaffham Spire,4.84297,feet
+Holme Moss,Mowcopt,5.23228,feet
+Holme Moss,Pendle Hill,5.17697,feet
+Holme Moss,Whittle,4.97940,feet
+Horton's Gazebo,Swyre Barrow,4.99151,feet
+Horton's Gazebo,Wingreen,4.75793,feet
+Howth,Kippure,4.96172,feet
+Howth,Lyons Hill,5.02668,feet
+Howth,Slieve Donard,5.47187,feet
+Howth,Snowdon,5.65391,feet
+Howth,South Berule,5.61788,feet
+Ingleborough,Pendle Hill,5.04472,feet
+Ingleborough,Sca Fell,5.30768,feet
+Ingleborough,Snowdon,5.73381,feet
+Ingleborough,Whittle,5.26642,agreeing
+Inkpen,Leith Hill Tower,5.41263,feet
+Inkpen,Mendip,5.40128,feet
+Inkpen,Milk Hill,4.94745,feet
+Inkpen,Old Lodge,4.95377,feet
+Inkpen,Stoke Hill,5.14576,feet
+Inkpen,Upcot Down,4.95795,feet
+Inkpen,Westbury Down,5.20090,feet
+Inkpen,Wingreen,5.29968,feet
+Jura,Knocklayd,5.43965,feet
+Jura,Merrick,5.62640,feet
+Karn Galver,Karnbonellis,4.95560,feet
+Karn Galver,Pertinny,4.35483,agreeing
+Karn Galver,Trevose Head,5.28945,feet
+Karnbonellis,Karnminnis,4.85487,feet
+Karnbonellis,St Agnes Beacon,4.65773,agreeing
+Karnminnis,Pertinny,4.61718,agreeing
+Karnminnis,Trevose Head,5.24101,feet
+Keeper,Kippure,5.65606,feet
+Keeper,Nephin,5.71622,feet
+Kellie Law,Lumsden,5.23296,feet
+Kellie Law,Mount Battock,5.40865,feet
+Kellie Law,Sayrs Law,5.17099,feet
+Keysoe Spire,Naseby Tower,5.13476,feet
+Keysoe Spire,Tharfield,5.08849,feet
+Keysoe Spire,Tilton,5.24154,feet
+Kippure,Lyons Hill,4.78226,feet
+Kippure,Snowdon,5.69643,feet
+Kippure,Tara,5.24735,feet
+Knock,Mormonth,5.16394,feet
+Knock,Mount Battock,5.36565,feet
+Knock,Scarabin,5.44948,feet
+Knockalongy,Nephin,5.16518,feet
+Knockalongy,Slieve League,5.22354,feet
+Knocklayd,Merrick,5.57166,feet
+Knocklayd,Mount Sandy,5.15445,feet
+Knocklayd,Sawel,5.31701,feet
+Knocklayd,Slieve Snaght,5.35557,feet
+Lawshall Tower,Mickfield Tower,4.96401,feet
+Lawshall Tower,Naughton Tower,4.73829,feet
+Lawshall Tower,South Lopham Tower,5.02930,feet
+Lawshall Tower,Stoke Tower,4.85277,feet
+Lawshall Tower,Swaffham Spire,5.25565,feet
+Lawshall Tower,Thaxted Spire,5.05305,feet
+Laxfield Tower,Mickfield Tower,4.80280,feet
+Laxfield Tower,Norwich Spire,5.08395,feet
+Laxfield Tower,Southwold Tower,4.84828,feet
+Laxfield Tower,Tofts Tower,4.93547,feet
+Leith Hill Tower,Severndroog,5.16066,table
+Leith Hill Tower,White Horse Hill,5.49084,table
+Leith Hill Tower,Wrotham,5.20088,feet
+Little Stirling,Mormonth,4.83327,feet
+Long Mount,Malvern,5.29868,feet
+Long Mount,Mowcopt,5.40328,feet
+Long Mount,Snowdon,5.51778,feet
+Lumsden,Mount Battock,5.59738,feet
+Lumsden,Sayrs Law,4.99047,feet
+Lundy Island,Paracombe,5.27016,feet
+Lundy Island,Precelly,5.45528,feet
+Lundy Island,Trevose Head,5.38141,table
+Lynn Tower,Walpole St Peter's,4.60132,agreeing
+Malvern,White Horse Hill,5.41558,feet
+Mamsuil,Scournalapich,4.54149,table
+Mamsuil,Storr,5.35288,feet
+Mendip,Milk Hill,5.22761,feet
+Mendip,Pillesdon,5.21570,feet
+Mendip,Upcot Down,5.28673,feet
+Mendip,Westbury Down,4.96944,feet
+Mendip,Wingreen,5.11926,feet
+Merrick,Sca Fell,5.56181,feet
+Merrick,Slieve Donard,5.66850,feet
+Merrick,South Berule,5.56108,feet
+Merrick,Trostan,5.55025,agreeing
+Merrick,Wisp,5.50229,feet
+Merrington Church,Water Crag,5.14747,feet
+Merrington Church,Wordeslow,4.85814,feet
+Mickfield Tower,Naughton Tower,4.74708,feet
+Mickfield Tower,South Lopham Tower,4.86177,feet
+Milk Hill,Old Lodge,4.99914,feet
+Milk Hill,Stoke Hill,4.78987,feet
+Milk Hill,Upcot Down,4.58881,agreeing
+Milk Hill,Westbury Down,4.89867,feet
+Milk Hill,Wingreen,5.18886,feet
+Monach,North Rona,5.46977,feet
+Monach,Ru Rea,5.33717,table
+Monach,Storr,5.49310,feet
+Mordington,Sayrs Law,5.09358,feet
+Mordington,Wisp,5.42571,feet
+Mormonth,Mount Battock,5.44233,feet
+Mormonth,Over Hill,5.10628,feet
+Mormonth,Scarabin,5.57741,table
+Mount Battock,Over Hill,5.22685,feet
+Mount Battock,Sayrs Law,5.60522,feet
+Mount Battock,Tarbathy,5.21614,feet
+Mount Leinster,Precelly,5.70904,feet
+Mount Leinster,Tara,5.10837,feet
+Mount Sandy,Sawel,5.12769,feet
+Mount Sandy,Slieve Snaght,4.92462,feet
+Mowcopt,Whittle,5.30498,feet
+Naseby Tower,Tilton,4.97643,feet
+Naughton Tower,South Lopham Tower,5.03272,feet
+Naughton Tower,Thaxted Spire,5.16867,feet
+Naughton Tower,Walton Tower,5.06134,feet
+Nephin,Slieve League,5.43524,feet
+Nephin,Slieve More,5.17186,feet
+Nephin,Tawnaghmore,5.05643,feet
+Nodes Beacon,Southampton,4.98053,feet
+Nodes Beacon,Swyre Barrow,5.11473,feet
+Nodes Beacon,Wingreen,5.24331,feet
+North End of Base,Sawel,5.08896,feet
+North End of Base,Slieve Snaght,4.91461,feet
+North End of Base,South End of Base,4.61952,agreeing
+North Ronaldshay Lighthouse,Stronsay,5.04540,agreeing
+North Ronaldshay Lighthouse,Wart Hill Hoy,5.40438,feet
+Norwich Spire,Tofts Tower,4.88674,feet
+Norwood,Walton Tower,5.28801,feet
+Norwood,Wrotham,5.11494,feet
+Old Lodge,Westbury Down,5.08857,feet
+Old Lodge,Wingreen,5.07600,agreeing
+Otley Tower,Stoke Tower,4.97370,feet
+Otley Tower,Walton Tower,5.02087,feet
+Paddlesworth,Walton Tower,5.44112,agreeing
+Paracombe,Precelly,5.54372,feet
+Pendle Hill,Sca Fell,5.46221,feet
+Pendle Hill,Snowdon,5.68585,feet
+Pendle Hill,Whittle,4.86952,feet
+Peninnis Windmill,Pertinny,5.23368,feet
+Peninnis Windmill,Wolf Rock,5.07052,feet
+Pertinny,St Martin's Head,5.18936,agreeing
+Pertinny,Wolf Rock,4.84725,feet
+Pillesdon,Ryder's Hill,5.42949,feet
+Pillesdon,Swyre Barrow,5.27038,table
+Pillesdon,Wingreen,5.25444,feet
+Plynlimmon,Precelly,5.46623,feet
+Plynlimmon,Snowdon,5.35986,feet
+Precelly,Snowdon,5.64175,feet
+Precelly,Tara,5.62736,feet
+Ronas,Saxavord,5.18363,feet
+Ronas,Yell,4.80913,feet
+Ru Rea,Storr,5.16171,feet
+Sawel,Slieve Donard,5.52279,feet
+Sawel,Slieve Snaght,5.17859,feet
+Sawel,Trostan,5.30842,feet
+Sawel,Vicar's Carn,5.32704,feet
+Saxavord,Yell,5.04924,feet
+Sayrs Law,Wisp,5.33147,feet
+Sca Fell,Slieve Donard,5.76868,feet
+Sca Fell,Snowdon,5.73200,feet
+Sca Fell,South Berule,5.51937,feet
+Sca Fell,Water Crag,5.36987,feet
+Sca Fell,Whittle,5.54662,feet
+Sca Fell,Wisp,5.48789,feet
+Scarabin,South Ronaldshay,5.37977,feet
+Scarabin,Wart Hill Hoy,5.40344,feet
+Severndroog,St Ann's,5.13266,feet
+Severndroog,Wrotham,5.16066,agreeing
+Slieve Donard,Snowdon,5.75604,feet
+Slieve Donard,South Berule,5.42890,feet
+Slieve Donard,Trostan,5.50513,feet
+Slieve League,Slieve More,5.57019,feet
+Slieve League,Tawnaghmore,5.36176,feet
+Slieve More,Tawnaghmore,5.15663,feet
+Slieve Snaght,Trostan,5.40284,feet
+Snowdon,South Berule,5.61828,feet
+Snowdon,Tara,5.69181,feet
+Snowdon,Whittle,5.65475,feet
+South Berule,Trostan,5.65739,feet
+South Lopham Tower,Swaffham Spire,5.05944,feet
+South Ronaldshay,Wart Hill Hoy,4.93845,feet
+Southwold Tower,Tofts Tower,4.82864,feet
+St Agnes Beacon,Trevose Head,4.99177,feet
+St Martin's Head,Wolf Rock,5.03305,feet
+St Paul's,Wrotham,5.05387,feet
+St Peter's Tower,Walton Tower,5.26621,feet
+Stoke Hill,Westbury Down,4.27735,agreeing
+Stoke Hill,Wingreen,5.02197,feet
+Stoke Tower,Thaxted Spire,5.09517,feet
+Stoke Tower,Walton Tower,5.00243,feet
+Stronsay,Wart Hill Hoy,5.21971,feet
+Swaffham Spire,Walpole St Peter's,5.03224,feet
+Swyre Barrow,Wingreen,5.14145,feet
+Tharfield,Thaxted Spire,4.94430,feet
+Upcot Down,Westbury Down,5.04450,feet
+Westbury Down,Wingreen,5.00310,feet
