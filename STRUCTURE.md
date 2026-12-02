@@ -26,6 +26,7 @@ photographs, maps, portraits) are described in `data/other.json`, and have their
 
 | path | what it holds |
 |---|---|
+| `README.md`, `AGENTS.md`, `INDEX.md` | the overview; a guide for AI assistants; every tab with its text, code and datasets (written by `fog build index`) |
 | `index.html`, `vite.config.js`, `package.json` | the site's shell and its build (Vite, plain JavaScript) |
 | `src/` | the site: every tab, the shared code, the generated data, the texts in each language |
 | `data/` | the raw material and the datasets (`data/README.md` gives the format) |
@@ -51,6 +52,7 @@ photographs, maps, portraits) are described in `data/other.json`, and have their
 | `src/data/cards/` | the export cards of each tab |
 | `src/data/dem/` | horizon profiles of the photographs' viewpoints, from terrain models |
 | `src/data/provenance.js`, `src/data/datasets.js` | the datasets as the page sees them (written by fog) |
+| `src/data/search/<lang>.js` | the index of the home search: tab and section titles (written by `scripts/build_search.mjs`) |
 | `src/i18n/<lang>/` | the translations (English is the source; French complete; Spanish, Portuguese, Dutch partly) |
 
 ## `data/`

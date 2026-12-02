@@ -4,7 +4,11 @@ import { proseExp } from "../../core/experiments.js";
 import { PROSE } from "../../data/prose/seis.js";
 import { seisDelta, seisFlatKm, seisHMS, SEIS_KM_PER_DEG } from "./logic.js";
 
+// Expérience 1e-b (l'anneau de silence, sans calculateur), déplacée le 2026-12-02 : oubliée lors du déménagement.
 export const EXP = {
+  "xp-seis-1eb": {
+    html: (lang) => proseExp("seis", PROSE, "xp-seis-1eb", lang),
+  },
   "xp-seis-1e": {
     html: (lang) => proseExp("seis", PROSE, "xp-seis-1e", lang),
     wire(host) {

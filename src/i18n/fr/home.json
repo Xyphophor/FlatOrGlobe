@@ -101,5 +101,9 @@
   "hreel-outro-b": "Chaque onglet le dit, d'avance. Regardez, mesurez, vérifiez.",
   "do-persp": "Quatre cubes qui s'éloignent, un Soleil que la perspective ne peut pas coucher, des rayons qui partent en éventail et se resserrent : ce que la perspective rapetisse, et ce qu'elle ne peut pas cacher.",
   "do-rules": "Fixées avant les résultats : aucune exagération en silence, le modèle plat à son meilleur, le globe jamais ajusté à nos données, les mêmes marges pour les deux, la réfraction toujours montrée, ce qu'on écarte et pourquoi. Les règles que suit chaque onglet.",
-  "do-kappa": "Ce qu'est la courbure, une direction qui tourne avec la distance, des courbes aux surfaces ; comment on la mesure de l'intérieur avec des angles et des longueurs ; et cinq calculs de rayon appliqués à un plan, qui ne donnent aucun rayon."
+  "do-kappa": "Ce qu'est la courbure, une direction qui tourne avec la distance, des courbes aux surfaces ; comment on la mesure de l'intérieur avec des angles et des longueurs ; et cinq calculs de rayon appliqués à un plan, qui ne donnent aucun rayon.",
+  "search-label": "Chercher dans le site",
+  "search-ph": "un onglet ou une section : tonga, fouc, dip mlo… (touche /)",
+  "search-none": "Rien trouvé.",
+  "top": "Remonter en haut"
 }

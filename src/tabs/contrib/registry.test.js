@@ -34,7 +34,7 @@ test("stripping an unpublished contribution removes its import and its entry, an
 // les fichiers d'une contribution : son dossier, ses presets, ses photos ; et les sorties générées depuis les
 // contributions publiées (mode IA), qui ne la contiennent que si elle l'est
 const own = (key, rel) => rel.startsWith(`src/tabs/contrib/${key}/`) || rel.startsWith(`src/data/presets/contrib-${key}`) || rel.startsWith(`public/photos/contrib-${key}-`);
-const generated = (rel) => rel.startsWith("public/ai/") || rel.startsWith("public/llms") ;
+const generated = (rel) => rel.startsWith("public/ai/") || rel.startsWith("public/llms") || rel.startsWith("src/data/search/");   // + l'index de la recherche (2026-12-02)
 const files = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(`${d}/${e.name}`) : [`${d}/${e.name}`]));
 
 test("a contribution leaves no trace outside its own files (so that dropping its module drops everything)", () => {
@@ -45,7 +45,7 @@ test("a contribution leaves no trace outside its own files (so that dropping its
     for (const f of all) {
       if (own(c.key, f) || (generated(f) && pub[c.key])) continue;
       const s = readFileSync(f, "utf8");
-      for (const w of c.canaries) assert.ok(!s.includes(w), `${c.key}: « ${w} » in ${f}${generated(f) ? " (generated: rerun build_ai after changing published.json)" : ""}`);
+      for (const w of c.canaries) assert.ok(!s.includes(w), `${c.key}: « ${w} » in ${f}${generated(f) ? " (generated: rerun build_ai and make search after changing published.json)" : ""}`);
     }
   }
 });

@@ -15,7 +15,7 @@ import { getProseDict } from "./i18n.js";
 export const EXPERIMENTS = [
   ["xp-elev-1", "elev"], ["xp-hh-1b", "hh"], ["xp-cnav-2", "cnav"], ["xp-dip-4", "dip"], ["xp-dip-4b", "dip"],
   ["xp-twi-1", "twi"], ["xp-twi-2", "twi"], ["xp-azim-9", "azim"], ["xp-azim-9b", "azim"], ["xp-moon-par", "moon"],
-  ["xp-dist-3", "dist"], ["xp-grav-1f", "grav"], ["xp-seis-1e", "seis"], ["xp-mag-5", "mag"], ["xp-gps-8", "gps"],
+  ["xp-dist-3", "dist"], ["xp-grav-1f", "grav"], ["xp-seis-1e", "seis"], ["xp-seis-1eb", "seis"], ["xp-mag-5", "mag"], ["xp-gps-8", "gps"],
   ["xp-rot-sid", "rot"], ["xp-orb-gno", "orb"],
   ["xp-sun-6", "sun"], ["xp-sun-6b", "sun"], ["xp-star-2b", "star"], ["xp-fou-1d", "fou"],
   ["xp-ref-1c", "ref"], ["xp-surv-7", "surv"], ["xp-obs-sign", "obs"], ["xp-obs-th", "obs"], ["xp-ct-11", "ct"],

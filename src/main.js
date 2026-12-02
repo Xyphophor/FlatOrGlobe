@@ -185,7 +185,18 @@ function buildTabBar() {
     hb.type = "button"; hb.id = `tabbtn-${HOME_KEY}`; hb.className = "homebtn"; hb.hidden = true;
     hb.innerHTML = `<span aria-hidden="true">⌂</span> ${home.label ?? HOME_KEY}`;
     hb.addEventListener("click", () => { activateTab(HOME_KEY); window.scrollTo({ top: 0, behavior: "instant" }); });
-    document.body.appendChild(hb);
+    // 2026-12-02 : à côté, « ↑ » remonte en haut de la page (tout onglet, accueil compris), visible dès qu'on a
+    // défilé d'un écran ; les deux dans un même bloc fixe en bas à gauche
+    const tb = document.createElement("button");
+    tb.type = "button"; tb.className = "homebtn topbtn"; tb.hidden = true;
+    const top = makeT(document.documentElement.lang || "en", "home")("top");   // texte dans home.json : nav.json entre dans l'empreinte des vidéos de tous les onglets
+    tb.setAttribute("aria-label", top); tb.title = top; tb.textContent = "↑";
+    tb.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    const onScroll = () => { const on = window.scrollY > window.innerHeight * 0.8; if (tb.hidden === on) tb.hidden = !on; };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const fx = document.createElement("div"); fx.className = "fixnav";
+    fx.append(hb, tb);
+    document.body.appendChild(fx);
   }
   // Navigation clavier : flèches gauche/droite comme le legacy, plus Début/Fin
   // (motif ARIA des onglets, epic06/UC03), parmi les onglets du groupe ouvert. Seul l'onglet actif

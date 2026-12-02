@@ -97,8 +97,13 @@ h1 { font-size: clamp(24px, 4.4vw, 38px); line-height: 1.05; letter-spacing: -0.
 @keyframes tl-fade-inv { 0%, 20% { opacity: 1; } 45%, 60% { opacity: 0; } 85%, 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .tl-shape i { animation: none; } .tl-shape .tl-f { opacity: 0; } }
 /* bouton fixe vers l'accueil (2026-10-04) : l'accueil n'est plus dans la barre d'onglets */
+/* 2026-12-02 : dans un bloc fixe avec « ↑ » (remonter). Sur téléphone, le bouton n'apparaissait qu'en bas de la page :
+   un contenu plus large que l'écran élargit la zone de mise en page du navigateur mobile, et un élément fixé « en bas »
+   tombe sous l'écran sauf quand on y arrive. overflow-x: clip sur html/body empêche cet élargissement (sans créer de
+   conteneur de défilement : la table des matières reste sticky). */
+html, body { overflow-x: clip; }
+.fixnav { position: fixed; left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; gap: 8px; }
 .homebtn {
-  position: fixed; left: 14px; bottom: 14px; z-index: 50;
   appearance: none; background: var(--ink); color: var(--on-ink); border: 2px solid var(--ink); border-radius: 999px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
   padding: 9px 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25);
@@ -106,7 +111,8 @@ h1 { font-size: clamp(24px, 4.4vw, 38px); line-height: 1.05; letter-spacing: -0.
 .homebtn[hidden] { display: none; }
 .homebtn:hover { background: var(--surface); color: var(--ink); }
 .homebtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media print { .homebtn { display: none; } }
+.topbtn { font-size: 16px; letter-spacing: 0; padding: 6px 13px; }
+@media print { .fixnav { display: none; } }
 
 /* formulaires */
 form {

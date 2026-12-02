@@ -31,7 +31,9 @@ const EXP_AWAY = {
 };
 /** Le titre d'une expérience : l'en-tête de sa carte (traduite en bloc ou non) ou le titre de sa section. */
 function awayTitle(b, html) {
-  if (b.t === "exp" && b.h) { const m = /<div class="exp-h">([\s\S]*?)<\/div>/.exec(html || ""); return m ? m[1] : b.h; }
+  const m = /<div class="exp-h">([\s\S]*?)<\/div>/.exec(html || "");
+  if (b.t === "exp" && b.h) return m ? m[1] : b.h;
+  if (m) return m[1];   // une carte d'expérience écrite en HTML brut (seis 1e-b) : son en-tête, pas tout son texte
   return (html || b.html || "").replace(/<[^>]+>/g, "").trim();
 }
 /** La ligne de lien qui remplace une expérience dans son onglet. */

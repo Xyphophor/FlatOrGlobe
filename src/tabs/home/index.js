@@ -15,6 +15,7 @@ import { drawHomeFig } from "../../core/symbols.js";
 import { evChip } from "../../core/evidence.js";
 import { tabClasses, EV_CLASSES } from "../../data/evidence.js";
 import { mountSiteReel } from "./reel.js";
+import { searchHtml, wireSearch } from "./search.js";
 import "./style.css";
 
 const KEY = "home";
@@ -44,6 +45,7 @@ export default {
     container.innerHTML = `
       <p class="eyebrow">${t("eyebrow")}</p>
       <h1>${t("h1")}</h1>
+      ${searchHtml(t)}
       <p class="cnav-lead">${t("lead")}</p>
       <div class="fig"><canvas id="homeReel" class="home-reel" role="img" aria-label="${t("hreel-alt")}"></canvas><div class="fcap">${t("hreel-cap")}</div></div>
       <div class="homegrid home-top" id="homeTop"></div>
@@ -72,6 +74,7 @@ export default {
     this._grids = Object.fromEntries(Object.keys(this._g).map((id) => [id, container.querySelector("#" + id)]));
     this._a = container.querySelector("#homeAnswers");
     this._c = container.querySelector("#homeCollab");
+    wireSearch(container, document.documentElement.lang || "en", tabLabel);   // 2026-12-02 : recherche floue
   },
 
   render() {

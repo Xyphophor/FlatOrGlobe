@@ -11,7 +11,7 @@ SMOKE := node --import ./scripts/smoke-register.mjs
 
 GO_SRC := $(shell find tools -name '*.go' -not -path '*/testdata/*') tools/go.mod
 
-.PHONY: help public-sync ci ci-full videos-check audit audit-tex fog crx2rnx laz2pts doc test test-go test-go-full test-js validate data data-check data-check-full smoke ai-check doctor clean run-dev
+.PHONY: help public-sync ci ci-full videos-check audit audit-tex fog crx2rnx laz2pts doc test test-go test-go-full test-js validate data data-check data-check-full smoke ai-check search search-check doctor clean run-dev
 
 help:
 	@echo "make ci          everything below except data/doctor (the local CI, fast targets)"
@@ -25,6 +25,8 @@ help:
 	@echo "make data-check  fail if a generated file is stale"
 	@echo "make smoke       mount every tab in linkedom"
 	@echo "make ai-check    fail if public/llms*.txt, public/ai/ are stale"
+	@echo "make search      rewrite src/data/search/<lang>.js, the index of the home search (~2.5 min, one mount per language)"
+	@echo "make search-check fail if that index is stale (in ci-full only: it mounts every tab five times)"
 	@echo "make videos-check fail if the pre-rendered card videos are older than the code (src/data/video-cards.json)"
 	@echo "make audit       fog audit: sources/anchors/i18n, TeX commands, prose fidelity"
 	@echo "make doc         the Go documentation of fog (methods and their sources)"
@@ -34,7 +36,7 @@ help:
 ci: test-go validate data-check audit-tex test-js smoke ai-check videos-check
 	@echo "ci: all green"
 
-ci-full: test-go-full validate data-check-full audit-tex test-js smoke ai-check videos-check
+ci-full: test-go-full validate data-check-full audit-tex test-js smoke ai-check search-check videos-check
 	@echo "ci-full: all green"
 
 # Dev server reachable from the LAN (phone): vite listens on 0.0.0.0.
@@ -94,6 +96,13 @@ smoke:
 
 ai-check:
 	$(NICE) $(SMOKE) scripts/build_ai.mjs --check
+
+# the home fuzzy search (2026-12-02): tab and section titles of every language, src/data/search/<lang>.js
+search:
+	$(NICE) $(SMOKE) scripts/build_search.mjs
+
+search-check:
+	$(NICE) $(SMOKE) scripts/build_search.mjs --check
 
 # pre-rendered card videos (epic25): compares src/data/video-cards.json with the code's fingerprints, renders nothing.
 # STALE => `node --import ./scripts/smoke-register.mjs scripts/prerender-cards.mjs --tabs <tab> --out prerender --site-url <url>`

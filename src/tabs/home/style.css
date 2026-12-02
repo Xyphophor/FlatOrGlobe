@@ -20,3 +20,16 @@
 /* la vitrine du site (epic37/UC05) : paysage, portrait au téléphone (VIDEO_FIG_PHONE) */
 #tab-home canvas.home-reel { width: 100%; display: block; aspect-ratio: 16 / 9; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fbfaf7; cursor: pointer; }
 @media (max-width: 559px) { #tab-home canvas.home-reel { aspect-ratio: 4 / 5; } }
+/* recherche floue (2026-12-02, search.js) */
+#tab-home .hsearch { position: relative; max-width: 640px; margin: 8px 0 18px; }
+#tab-home .hsearch-lbl { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+#tab-home .hsearch-in { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px; }
+#tab-home .hsearch-in:focus { outline: 2px solid var(--globe); outline-offset: 1px; }
+#tab-home .hsearch-res { list-style: none; margin: 6px 0 0; padding: 4px; max-height: min(60vh, 460px); overflow: auto; background: var(--paper); border: 1px solid var(--line-strong); border-radius: 10px; }
+#tab-home .hsearch-res[hidden], #tab-home .hsearch-none[hidden] { display: none; }
+#tab-home .hsearch-res a { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; }
+#tab-home .hsearch-res a[aria-selected="true"], #tab-home .hsearch-res a:hover { background: var(--globe-tint); }
+#tab-home .hsr-t { min-width: 0; overflow-wrap: anywhere; }
+#tab-home .hsr-t mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--globe); text-underline-offset: 2px; }
+#tab-home .hsr-tab { flex: none; max-width: 40%; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); text-align: right; }
+#tab-home .hsearch-none { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }

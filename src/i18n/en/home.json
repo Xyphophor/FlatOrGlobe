@@ -101,5 +101,9 @@
   "hreel-outro-b": "Each tab says it, in advance. Look, measure, check.",
   "do-persp": "Four cubes moving away, a Sun that cannot set by perspective, sunbeams that fan out and close up again: what perspective shrinks, and what it cannot hide.",
   "do-rules": "Fixed before the results: no silent exaggeration, the flat model at its best, the globe never fitted to our data, the same margins for both, refraction always shown, what is set aside and why. The rules every tab follows.",
-  "do-kappa": "What curvature is, a direction that turns with distance, from curves to surfaces; how it is measured from inside with angles and lengths; and five radius calculations run on a plane, which give no radius."
+  "do-kappa": "What curvature is, a direction that turns with distance, from curves to surfaces; how it is measured from inside with angles and lengths; and five radius calculations run on a plane, which give no radius.",
+  "search-label": "Search the site",
+  "search-ph": "a tab or a section: tonga, fouc, dip mlo… (press /)",
+  "search-none": "Nothing found.",
+  "top": "Back to the top"
 }

@@ -8,7 +8,7 @@ const BLOCK = new Set(["div", "p", "section", "nav", "details", "ul", "ol", "tab
   "figure", "figcaption", "blockquote", "header", "footer", "main", "article", "aside", "pre", "hr", "dl", "summary"]);
 // commandes de la page (calculateurs, boutons, sélecteurs) : sans objet hors navigateur
 const SKIP = new Set(["script", "style", "svg", "button", "select", "option", "input", "textarea", "label", "noscript", "template"]);
-const SKIP_CLASS = ["field", "mini-form", "preset-row", "exp-inputs", "swapbtn", "presetbtn", "figkey", "fig-export", "toc-link", "sec-link"];
+const SKIP_CLASS = ["field", "mini-form", "preset-row", "exp-inputs", "swapbtn", "presetbtn", "figkey", "fig-export", "toc-link", "sec-link", "hsearch"];
 
 const ws = (s) => s.replace(/\s+/g, " ");
 // TeX du site -> TeX standard : \g{} \f{} \soft{} \bold{} ne font que colorer (src/core/tex-mathml.js),

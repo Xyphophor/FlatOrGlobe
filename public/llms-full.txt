@@ -3216,25 +3216,7 @@ This is the objection the tab most wants to lose. Every trace referred to here i
 
 [**Experiment 1e · seismology** — to do yourself, with every experiment of the site, in “What would refute each model” →](/ai/falsify.md#xp-seis-1e)
 
-Experiment 1e-b · the ring of silence
-
-Ask whether a wave arrived at all — a yes/no test, in a browser, with no code
-
-Experiment 1e above fits a line and reads its slope. This one asks a blunter question, and needs less: **did the wave arrive, or did it not?** Pick a single magnitude 7 or larger event from the catalogue[11] and request the vertical component at five stations spread across the distance range — say near 60°, 95°, 120°, 135° and 155° from the epicentre. Point-and-click will do it; the event-oriented request tool[8] picks the event on a map and the stations by distance band, and hands you the traces. Then look at each record at the time direct P is due. You are not measuring anything. You are answering five yes/no questions.
-
-Independent variable
-**What you change:** the station's **angular distance Δ** from the epicentre — nothing else. Then, for the version that matters most, keep Δ near 120° and change the **azimuth** instead: pick stations in that band on opposite sides of the epicentre, and ask the same question again.
-
-Dependent variable
-**What you measure:** the **presence or absence** of a sharp P onset at the predicted time. Not its amplitude, not its polarity, not a corrected magnitude. One bit per station, as in Experiment 6b on the solar tab, and for the same reason: a bit cannot be fudged by a calibration.
-
-**Hold constant:** one event, one component, the same window relative to the catalogue origin time, and the same display gain — a shadow is easy to manufacture by turning the gain down. Prefer a shallow event; a deep one shifts the edges of the band by degrees.
-**Kit:** a browser. Experiment 1e wants a Python install; this one does not, which is the only reason it is listed separately.
-**The tells, stated in advance:** a crisp impulsive P out to about **103°**; between 103° and about **143°** no impulsive P at the time it is due; and beyond 143° P returns — but late, having been refracted down through the liquid core and back. The shape of the absence is the argument: it is a **ring**, at a fixed angular distance, in every azimuth, around every epicentre on the planet. Move the earthquake and the ring moves with it.
-**What a flat model would need.** Not a shadow somewhere — a shadow at one fixed *angular* radius in all directions at once, recentring itself on each new epicentre, and letting the wave back in past a second fixed radius, later than a straight path allows. There is no arrangement of layers in a slab that does this; there is one arrangement of a sphere with a low-velocity core that does it without adjustment, and it is the arrangement Gutenberg published in 1913[12].
-
-**The honest caveat, before the verdict.** The band is not literally silent, and this page will not pretend otherwise. Weak long-period energy diffracts around the core boundary, and faint arrivals do appear inside the band — that is precisely what Lehmann took seriously in 1936 when she deduced the inner core from them[10]. So the test is not "no signal at all"; it is **no sharp, impulsive, high-frequency P at the predicted arrival time**, against an unmistakable one at 95°.
-**The verdict rule, symmetric.** The globe fails if a station at 120° records a crisp on-time P as sharp as the one at 95°, or if the quiet band sits at a fixed distance in kilometres rather than in degrees, or if it appears in some azimuths and not others. The flat model fails if the silence closes into a ring at one angular radius, recentres on every new epicentre, and gives the wave back late beyond 143°.
+[**Experiment 1e-b · the ring of silence** — to do yourself, with every experiment of the site, in “What would refute each model” →](/ai/falsify.md#xp-seis-1eb)
 
 ## The reverse-engineering, done for real [evidence: check — Where the radius enters: the wave speeds were established with distances measured on the globe.]
 
@@ -7935,11 +7917,12 @@ Experiments you can do yourself, grouped by subject. Each one says beforehand wh
 - [Experiment 9b · the Moon against the stars](/ai/falsify.md#xp-azim-9b) Azimuth
 - [Experiment · the Moon against the stars](/ai/falsify.md#xp-moon-par) Moon
 
-**Ground & distances** (5)
+**Ground & distances** (6)
 
 - [Experiment 3 · distances](/ai/falsify.md#xp-dist-3) Distances
 - [Experiment 1f · gravity and level](/ai/falsify.md#xp-grav-1f) Gravity
 - [Experiment 1e · seismology](/ai/falsify.md#xp-seis-1e) Seismology
+- [Experiment 1e-b · the ring of silence](/ai/falsify.md#xp-seis-1eb) Seismology
 - [Experiment 5 · the field in your pocket](/ai/falsify.md#xp-mag-5) Magnetism
 - [Experiment 8 · read the sky with a free app](/ai/falsify.md#xp-gps-8) GPS
 
@@ -8262,6 +8245,30 @@ Flat map: **26,470 km** → surface wave at **1 h 56 m**
 Disagreement **+104%** in distance, **+59 min** in arrival time
 
 **This pair is diagnostic.** The two models disagree by 59 min on a single arrival — far beyond any picking error, any dispersion correction and any plausible variation in wave speed. One trace from this station settles it, and the trace is free. Note which way it goes: the flat map puts the station further away than the sphere does, so it predicts an arrival late by that much.
+
+## Experiment 1e-b · the ring of silence
+
+From the tab [Seismology](/ai/seis.md)
+
+Experiment 1e-b · the ring of silence
+
+Ask whether a wave arrived at all — a yes/no test, in a browser, with no code
+
+Experiment 1e above fits a line and reads its slope. This one asks a blunter question, and needs less: **did the wave arrive, or did it not?** Pick a single magnitude 7 or larger event from the catalogue[11] and request the vertical component at five stations spread across the distance range — say near 60°, 95°, 120°, 135° and 155° from the epicentre. Point-and-click will do it; the event-oriented request tool[8] picks the event on a map and the stations by distance band, and hands you the traces. Then look at each record at the time direct P is due. You are not measuring anything. You are answering five yes/no questions.
+
+Independent variable
+**What you change:** the station's **angular distance Δ** from the epicentre — nothing else. Then, for the version that matters most, keep Δ near 120° and change the **azimuth** instead: pick stations in that band on opposite sides of the epicentre, and ask the same question again.
+
+Dependent variable
+**What you measure:** the **presence or absence** of a sharp P onset at the predicted time. Not its amplitude, not its polarity, not a corrected magnitude. One bit per station, as in Experiment 6b on the solar tab, and for the same reason: a bit cannot be fudged by a calibration.
+
+**Hold constant:** one event, one component, the same window relative to the catalogue origin time, and the same display gain — a shadow is easy to manufacture by turning the gain down. Prefer a shallow event; a deep one shifts the edges of the band by degrees.
+**Kit:** a browser. Experiment 1e wants a Python install; this one does not, which is the only reason it is listed separately.
+**The tells, stated in advance:** a crisp impulsive P out to about **103°**; between 103° and about **143°** no impulsive P at the time it is due; and beyond 143° P returns — but late, having been refracted down through the liquid core and back. The shape of the absence is the argument: it is a **ring**, at a fixed angular distance, in every azimuth, around every epicentre on the planet. Move the earthquake and the ring moves with it.
+**What a flat model would need.** Not a shadow somewhere — a shadow at one fixed *angular* radius in all directions at once, recentring itself on each new epicentre, and letting the wave back in past a second fixed radius, later than a straight path allows. There is no arrangement of layers in a slab that does this; there is one arrangement of a sphere with a low-velocity core that does it without adjustment, and it is the arrangement Gutenberg published in 1913[12].
+
+**The honest caveat, before the verdict.** The band is not literally silent, and this page will not pretend otherwise. Weak long-period energy diffracts around the core boundary, and faint arrivals do appear inside the band — that is precisely what Lehmann took seriously in 1936 when she deduced the inner core from them[10]. So the test is not "no signal at all"; it is **no sharp, impulsive, high-frequency P at the predicted arrival time**, against an unmistakable one at 95°.
+**The verdict rule, symmetric.** The globe fails if a station at 120° records a crisp on-time P as sharp as the one at 95°, or if the quiet band sits at a fixed distance in kilometres rather than in degrees, or if it appears in some azimuths and not others. The flat model fails if the silence closes into a ring at one angular radius, recentres on every new epicentre, and gives the wave back late beyond 143°.
 
 ## Experiment 5 · the field in your pocket
 

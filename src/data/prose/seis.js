@@ -473,6 +473,7 @@ export const PROSE = [
   "k": "x:sq-exph"
  },
  {
+  "away": "xp-seis-1eb",
   "t": "raw",
   "tag": "div",
   "class": "exp",
