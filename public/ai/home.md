@@ -62,9 +62,9 @@ Angles, distances, times and gravity measured at different places, each read aga
 
 - [Gravity](/ai/grav.md) — [check] [prediction] Weigh the same object at the equator and near a pole.
 
-- [Seismology](/ai/seis.md) — [check] [prediction] Take one earthquake and read its arrival times at two distant stations.
+- [Seismology](/ai/seis.md) — [measurement] [check] [prediction] Take one earthquake and read its arrival times at two distant stations.
 
-- [Magnetism](/ai/mag.md) — [check] [prediction] Let a compass needle tilt freely on a horizontal axis and read the angle.
+- [Magnetism](/ai/mag.md) — [measurement] [check] [prediction] Let a compass needle tilt freely on a horizontal axis and read the angle.
 
 - [GPS](/ai/gps.md) — [check] [prediction] Open your phone's GPS status screen and watch satellites rise and set.
 

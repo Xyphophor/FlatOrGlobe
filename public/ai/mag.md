@@ -100,6 +100,8 @@ Because it is molten. Below 2,890 km the Earth's core is liquid, mostly iron: sh
 
 ## 2,333 measured sites: the dip against every model [evidence: check — Where the radius enters: magnetic latitude from the IGRF pole, a model fitted on the globe.]
 
+Without the globe: the IGRF axis removed: the axis fitted on the dips themselves (two angles, latitudes as angles) lands 5.3° from the IGRF's; the dipole keeps 75 % of sites within ±5°, the flat discs, centre and depth free, 6 % and 18 %. What the globe puts in: the magnetic latitude of each site comes from the IGRF dipole axis, coefficients fitted on the globe, and geocentric latitudes from the reference ellipsoid. The section “Without the reference model” drops both: the axis is fitted on the 2,333 measured dips, the published latitudes taken as plain angles. Dipole in a sphere: pole 79.4° N 101.8° W, median residual +1.7°, north +2.3°, south −6.1°. The flat discs get the same free axis and their depth: medians +10.5° / −36.1° (①) and +8.0° / −47.4° (②) north and south.
+
 The ten cities above carry rounded model values. Here are measurements instead, from two kinds of site. Magnetic observatories record the field around the clock and tie their instruments, week after week, to absolute measurements made by hand with a non-magnetic theodolite;[7] 186 of them published a usable annual mean between 2015 and 2025.[12] Repeat stations are marked points — a pillar, a buried marker — that national survey institutes revisit every few years with the same kind of instrument to keep their magnetic charts up to date; 2,147 repeat and one-off survey stations were measured between 1990 and 2025.[15] Both come from the World Data Centre for Geomagnetism in Edinburgh. Each site counts once, with its latest measurement: 2,333 sites, from magnetic latitude +87° to −88°, 522 of them south of the magnetic equator. For every site the *residual* is the measured I minus the I a model predicts there, with the magnetic axis taken at the year of that measurement. Six models are scored. Two are the globe, both taken as published, nothing adjusted here: the centred dipole of the reference field model, and the off-centre dipole computed from the same model's coefficients by the classical method.[13][14] Four are the flat disc: the two layouts exactly as calibrated above, and the same two with their free parameter fitted to these measurements — magnet depth for ①, burial depth for ② — the best a flat disc of either kind can do on this data. Only the flat layouts are fitted, and on the inclinations only.
 
 > **What would vindicate the flat disc here.** A flat box centred on zero and as narrow as the globe's, with the same median north and south of the magnetic equator. Or, the other way round, a centred-dipole box that sits well off zero, or whose residuals climb steadily from one pole to the other. Either result would count against the sphere; neither needs a large sample to show.
@@ -137,6 +139,8 @@ A box plot pools every site together; the telling part is *where* each model mis
 
 ## Field strength: the same sites, the same verdict [evidence: check — Where the radius enters: magnetic latitude from the IGRF pole, a model fitted on the globe.]
 
+Without the globe: the IGRF axis and strength removed: with the axis fitted on the dips and a free scale for every model, the dipole puts 64 % of sites within ±10 %, the flat discs 4 % and 6 %. What the globe puts in: the IGRF axis, and the IGRF's dipole strength for the globe. Without either, every model gets the axis fitted on the dips and a free scale (median of measured over predicted): the dipole puts 64 % of the 2,326 sites with a strength within ±10 %, flat ① 4 %, flat ② 6 %.
+
 The same measurements also give the total field strength F at 2,326 of the 2,333 sites. The flat layouts were fitted on the inclinations only, so F is a check none of them has seen; each also gets a free overall scale factor, since a flat disc has no published field strength. The globe gets nothing: its field strength is the one published with the reference model's dipole term, 29.8 μT at the magnetic equator.[13] The residual is the measured F divided by the predicted F, minus one.
 
 > **What would vindicate the flat disc here.** A flat box narrower than every globe box. That result would stand on its own, whatever the inclinations say.
@@ -166,6 +170,31 @@ Download every site and every model's prediction (CSV)
 
 | Source | Code | Site | Year | Kind | λm | Measured I | Measured F (μT) | Globe | Globe off-centre (IGRF) | Flat ② refitted |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+## Without the reference model: the magnet's axis taken from the dips themselves [evidence: measurement]
+
+The two sections above place every site on the magnet's axis of the reference model, IGRF, whose coefficients were fitted on the globe: that is where a globe model entered. Take it out. The axis becomes two free angles, chosen to make the 2,333 measured dips fit a dipole in a sphere as well as they can, with each site's published latitude and longitude taken as plain angles (no reference ellipsoid either). The globe now has two parameters fitted to the answers, which it did not have above; each flat disc gets the same two angles for its centre, and keeps its own depth: three parameters.
+
+$$\sin\lambda' = \sin\varphi\sin\varphi_P + \cos\varphi\cos\varphi_P\cos(\lambda - \lambda_P)$$
+$$\text{globe: } \tan I = 2\tan\lambda' \qquad \min_{\varphi_P,\,\lambda_P} \sum (I_{\text{measured}} - I)^2$$
+
+φ, λ: the site's latitude and longitude as published, taken as angles · φ_P, λ_P: the pole of the magnet's axis, free · λ′: the site's latitude measured from that axis · the flat discs: the same formulas as above, their centre at the free pole, r = R(π/2 − λ′) as before, and their depth free · least squares on I, a search over the northern hemisphere then refined
+
+*Figure caption:* **Three box plots, every model with its axis fitted to the dips.** Same convention as above: box between the quartiles, bar at the median, whiskers to 1.5 interquartile ranges, dots past them, the count of those past ±70° at the edge. Fitted on the same 2,333 sites, the dipole in a sphere keeps its box on zero; the two flat discs, each with a free centre and a free depth, keep theirs wide and off zero.
+
+**Each model with its axis taken from the dips: what was fitted, the pole found, the median residual, the quartiles, the share of sites within ±5°, the median north / south of the magnet's equator, and, for field strength, the share within ±10 % with a free scale for every model**
+
+| Model | Fitted | Pole found | Median | Quartiles | Within ±5° | North / south | F within ±10 % |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Globe | axis fitted (2) | 79.4° N 101.8° W | **+1.7°** | −1.8 … +3.6° | 75 % | +2.3° / −6.1° | 64 % |
+| Flat ① | axis + depth (3) (7,595 km) | 74.7° N 13.8° W | **+8.8°** | +1.2 … +14.4° | 6 % | +10.5° / −36.1° | 4 % |
+| Flat ② | axis + depth (3) (5,418 km) | 73.3° N 31.8° W | **+6.0°** | −12.3 … +10.2° | 18 % | +8.0° / −47.4° | 6 % |
+
+The dipole in a sphere, its axis free, puts its pole at **79.4° N 101.8° W**, 5.3° from the reference model's dipole pole of 2010 (80.0° N 72.2° W): the dips alone find the axis. Its residuals: median +1.7°, quartiles −1.8 … +3.6°, 75 % of sites within ±5° (with the reference model's axis: 72 %), +2.3° north of the magnet's equator and −6.1° south. On field strength, with a free scale since no published strength is kept either, 64 % of sites within ±10 %.
+
+> **The flat disc, given the same freedom and one more.** Its centre goes where it fits best, 74.7° N 13.8° W for layout ① (magnet 7,595 km deep) and 73.3° N 31.8° W for layout ② (buried 5,418 km), and both still miss on both sides of the magnet's equator: ① by a median +10.5° north and −36.1° south, ② by +8.0° and −47.4°, with 6 % and 18 % of sites within ±5°. Removing the reference model changes the details, not the verdict: the dip steepens toward two poles, and a disc has one centre. **What would vindicate the flat disc:** a fitted centre and depth that bring its box onto zero, as narrow as the sphere's, with the same median north and south.
+
+**What changes, and the limits.** The globe here is fitted, which the sections above refuse it on purpose: this is the test with the reference model removed, not a replacement for them. One axis serves for 1990–2025, while the real axis moved by about 1.5° over the period. A centred dipole also absorbs part of the field that is not a dipole, chiefly under the South Atlantic, which is why its pole lands 5.3° from the reference model's: with three times more sites in the north than in the south, the fit leans north. The fit is done once (scripts/fit_mag_obs.mjs) and checked to be the optimum by the tab's tests.
 
 ## Why the needle aligns — and how the dip is actually read
 

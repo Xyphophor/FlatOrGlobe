@@ -11,6 +11,7 @@
 // input data/dip/mlo/dataset.json sha256:09c54f4e7ff27131bbb22a6009211d76c353817d3861f066538a0b5fe6623d1b
 // input data/ecl/dataset.json sha256:4a1ea7027004a76c2ddef1664de56a24a7c9fbc03a2c92889bd8971e4129b377
 // input data/gps/dataset.json sha256:25c29023c19a79766cc28fea5966c360fbe348e2492c1f79c5fd46a7d758d21b
+// input data/grav/arcs/dataset.json sha256:f2759a3d24dec45cf4a4a2cc1aabcda752025d0301dc28e588acf233cc19e3bb
 // input data/grav/ticon/dataset.json sha256:6ed79dbaf921f31a42011371062cf918d0d66a24db3a7777be0e09718a8a8b19
 // input data/grav/tides/dataset.json sha256:ae376eb8d614a291ce182c71bc6f851e0fd02f8edc2765e4afd064f49f268e86
 // input data/land/dataset.json sha256:dd915aa5e758de62d3ac39b8859f95889d9a7e4c18237b354c743d09628465f0
@@ -27,12 +28,13 @@
 // input data/sat/dataset.json sha256:408462bc626662e16a2cdc33912147497b2ff975d2aba0f8283bbef3221f5bb0
 // input data/seis/dataset.json sha256:23da037d26661873deb2402fce69c9ca8fe2b0ea66ade0a449446fa4e5830a9d
 // input data/seis/krakatoa/dataset.json sha256:00bea14c89e7e70ac5c74ce9f08a797dc9bea537658b770e5b44b4ed6925ce9e
+// input data/seis/orbit/dataset.json sha256:5aea35789971a013c0492a0a82c756ab38b4c105145423deb40d92a6eb1fd938
 // input data/seis/tonga/dataset.json sha256:a552b25b35cbb0ec9ba788f2a0d1c2eba140f2c6ba8a80fbbb5329598d5efe36
 // input data/seis/waves/dataset.json sha256:1f3cb1d3bcdeb282764d933b14d8960c369b8ed4b66380715c98e17b981330a8
 // input data/star/hip/dataset.json sha256:dd744276bc9fc4038fb4e9d72a6e9d7be27dd3d5f7b0b75c7df31c3ee7479fb5
 // input data/sun/bsrn/dataset.json sha256:043cf5b893f5db55b04c88a61f775f04fd3b1a73c99f72986858f3fb1c5d00f3
 // input data/sun/romer/dataset.json sha256:e54547747fca516c269be51b8eeabfe5b1fa2d52485aad932a476c3f5847a51f
-// input data/surv/excess/dataset.json sha256:4cd6123336018fb5399f69d72e370108be778db69095e37b9cd8639ec911d0ce
+// input data/surv/excess/dataset.json sha256:84d40d09b2e2989fe6894328c8334a3cc0b1358f0a0d79d0465b62e6a0f39215
 // input data/surv/zenith/dataset.json sha256:0aacb7ee0561f28aa28b6c126218ea2e5682574ad9db2c86300186a6dee1874a
 // The datasets compiled by fog (data/**/dataset.json), counted by the home showcase.
 // One dataset per line: [id, tab, kind, evidence (the best class its data can support), title]; unpublished contributions left out, published ones counted without their names
@@ -48,6 +50,7 @@ export const DATASETS = [
  ["dip-mlo","dip","archive","check","Mauna Loa Observatory: last direct sunlight of every evening of 2016 (NOAA GML) and the horizon towards the setting Sun (Copernicus DEM)"],
  ["ecl-nasa","ecl","archive","model","NASA eclipse predictions (Fred Espenak): 2027 Besselian elements, 2009/2027/2045 paths, Saros 136, lunar months"],
  ["gps-raw","gps","archive","check","Raw GPS pseudoranges of 34 IGS stations on 2025-04-10 (BKG open archive): positions solved from the origin, satellites tracked"],
+ ["grav-arcs","grav","transcription","check","Arcs of meridian as published: Delambre and Méchain (Dunkerque to Montjouy, 1810), Maclear (Cape of Good Hope, 1866), Struve (Staro-Nekrassowka to Mäki-päälys, 1860), and the nine arcs of Clarke's compilation (Ordnance Survey, 1858: English, French, Russian, Indian, Lambton's, Prussian, Peruvian, Hanoverian, Danish); lengths, astronomic latitudes and the printed figures that check them; our transcription"],
  ["grav-ticon","grav","archive","check","TICON-3: tidal constants of 3,471 tide gauges from GESLA-3 sea-level records (amplitude and Greenwich phase lag of 40 constituents)"],
  ["grav-tides","grav","archive","check","Hourly sea level at five tide gauges (Brest, Marseille, Pensacola, Manila, Fremantle), UHSLC research-quality data, year 2018"],
  ["land","core","archive","model","Natural Earth 1:110m land polygons, rasterised as the 0.5-degree land mask of every map"],
@@ -64,6 +67,7 @@ export const DATASETS = [
  ["sat-doppler","sat","archive","measure","Carrier-phase Doppler of 79 GPS, Galileo and GLONASS satellites at 34 IGS stations on 2025-04-10: orbits, station positions, GM and Ω fitted to the Doppler alone"],
  ["seis-radius","seis","api","check","Great earthquakes in the ISC bulletin: nine named ones (Rayleigh arrivals for the radius, P / first arrivals for our relocation, the P shadow zone) and every shallow Mw >= 7.0 of 2000-2023 for the pooled syntheses"],
  ["seis-krakatoa","seis","transcription","measure","Krakatoa 1883 air wave: passage times I-VII at 47 barographs (Strachey 1888)"],
+ ["seis-orbit","seis","api","measure","Five great earthquakes at sixty GSN stations, long-period vertical records over eight hours: the Rayleigh wave the short way, the long way and after a lap, and the angle from the source read off the clocks alone"],
  ["seis-tonga","seis","api","measure","Hunga Tonga 2022 pressure wave (Lamb wave) at 102 US ASOS stations, one-minute pressure (IEM)"],
  ["seis-waves","seis","api","measure","Tohoku 2011 recorded on three components at fourteen GSN stations: the kinds of waves told apart by their motion, and the direction the P wave came from"],
  ["star-hip","star","archive","measure","Hipparcos main catalogue: the 960 stars brighter than V = 4.55 that have a position and six fast-moving stars, positions (ICRS, epoch J1991.25) and proper motions"],

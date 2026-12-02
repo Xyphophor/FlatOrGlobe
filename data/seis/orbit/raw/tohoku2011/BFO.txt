@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|BFO|00|LHZ|48.3301|8.3296|638.0|160.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|9.08036E10|0.05|m/s|1.0|2008-01-16T00:00:00.0000|2012-06-21T14:29:59.0000

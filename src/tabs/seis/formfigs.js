@@ -125,5 +125,37 @@ function figPolar(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { seisFxRvt: figRvt, seisFxBlend: figBlend, seisFxReloc: figReloc, seisFxRelocC: figRelocCommon, seisFxPolar: figPolar };
+
+/** R1, R2, R3 : le petit arc, le grand arc, le petit arc après un tour ; Δ tiré des trois heures (epic40/UC05). */
+function figOrb(tr) {
+  const f = FIG.make({ w: 380, h: 240, alt: tr("fx-orb-alt", "A circle with an earthquake E and a station S at an angle Δ at the centre. Three arrows along the circle: R1 the short way from E to S, R2 the long way round, and R3 the short way after one full lap. Under it, a clock line with the three arrival times: R2 minus R1 over R3 minus R1 gives the angle") });
+  const cx = 104, cy = 112, r = 78, aE = 160, aS = 60;
+  f.circle(cx, cy, r, { c: C.sea, w: 1.6, fill: "#eef6f4" });
+  const E = polar(cx, cy, r, aE), S = polar(cx, cy, r, aS);
+  f.line(cx, cy, ...E, { c: C.faint, w: 1 }); f.line(cx, cy, ...S, { c: C.faint, w: 1 });
+  f.angle(cx, cy, 20, aS, aE, { label: "Δ", tex: "\\Delta", c: C.globe, pad: 9 });
+  // R1 : petit arc (au-dessus) ; R2 : grand arc (en dessous) ; R3 : un tour de plus, à l'extérieur
+  const arc = (rr, a0, a1, sweep, large) => { const p = polar(cx, cy, rr, a0), q = polar(cx, cy, rr, a1); return `M${p.join(" ")}A${rr} ${rr} 0 ${large} ${sweep} ${q.join(" ")}`; };
+  f.path(arc(r + 6, aE, aS, 1, 0), { c: "#0f766e", w: 2.6 });
+  f.path(arc(r - 8, aE, aS, 0, 1), { c: "#be185d", w: 2.6 });
+  f.circle(cx, cy, r + 16, { c: "#0f766e", w: 1.4, dash: "4 3" });   // le tour complet (un cercle : un arc presque fermé partait de l'autre côté de sa corde)
+  f.dot(...E, { r: 4.5, c: C.ink }); f.dot(...S, { r: 4, c: C.globe });
+  f.txt(E[0] - 16, E[1] + 4, "E", { c: C.ink }); f.txt(S[0] + 8, S[1] - 2, "S", { c: C.globe });
+  const l1 = polar(cx, cy, r + 26, 110); f.txt(l1[0], l1[1], "R₁", { tex: "R_1", c: "#0f766e", anchor: "middle", size: 11 });
+  const l2 = polar(cx, cy, r - 26, 290); f.txt(l2[0], l2[1], "R₂", { tex: "R_2", c: "#be185d", anchor: "middle", size: 11 });
+  const l3 = polar(cx, cy, r + 26, 220); f.txt(l3[0] - 6, l3[1], "R₃", { tex: "R_3", c: "#0f766e", anchor: "middle", size: 11 });
+  // la ligne d'horloge
+  const x0 = 214, x1 = 372, y0 = 120, tt = (u) => x0 + u * (x1 - x0);
+  f.line(x0, y0, x1, y0, { c: C.ink, w: 1.2 });
+  for (const [u, lab, tex, col] of [[0.12, "R₁", "R_1", "#0f766e"], [0.55, "R₂", "R_2", "#be185d"], [0.9, "R₃", "R_3", "#0f766e"]]) {
+    f.line(tt(u), y0 - 10, tt(u), y0 + 10, { c: col, w: 2 }); f.txt(tt(u), y0 - 16, lab, { tex, c: col, anchor: "middle", size: 11 });
+  }
+  f.seg(tt(0.12), y0 + 24, tt(0.9), y0 + 24, { label: "T", tex: "T", c: C.soft, side: 10 });
+  f.note((x0 + x1) / 2, y0 + 58, tr("fx-orb-1", "one clock, three times"), { size: 9.5, anchor: "middle" });
+  f.note((x0 + x1) / 2, y0 + 72, tr("fx-orb-2", "no distance, no speed"), { size: 9.5, anchor: "middle" });
+  stamp(f, tr, tr("fx-orb-s", "schematic"));
+  return f;
+}
+
+export const FORMULA_FIGS = { seisFxRvt: figRvt, seisFxBlend: figBlend, seisFxReloc: figReloc, seisFxRelocC: figRelocCommon, seisFxPolar: figPolar, seisFxOrb: figOrb };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "seis"); }

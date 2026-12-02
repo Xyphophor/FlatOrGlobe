@@ -55,6 +55,8 @@ __pycache__/
 /data/seis/bulk/raw/**
 # sismogrammes GSN de Tohoku (seis-waves, ~19 Mo), retéléchargeables par fog fetch
 /data/seis/waves/raw/*/*.mseed
+# enregistrements longue période GSN de cinq séismes (seis-orbit, ~25 Mo), retéléchargeables par fog fetch
+/data/seis/orbit/raw/*/*.mseed
 
 # marégraphes horaires UHSLC (onglet grav, epic37/UC01, ~50 Mo), retéléchargeables par fog fetch grav-tides
 /data/grav/tides/raw/**

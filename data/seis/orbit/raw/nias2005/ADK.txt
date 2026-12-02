@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|ADK|00|LHZ|51.8823|-176.6842|130.0|0.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|4.2905E9|0.05|m/s|1.0|2003-05-23T08:40:00.0000|2009-02-14T00:00:00.0000

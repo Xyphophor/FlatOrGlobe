@@ -21,6 +21,7 @@ import { SOURCES } from "../../data/sources/mag.js";
 import { MAG_RKM, MAG_D1, MAG_D2, MAGCITIES, globeMag, flatMag, magTrace2 } from "./logic.js";
 import { magLat2r, magSgn } from "./shared.js";
 import { mountObsSection } from "./obs-figs.js";
+import { mountPoleSection } from "./pole-figs.js";   // epic40/UC02 : sans l'IGRF
 import { draw3D } from "./field3d.js";
 import "./style.css";
 
@@ -106,6 +107,7 @@ export default {
     drawFormulaFigs(container, (k, fb) => { const v = this._t(k); return v && v !== k ? v : fb; });   // epic15/UC04 : la méthode, avec son schéma
     // epic12 : mesures magnétiques (observatoires, stations de répétition…)
     mountObsSection(container, t, lang);
+    mountPoleSection(container, t, lang);
   },
 
   render() {

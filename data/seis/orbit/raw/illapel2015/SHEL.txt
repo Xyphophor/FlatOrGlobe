@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|SHEL|00|LHZ|-15.9594|-5.7455|537.0|60.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.78101E9|0.05|m/s|1.0|2013-08-21T00:00:00.0000|2016-08-25T23:59:59.0000
+II|SHEL|10|LHZ|-15.9594|-5.7455|537.0|5.8|0.0|-90.0|Nanometrics Trillium 120 (Type A) Posthole BB Seis|2.02088E9|0.05|m/s|1.0|2013-08-21T00:00:00.0000|2017-09-15T23:59:59.0000

@@ -55,6 +55,6 @@ test("le badge survit à la traduction : un titre classé traduit en bloc ({__ht
 
 test("tabClasses : l'ordre measure, check, model", () => {
   assert.deepEqual(tabClasses("orb"), ["measure", "check", "model"]);
-  assert.deepEqual(tabClasses("seis"), ["check", "model"]);   // 2026-10-19 : ses mesures pures (Tonga, Krakatoa) sont passées dans atmo
+  assert.deepEqual(tabClasses("seis"), ["measure", "check", "model"]);   // 2026-10-19 : Tonga, Krakatoa passées dans atmo ; 2026-11-29 : R1, R2, R3 (sq-horb), une mesure
   assert.deepEqual(tabClasses("home"), []);
 });

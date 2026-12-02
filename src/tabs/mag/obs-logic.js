@@ -208,3 +208,76 @@ export function analyse(obs, fit) {
   const statsF = Object.fromEntries(MODELS.map((m) => [m, boxStats(withF.map((o) => o.resF[m]))]));
   return { rows, stats, statsF, scale, fit };
 }
+
+// ---- Le globe retiré (epic40/UC02, 2026-11-29) ----
+// Sans l'IGRF ni l'ellipsoïde : l'axe du dipôle est AJUSTÉ (deux angles) sur les seules inclinaisons mesurées, avec les
+// latitudes et longitudes des sites prises comme angles (latitude publiée, sans passage en géocentrique). Le globe reçoit
+// ici deux paramètres libres ; les plats reçoivent les mêmes (leur centre = ce pôle) et le leur en plus (profondeur) :
+// marges symétriques. Un seul pôle pour 1990-2025 (l'axe a bougé d'environ 1,5° sur la période). F sert de test : chaque
+// modèle, globe compris, reçoit alors un facteur d'échelle libre (médiane), puisqu'aucune intensité publiée n'est gardée.
+// Ajustement fait une fois (scripts/fit_mag_obs.mjs → MAG_OBS_FIT.pole), vérifié par obs-logic.test.js.
+
+/** Latitude par rapport à un pôle donné, latitudes prises comme angles (aucun ellipsoïde). */
+export function poleLat(lat, lon, pole) {
+  const phi = RAD(lat), pp = RAD(pole.lat);
+  const s = Math.sin(phi) * Math.sin(pp) + Math.cos(phi) * Math.cos(pp) * Math.cos(RAD(lon - pole.lon));
+  return DEG(Math.asin(Math.max(-1, Math.min(1, s))));
+}
+
+// I(r) d'une disposition plate, tabulée sur r pour une profondeur (rapide : la recherche du pôle en demande des milliers)
+const _tables = new Map();
+function flatTable(ver, p) {
+  const key = `${ver}:${p.d ?? p.d2}`; if (_tables.has(key)) return _tables.get(key);
+  if (_tables.size > 400) _tables.clear();
+  const tab = flatTable0(ver, p); _tables.set(key, tab); return tab;
+}
+function flatTable0(ver, p) {
+  const n = 400, t = new Float64Array(n + 1);
+  for (let i = 0; i <= n; i++) t[i] = flatShape(ver, (i / n) * 20015, p).I;
+  return (r) => { const x = Math.max(0, Math.min(n, (r / 20015) * n)), i = Math.min(n - 1, Math.floor(x)), f = x - i; return t[i] * (1 - f) + t[i + 1] * f; };
+}
+const globeI = (ml) => DEG(Math.atan2(2 * Math.sin(RAD(ml)), Math.cos(RAD(ml))));
+
+/** Le coût (rms des résidus de I, degrés) d'un modèle pour un pôle et, pour un plat, une profondeur. */
+export function poleCost(obs, model, pole, depth) {
+  const f = model === "globe" ? null : flatTable(model === "flat1" ? 1 : 2, model === "flat1" ? { d: depth } : { d2: depth });
+  let s = 0;
+  for (const o of obs) { const ml = poleLat(o.lat, o.lon, pole), I = f ? f(magLat2r(ml)) : globeI(ml); s += (o.I - I) ** 2; }
+  return Math.sqrt(s / obs.length);
+}
+
+/**
+ * Meilleur pôle (et profondeur pour un plat) : grille de 2° × 5° sur l'hémisphère nord, profondeur balayée, puis
+ * affinage local (pas de 0,5°, 0,1°, profondeur par section dorée). Rend { pole, depth, rms }.
+ */
+export function fitPole(obs, model) {
+  const depths = model === "globe" ? [null] : Array.from({ length: 30 }, (_, i) => 500 + i * 500);
+  const best = { rms: Infinity };
+  const tryP = (pole, d) => { const e = poleCost(obs, model, pole, d); if (e < best.rms) Object.assign(best, { pole, depth: d, rms: e }); };
+  for (const d of depths) for (let la = 30; la <= 90; la += 2) for (let lo = -180; lo < 180; lo += la === 90 ? 360 : 5) tryP({ lat: la, lon: lo }, d);
+  for (const st of [2, 0.5, 0.1]) {
+    for (let k = 0; k < 2; k++) {
+      const c = best.pole;
+      for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const la = Math.min(90, c.lat + a * st); tryP({ lat: la, lon: ((c.lon + b * st * 2 + 540) % 360) - 180 }, best.depth); }
+      if (model !== "globe") { const d = golden((x) => poleCost(obs, model, best.pole, x), Math.max(50, best.depth - 1000), best.depth + 1000, 5); tryP(best.pole, d); }
+    }
+  }
+  return { pole: { lat: best.pole.lat, lon: best.pole.lon }, depth: best.depth, rms: best.rms };
+}
+
+/** Résidus de I et de F (F : facteur d'échelle libre pour chaque modèle) avec les pôles ajustés ({ pole, depth } ou { lat, lon, depth }). */
+export function analysePole(obs, fitP) {
+  const out = {};
+  for (const m of ["globe", "flat1", "flat2"]) {
+    const p = fitP[m], pole = p.pole ?? { lat: p.lat, lon: p.lon }, ver = m === "flat1" ? 1 : 2, par = m === "flat1" ? { d: p.depth } : { d2: p.depth };   // fitPole ou MAG_OBS_FIT.pole
+    const rows = obs.map((o) => {
+      const ml = poleLat(o.lat, o.lon, pole);
+      const s = m === "globe" ? { I: globeI(ml), B: Math.sqrt(1 + 3 * Math.sin(RAD(ml)) ** 2) } : flatShape(ver, magLat2r(ml), par);
+      return { o, ml, res: o.I - s.I, B: s.B };
+    });
+    const withF = rows.filter((x) => x.o.F != null), k = boxStats(withF.map((x) => x.o.F / x.B)).med;
+    out[m] = { rows, stats: boxStats(rows.map((x) => x.res)), statsF: boxStats(withF.map((x) => 100 * (x.o.F / (k * x.B) - 1))),
+      north: boxStats(rows.filter((x) => x.ml > 0).map((x) => x.res)).med, south: boxStats(rows.filter((x) => x.ml < 0).map((x) => x.res)).med };
+  }
+  return out;
+}

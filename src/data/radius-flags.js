@@ -62,3 +62,23 @@ export const RADIUS_FLAGS = {
 export function flips(which, state) { return FLIPS[which].includes(state) || (REDUCED_FLIPS && which === "dist" && state === "reduced"); }
 /** La classe qu'imposent les drapeaux d'un calcul : "check" dès qu'un drapeau bascule, sinon "measure". */
 export function flagClass(f) { return ["refr", "dist", "other"].some((w) => flips(w, f[w])) ? "check" : "measure"; }
+
+// ---- Le globe retiré (epic40, propriétaire, 2026-11-29 : « montrer que même si on enlève complètement le globe de
+// l'équation, on n'arrive quand même pas à du plat »). Pour chaque calcul dont un drapeau bascule ou entre un peu (◐), et
+// pour quelques autres validations : ce qui reste quand on retire ce que le globe y a mis (un rayon fini, un signe, un
+// rapport). "done" = le calcul refait sans lui (textes ng.<clé> court, ng.<clé>.note détail, ng.<clé>.fit facultatif, une
+// ligne de l'encadré d'ajustement) ; "none" = pas faisable ici, faute de données (ng.<clé> dit pourquoi). Un check reste un
+// check (règle 10) : on montre seulement que retirer le globe ne donne pas un plan. Textes : src/i18n/<langue>/rflags.json.
+export const NO_GLOBE = {
+  "surv/sv-hsp4": "done", "surv/sv-h2rapp": "done", "surv/sv-h2tri": "done", "surv/sv-h2laser": "done",
+  "avia/avia-h2eo": "done", "moon/moon-h2llr": "done", "contrib/fd-h2": "done",
+  "gps/gps-raw-h2": "done", "rx/rx-h2-4": "done", "rx/rx-h2-b": "done",
+  "seis/ms-h2": "done", "seis/sq-h7": "done", "seis/sq-h8": "done",
+  "ct/ct-h2h": "none", "dip/dip-own-h2": "none", "obs/obs-30": "none", "orb/orb-h2dop": "none",
+  // validations sans drapeaux de rayon (distances lues sur des cartes)
+  "mag/mg-obs-h": "done", "mag/mg-obs-hF": "done", "ref/rf-h6": "done", "ref/rf-higra": "done",
+  "grav/gv-h1": "done",
+  "hh/hh-tabh": "done", "hh/bd-h2": "done", "curv/curv-h2z": "done", "cases/p2p-h": "done",
+};
+/** Le calcul doit-il dire ce qui reste sans le globe ? (un drapeau qui bascule, ou une réduction ◐) */
+export const needsNoGlobe = (f) => flagClass(f) === "check" || f.dist === "reduced";

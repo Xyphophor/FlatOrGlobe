@@ -38,12 +38,12 @@ export const EVIDENCE = {
   // contrib : une entrée par contribution publiée (src/tabs/contrib/registry.js), son texte dans <clé>/i18n
   contrib: Object.fromEntries(CONTRIBUTIONS.map((x) => [x.h2, c("contrib", x.enters)])),
   hh: { "hh-calch": { cls: P }, "hh-vh": { cls: P }, "hh-tabh": c("hh", "map"), "bd-h2": c("hh", "bord") },
-  mag: { "28e313cb": { cls: P }, "mg-obs-h": c("mag", "igrf"), "mg-obs-hF": c("mag", "igrf") },
+  mag: { "28e313cb": { cls: P }, "mg-obs-h": c("mag", "igrf"), "mg-obs-hF": c("mag", "igrf"), "mg-obs-hP": { cls: M } },
   obs: { "obs-h2theo": { cls: P }, "obs-6": { cls: P }, "obs-10": { cls: P }, "obs-21": { cls: P }, "obs-30": c("obs", "lidar") },
   ref: { "rf-h6": c("ref", "k"), "rf-higra": c("ref", "igra"), "rf-hlas": { cls: P }, "rf-hair": c("ref", "air") },
   cases: { "p2p-h": c("cases", "p2p") },
   rx: { "rx-h2-2": c("rx", "eph"), "rx-h2-4": c("rx", "eph"), "rx-h2-b": c("rx", "eph"), "rx-h2-m": { cls: P } },
-  seis: { "sq-h2": { cls: P }, "sq-h4": { cls: P }, "sq-h7": c("seis", "v"), "sq-h8": c("seis", "v"), "sq-h9": c("seis", "v"), "sq-h10": c("seis", "v"),
+  seis: { "sq-h2": { cls: P }, "sq-h4": { cls: P }, "sq-horb": { cls: M }, "sq-h7": c("seis", "v"), "sq-h8": c("seis", "v"), "sq-h9": c("seis", "v"), "sq-h10": c("seis", "v"),
     "rl-h1": c("seis", "label"), "rl-h2": c("seis", "label"), "sh-h1": c("seis", "shadow"), "wv-h1": c("seis", "waves"), "ms-h2": c("seis", "mesh") },
   // ondes de pression des éruptions, venues de seis (2026-10-19)
   atmo: { "tg-h1": { cls: M }, "kr-h1": { cls: M }, "lp-h1": { cls: M } },

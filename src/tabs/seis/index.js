@@ -15,6 +15,8 @@ import { fillBulkRead, fillBulkTable, drawBulkHist, drawBulkDens, drawBulkQuakes
 import { mountSeisReel } from "./reel.js";
 import { mountMesh, meshValues } from "./meshfig.js";
 import { WAVE_STATIONS, fillWaveRead, drawWaveTraces, drawWaveHodo, drawWaveDirs, fillWaveTable } from "./wavesfig.js";
+import { orbValues, fillOrbRead, drawOrbEnv, drawOrbDelta } from "./orbitfig.js";
+import { mountOrbAnim } from "./orbitanim.js";
 import { drawSymbols } from "../../core/symbols.js";
 import { wire, draw, stop } from "./seis-legacy.js";
 import { PROSE } from "../../data/prose/seis.js";
@@ -54,6 +56,10 @@ export default {
       const ws = q("wvSta");
       if (ws) { ws.innerHTML = WAVE_STATIONS.map((x) => `<option value="${x}">${x}</option>`).join(""); ws.addEventListener("change", () => this._rlDraw()); }
       fillWaveTable(q("wvRows"), tv, lang);
+      // R1, R2, R3 : l'angle par les seules horloges (seis-orbit, epic40/UC05, 2026-11-29)
+      { const ov = orbValues(lang); container.querySelectorAll("span.cv[data-orb]").forEach((e) => { const v = ov[e.dataset.orb]; if (v != null) e.textContent = v; }); }
+      fillOrbRead(q("orbRead"), tv, lang);
+      this._orbAnim = mountOrbAnim(q("orbAnim"), tv, lang);   // une station, R1-R4 sur le globe et sur le plan (2026-11-29)
       // la forme qui sort des seuls temps (seis-mesh, 2026-11-24)
       { const mv = meshValues(); container.querySelectorAll("span.cv[data-mesh]").forEach((e) => { const v = mv[e.dataset.mesh]; if (v != null) e.textContent = v; }); }
       const mcv = q("seisMesh"); this._mesh = mcv ? mountMesh(container, tv) : null;
@@ -63,7 +69,7 @@ export default {
     { const t = makeT(document.documentElement.lang || "en", KEY); drawFormulaFigs(container, (k, fb) => { const v = t(k); return v && v !== k ? v : fb; }); }   // epic15/UC03
   },
 
-  render() { draw(); this._mesh?.draw(); this._mesh?.start(); this._reel?.start(); this._rlDraw(); this._rlMap?.start(); this._sh?.draw(); this._ideal?.start(); },
+  render() { draw(); this._orbAnim?.start(); this._mesh?.draw(); this._mesh?.start(); this._reel?.start(); this._rlDraw(); this._rlMap?.start(); this._sh?.draw(); this._ideal?.start(); },
 
   /** Les figures fixes de la section epic18 (résidus du séisme choisi, carte de chaleur). */
   _rlDraw() {
@@ -75,8 +81,9 @@ export default {
     fillWaveRead(R.q("wvRead"), sta, R.tv, R.lang);
     for (const [id, fn] of [["wvTraces", drawWaveTraces], ["wvHodo", drawWaveHodo]]) { const c = R.q(id); if (c) fn(c, sta, R.tv, R.lang); }
     { const c = R.q("wvDirs"); if (c) drawWaveDirs(c, R.tv, R.lang); }
+    for (const [id, fn] of [["orbEnv", drawOrbEnv], ["orbDelta", drawOrbDelta]]) { const c = R.q(id); if (c) fn(c, R.tv, R.lang); }
     for (const [id, fn] of [["bulkHist", drawBulkHist], ["bulkDens", drawBulkDens], ["bulkQuakes", drawBulkQuakes], ["bulkShadow", drawBulkShadow]]) { const c = R.q(id); if (c) fn(c, R.tv, R.lang); }
   },
 
-  teardown() { stop(); this._mesh?.stop(); this._reel?.stop(); this._rlMap?.stop(); this._ideal?.stop(); },
+  teardown() { stop(); this._orbAnim?.stop(); this._mesh?.stop(); this._reel?.stop(); this._rlMap?.stop(); this._ideal?.stop(); },
 };

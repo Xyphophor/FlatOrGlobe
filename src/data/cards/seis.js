@@ -17,6 +17,8 @@ export const SOURCES = {
   snyder: "J. P. Snyder, Map Projections — A Working Manual, USGS Professional Paper 1395 (1987): the azimuthal equidistant projection, any centre.",
   kennett: "B. L. N. Kennett, E. R. Engdahl & R. Buland, \"Constraints on seismic velocities in the Earth from traveltimes\", Geophys. J. Int. 122, 108–124 (1995): ak135, the tables the ISC names phases with.",
   tenenbaum: "J. B. Tenenbaum, V. de Silva & J. C. Langford, \"A global geometric framework for nonlinear dimensionality reduction\", Science 290, 2319–2323 (2000): shortest paths through the measured graph, then classical scaling.",
+  gsn: "Global Seismograph Network, networks IU (ASL/USGS, doi:10.7914/SN/IU) and II (IRIS/IDA, doi:10.7914/SN/II): long-period vertical records from the EarthScope FDSN services.",
+  aki: "K. Aki & P. G. Richards, Quantitative Seismology, 2nd ed. (2002), §7.3: surface waves going round the Earth, R1, R2, R3.",
   lindzen: "R. S. Lindzen & D. Blake, \"Lamb waves in the presence of realistic distributions of temperature and dissipation\", J. Geophys. Res. 77, 2166–2176 (1972): about 310 m/s.",
 };
 
@@ -35,6 +37,8 @@ export const CARDS = [
   { id: "late", figs: ["seisLatenessFig"], src: ["isc"] },
   // epic18 : le plat a le droit de choisir sa carte, mais une seule pour les neuf séismes ; l'animation et la carte de chaleur
   // 2026-10-25 : l'ombre des ondes P station par station, avec la coupe qui explique les trajets (P, Pdif, PKP)
+  { id: "orbanim", figs: ["orbAnim"], fx: ["seisFxOrb"], src: ["gsn", "aki", "isc"] },   // 2026-11-29 : une station, R1-R4 sur le globe et sur le plan
+  { id: "orbit", figs: ["orbEnv", "orbDelta"], fx: ["seisFxOrb"], rows: [1, 1], reads: ["orbRead"], src: ["gsn", "aki", "isc"] },   // epic40/UC05
   { id: "mesh", figs: ["seisMesh"], reads: ["seisMeshReads"], src: ["isc", "tenenbaum"] },
   { id: "shadow", figs: ["seisCoreCanvas", "shadowGlobe", "shadowMap"], rows: [1, 2], labels: true, reads: ["shMapRead"], src: ["isc", "oldham", "gutenberg", "kennett", "snyder", "ne110"] },
   { id: "flatmaps", figs: ["relocMap", "relocHeat"], fx: ["seisFxReloc"], labels: true, reads: ["rlMapRead"], src: ["isc", "snyder", "ne"] },

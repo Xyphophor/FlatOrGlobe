@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|ANMO|00|LHZ|34.945981|-106.457133|1671.0|145.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.25959E9|0.02|m/s|1.0|2008-06-30T20:00:00.0000|2011-02-18T19:11:00.0000
+IU|ANMO|10|LHZ|34.945913|-106.457122|1767.2|48.8|0.0|-90.0|Guralp CMG3-T Seismometer (borehole)|3.29108E10|0.02|m/s|1.0|2008-06-30T20:00:00.0000|2011-02-19T06:53:00.0000

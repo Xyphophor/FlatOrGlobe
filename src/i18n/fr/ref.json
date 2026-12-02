@@ -225,5 +225,13 @@
   "rs-fx-gap": "écart = il faut − jour",
   "rs-fx-cold": "← plus froid",
   "rs-fx-warm": "plus chaud →",
-  "rs-fx-st": "un schéma"
+  "rs-fx-st": "un schéma",
+  "fx-igrho-alt": "Les mêmes radiosondages, comme la courbure d'un rayon lumineux horizontal, en unités d'un sur dix mille kilomètres : de jour comme de nuit presque tous les rayons se courbent vers le bas, avec des rayons de 20 000 à 80 000 km. Marqués : la courbure du sol, environ un sur 6 400 km, et la courbure vers le haut qu'il faut au plan sur chaque ligne, environ un sur 7 500 km vers le haut, où presque aucun sondage ne tombe",
+  "fx-igrho-x": "1/ρ, courbure du rayon, par 10 000 km (vers le bas +)",
+  "fx-igrho-r": "ρ, km",
+  "fx-igrho-p1": "il faut au plan",
+  "fx-igrho-p2": "ρ ≈ −7 500 km",
+  "fx-igrho-g1": "le sol",
+  "fx-igrho-g2": "6 383 km (surv)",
+  "fx-igrho-n": "couche basse · ρ = 1/(78,95 × 10⁻⁶ · P/T² · (0,0342 + dT/dh)) : sans rayon"
 }

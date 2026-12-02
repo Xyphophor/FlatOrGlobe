@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|JTS|00|LHZ|10.2908|-84.9525|340.0|0.0|0.0|-90.0|Streckeisen STS-1 Seismometer with Metrozet E300|5.34203E9|0.05|m/s|1.0|2009-08-22T20:33:13.0000|2010-08-19T16:59:59.0000
+II|JTS|10|LHZ|10.2908|-84.9525|340.0|0.0|0.0|-90.0|Streckeisen STS-2 Seismometer|2.41896E9|0.05|m/s|1.0|2009-08-22T20:33:13.0000|2011-08-27T23:59:59.0000

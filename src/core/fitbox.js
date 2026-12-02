@@ -4,7 +4,7 @@
 // l'ajustement (règle de l'onglet courbure). Deux versions : canvas (drawFitBox) et figure SVG FIG (figFitBox).
 // Textes : src/i18n/<langue>/fitbox.json.
 import { makeT } from "./i18n.js";
-import { rfMarks, rfBoxCol, drawMarks, figMarks, marksWidth } from "./rflags.js";
+import { rfMarks, rfBoxCol, drawMarks, figMarks, marksWidth, ngOf } from "./rflags.js";
 
 const lang0 = () => (typeof document !== "undefined" && document.documentElement.lang) || "en";
 const T = () => { const t = makeT(lang0(), "fitbox"); return (k, fb) => { const v = t(k); return v && v !== k ? v : fb; }; };
@@ -36,6 +36,7 @@ export function fitBoxLines(o) {
       `${tr("fb-r", "correlation")} r${o.rOf ? ` (${o.rOf})` : ""} = ${o.r === "na" ? `— (${tr("fb-nl", "not a line")})` : o.r == null ? "—" : fbNum(o.r, 3)}`,   // "na" : l'ajustement n'est pas une droite
       `${tr("fb-scat", "scatter")} ${o.scatter ?? "—"}`,
       `χ²/ν = ${o.chi2nu == null ? "—" : fbNum(o.chi2nu, o.chi2nu >= 100 ? 0 : 2)}`,   // « — » : aucune erreur de lecture connue (le texte de la page le dit)
+      o.flags && o.ng !== false ? ngOf(o.flags, lang0())?.fit ?? null : null,   // epic40 : ce qui reste sans le globe (ng.<clé>.fit) ; o.ng = false sur un ajustement secondaire de la même section
     ].filter(Boolean),
     flags: o.flags ? rfMarks(o.flags, lang0()) : [],
   };

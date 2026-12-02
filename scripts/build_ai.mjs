@@ -65,7 +65,9 @@ for (const { key, c } of mounted) {
   // les drapeaux du rayon (2026-11-29, core/rflags.js) : sur la page des symboles, ici leur texte (le lecteur n'a pas d'infobulle)
   for (const box of c.querySelectorAll("aside.rflags")) {
     const p = document.createElement("p");
-    p.textContent = `${box.getAttribute("aria-label")}: ` + [...box.querySelectorAll(".rf-chip")].map((x) => x.getAttribute("title")).join(" ") + ` ${box.querySelector(".rf-v")?.textContent ?? ""}.`;
+    const chips = [...box.querySelectorAll(".rf-chip")].map((x) => x.getAttribute("title")).join(" ");
+    const ng = box.querySelector(".rf-ng"), ngT = ng ? `${ng.textContent.trim()}${ng.getAttribute("title") ? ` ${ng.getAttribute("title")}` : ""}` : "";   // epic40 : le globe retiré
+    p.textContent = chips ? `${box.getAttribute("aria-label")}: ${chips} ${box.querySelector(".rf-v")?.textContent ?? ""}.${ngT ? ` ${ngT}` : ""}` : ngT;
     box.replaceWith(p);
   }
   const body = panelToMd(c, { xrefHref: (x, sec) => `/ai/${x}.md${sec ? `#${sec}` : ""}`, h2Suffix: evSuffix(key) });

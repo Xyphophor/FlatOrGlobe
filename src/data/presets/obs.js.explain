@@ -19,6 +19,7 @@ Used by:
 - src/tabs/mag/obs-figs.js
 - src/tabs/mag/obs-logic.js
 - src/tabs/mag/obs-logic.test.js
+- src/tabs/mag/pole-figs.js
 - src/tabs/obs/exp.js
 - src/tabs/obs/homefig.js
 - src/tabs/obs/index.js

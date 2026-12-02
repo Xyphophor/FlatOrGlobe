@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|PMSA|00|LHZ|-64.7744|-64.0489|10.0|0.0|0.0|-90.0|Velocity Sensor|4.01086E9|0.02|m/s|1.0|2012-02-19T00:00:00.0000|
+IU|PMSA|10|LHZ|-64.7744|-64.0489|10.0|0.0|0.0|-90.0|Velocity Sensor|2.43624E9|0.02|m/s|1.0|2012-02-19T00:00:00.0000|

@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|MBAR|00|LHZ|-0.6019|30.7382|1390.0|100.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.62537E9|0.05|m/s|1.0|2007-10-24T00:00:00.0000|2012-04-17T23:59:59.0000

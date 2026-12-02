@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|TRIS|00|LHZ|-37.0681|-12.3152|58.0|2.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|3.95467E9|0.02|m/s|1.0|2004-03-03T00:00:00.0000|2009-09-18T00:00:00.0000
+IU|TRIS|10|LHZ|-37.0681|-12.3152|58.0|2.0|0.0|-90.0|Streckeisen STS-2 High-gain|3.3293E10|0.02|m/s|1.0|2004-03-03T00:00:00.0000|2009-09-18T00:00:00.0000

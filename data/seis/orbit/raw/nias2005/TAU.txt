@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|TAU|00|LHZ|-42.9082|147.321|132.0|0.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|7.34741E9|0.05|m/s|1.0|2002-07-22T04:49:00.0000|2008-09-20T23:59:59.0000

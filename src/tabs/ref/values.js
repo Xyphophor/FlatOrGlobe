@@ -18,6 +18,12 @@ export function zenValues(lang = "en") {
     igN: nf(REF_IGRA.soundings), igSt: nf(REF_IGRA.stations), igDay: nf(REF_IGRA.lowDay.med, 2), igNight: nf(REF_IGRA.lowNight.med, 2),
     igDayQ1: nf(REF_IGRA.lowDay.q1, 2), igDayQ3: nf(REF_IGRA.lowDay.q3, 2), igKmDay: nf(REF_IGRA.kmDay.med, 2), igKmNight: nf(REF_IGRA.kmNight.med, 2),
     igGe1N: nf(REF_IGRA.lowNight.ge1 * 100, 1), igGe1D: nf(REF_IGRA.lowDay.ge1 * 100, 1),
+    // epic40/UC04 : ρ = R/k en km, sans rayon (503 = R · 78,95 × 10⁻⁶), et la part des sondages où le plan aurait son air
+    igRhoDay: nf(Math.round(6371 / REF_IGRA.lowDay.med / 100) * 100), igRhoNight: nf(Math.round(6371 / REF_IGRA.lowNight.med / 100) * 100),
+    igRhoDayQ: `${nf(Math.round(6371 / REF_IGRA.lowDay.q3 / 100) * 100)}–${nf(Math.round(6371 / REF_IGRA.lowDay.q1 / 100) * 100)}`,
+    igRhoKmDay: nf(Math.round(6371 / REF_IGRA.kmDay.med / 100) * 100), igRhoKmNight: nf(Math.round(6371 / REF_IGRA.kmNight.med / 100) * 100),
+    igUpN: nf(REF_IGRA.lowNight.hist.slice(0, 3).reduce((a, b) => a + b, 0)), igUpD: nf(REF_IGRA.lowDay.hist.slice(0, 3).reduce((a, b) => a + b, 0)),
+    igNegD: nf(REF_IGRA.lowDay.neg * 100, 1), igNegN: nf(REF_IGRA.lowNight.neg * 100, 1),
     igConc: nf(Math.round((REF_IGRA_ST.find((r) => /CONCORDIA/.test(r[1]))?.[12] ?? 0) * 100), 0) };
 }
 

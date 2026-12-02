@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|TATO|00|LHZ|24.9735|121.4971|77.1|82.9|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.41075E9|0.02|m/s|1.0|2002-04-17T05:52:00.0000|2009-09-21T04:10:42.0000
+IU|TATO|10|LHZ|24.9735|121.4971|159.7|0.3|0.0|-90.0|Streckeisen STS-2 Standard-gain|2.49635E9|0.02|m/s|1.0|2002-10-11T02:30:00.0000|2009-09-21T04:10:42.0000

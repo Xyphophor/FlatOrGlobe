@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|NWAO|00|LHZ|-32.9277|117.239|275.0|105.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.4748E9|0.02|m/s|1.0|2009-08-09T00:00:00.0000|2010-09-18T00:08:08.0000

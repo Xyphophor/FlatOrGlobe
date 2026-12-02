@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|MBAR|00|LHZ|-0.6019|30.7382|1390.0|100.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.76744E9|0.05|m/s|1.0|2014-08-04T08:00:00.0000|2016-08-07T23:59:59.0000
+II|MBAR|10|LHZ|-0.6019|30.7382|1390.0|7.0|0.0|-90.0|Nanometrics Trillium 120 (Type B) Posthole BB Seis|2.02505E9|0.05|m/s|1.0|2014-08-04T08:00:00.0000|2016-08-07T23:59:59.0000

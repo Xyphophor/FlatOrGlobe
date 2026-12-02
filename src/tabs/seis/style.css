@@ -70,4 +70,8 @@
 #tab-seis canvas.wv-hodo { width: 100%; height: 230px; display: block; }
 @media (max-width: 499px) { #tab-seis canvas.wv-hodo { height: 420px; } }
 #tab-seis canvas.wv-dirs { width: 100%; height: 300px; display: block; }
+#tab-seis canvas.orb-anim { width: 100%; height: 470px; display: block; }
+@media (max-width: 560px) { #tab-seis canvas.orb-anim { height: 720px; } }
+#tab-seis canvas.orb-env { width: 100%; height: 420px; display: block; }   /* epic40/UC05 */
+#tab-seis canvas.orb-delta { width: 100%; height: clamp(520px, 90vw, 640px); display: block; }
 #tab-seis ul.seis-waves-list li { margin: 4px 0; }

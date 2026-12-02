@@ -40,5 +40,33 @@ function figMethod(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { magFxMethod: figMethod };
+
+/** Le globe retiré (epic40/UC02) : l'axe du dipôle laissé libre, deux angles, ajusté sur les inclinaisons mesurées. */
+function figPole(tr) {
+  const f = FIG.make({ w: 380, h: 230, alt: tr("fx-mp-alt", "A sphere with its rotation axis and a second, tilted axis: the magnet's axis, whose pole P is placed by two free angles. A site at latitude φ and longitude λ, taken as angles, lies at λ′ from the magnet's equator; its needle dips by I, with tan I = 2 tan λ′. The two angles of P are chosen to make the measured dips fit best; the flat disc gets the same two angles for its centre, and its depth") });
+  const cx = 110, cy = 118, r = 82;
+  f.circle(cx, cy, r, { c: C.sea, w: 1.6, fill: "#eef6f4" });
+  f.dash(cx, cy - r - 14, cx, cy + r + 14, { c: C.faint });
+  const tilt = 18, P = polar(cx, cy, r, 90 - tilt), Q = polar(cx, cy, r, 270 - tilt);
+  f.line(...Q, ...P, { c: C.flat, w: 1.6 });
+  f.arrow(...polar(cx, cy, 18, 90 - tilt), ...polar(cx, cy, 18, 270 - tilt), { c: C.flat, w: 3, head: 7 });
+  f.dot(...P, { r: 4, c: C.flat }); f.txt(P[0] + 8, P[1] - 4, "P", { c: C.flat });
+  f.angle(cx, cy, 30, 90 - tilt, 90, { label: "", c: C.flat, pad: 0 });
+  f.note(cx + 6, cy - r - 4, tr("fx-mp-1", "two free angles"), { size: 9, c: C.flat });
+  const S = polar(cx, cy, r, 20);
+  f.dash(cx, cy, ...S, { c: C.faint }); f.dash(cx, cy, ...polar(cx, cy, r, -tilt), { c: C.faint });
+  f.angle(cx, cy, 44, -tilt, 20, { label: "λ′", tex: "\\lambda'", c: C.globe, pad: 12 });
+  f.dot(...S, { r: 3, c: C.ink });
+  f.txt(cx, cy + r + 30, "tan I = 2 tan λ′", { tex: "\\tan I = 2\\tan\\lambda'", c: C.globe, anchor: "middle", size: 11 });
+  f.note(232, 70, tr("fx-mp-2", "globe: 2 free angles"), { size: 10, c: C.globe });
+  f.note(232, 92, tr("fx-mp-3", "flat ①, ②: the same 2 angles"), { size: 10, c: C.flat });
+  f.note(232, 108, tr("fx-mp-4", "for the centre, + the depth"), { size: 10, c: C.flat });
+  f.note(232, 140, tr("fx-mp-5", "no IGRF, no ellipsoid:"), { size: 9.5 });
+  f.note(232, 154, tr("fx-mp-6", "the sites' latitudes and"), { size: 9.5 });
+  f.note(232, 168, tr("fx-mp-7", "longitudes as angles"), { size: 9.5 });
+  stamp(f, tr, tr("fx-mm-s", "schematic"));
+  return f;
+}
+
+export const FORMULA_FIGS = { magFxMethod: figMethod, magFxPole: figPole };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "mag"); }

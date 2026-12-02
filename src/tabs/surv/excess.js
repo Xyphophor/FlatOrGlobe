@@ -273,7 +273,7 @@ export function figLatData(tr) {
   f.path(d, { c: C.globe, w: 2 });
   f.note(X0 + 6, Y1 + 6, tr("fx-latd-1", "each dot: a pair of adjoining triangles"), { size: 9.5, c: C.globe });
   f.note(X1, Y0 + 30, tr("fx-latd-2", "E₁ + E₂ (″) against √(A₁ + A₂) (km)"), { anchor: "end", size: 9.5 });
-  figFitBox(f, X0 + 8, Y1 + 14, { flags: "surv/sv-h2tri", R: L.fit.R, range: `${fbNum(L.fit.lo)}–${fbNum(L.fit.hi)} km`, r: L.fit.r, scatter: `${fbNum(L.fit.scatter, 2)}″`, chi2nu: null,
+  figFitBox(f, X0 + 8, Y1 + 14, { flags: "surv/sv-h2tri", ng: false, R: L.fit.R, range: `${fbNum(L.fit.lo)}–${fbNum(L.fit.hi)} km`, r: L.fit.r, scatter: `${fbNum(L.fit.scatter, 2)}″`, chi2nu: null,
     title: `${fbNum(L.pairs)} ${tr("fx-latd-3", "pairs")}`, col: C.globe, size: 9 });
   // les résidus
   const Q0 = 252, Q1 = 428, cx = 120, cy = (Q0 + Q1) / 2, M = 4, sc = (Q1 - Q0) / 2 / M;

@@ -22,6 +22,7 @@ import (
 	"flatorglobe/tools/internal/build/eclcrater"
 	"flatorglobe/tools/internal/build/flightdip"
 	"flatorglobe/tools/internal/build/gpsraw"
+	"flatorglobe/tools/internal/build/gravarcs"
 	"flatorglobe/tools/internal/build/gravticon"
 	"flatorglobe/tools/internal/build/gravtides"
 	"flatorglobe/tools/internal/build/igra"
@@ -41,6 +42,7 @@ import (
 	"flatorglobe/tools/internal/build/satdop"
 	"flatorglobe/tools/internal/build/seisbulk"
 	"flatorglobe/tools/internal/build/seismesh"
+	"flatorglobe/tools/internal/build/seisorbit"
 	"flatorglobe/tools/internal/build/seisradius"
 	"flatorglobe/tools/internal/build/seisreloc"
 	"flatorglobe/tools/internal/build/seisshadow"
@@ -323,6 +325,18 @@ func init() {
 		},
 	})
 	Targets = append(Targets, Target{
+		Name:    "seis-orbit",
+		Dataset: "seis-orbit",
+		Desc:    "seis: five great earthquakes, sixty GSN stations: R1, R2, R3 picked on the envelopes, the angle from the clocks alone vs the coordinates, and a flat disc's rim echo",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := seisorbit.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Log, nil
+		},
+	})
+	Targets = append(Targets, Target{
 		Name:    "seis-bulk",
 		Dataset: "seis-radius",
 		Slow:    true,
@@ -532,6 +546,24 @@ func init() {
 			r, err := igra.Compute(root)
 			if err != nil {
 				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "grav-arcs",
+		Dataset: "grav-arcs",
+		Desc:    "grav: fifteen arcs of meridian as published (Delambre, Maclear, Struve), with the reductions of their bases to sea level undone",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := gravarcs.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			if len(r.Bad) > 0 {
+				return nil, "", fmt.Errorf("transcription check failed:\n  %s", strings.Join(r.Bad, "\n  "))
 			}
 			return []preset.File{r.File()}, r.Summary(), nil
 		},

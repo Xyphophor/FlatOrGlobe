@@ -302,6 +302,82 @@ export const PROSE = [
  },
  {
   "t": "h2",
+  "html": "R1, R2, R3 on real records: the angle to the earthquake from one clock",
+  "k": "sq-horb"
+ },
+ {
+  "t": "lead",
+  "html": "The section above said that a station hears a great earthquake's surface wave three times: the short way (R1), the long way (R2), the short way again after a lap (R3). Here it is on real records, and it gives more than a circumference. <span class=\"cv\" data-orb=\"nq\">5</span> great earthquakes of 2004–2015 (Mw 8.3 to 9.1), recorded on the long-period vertical channel of sixty stations of the Global Seismograph Network for eight hours each<sup class=\"ref\"><a href=\"#s-seis-n24\">[24]</a></sup><sup class=\"ref\"><a href=\"#s-seis-n27\">[27]</a></sup>: <span class=\"cv\" data-orb=\"all\">300</span> records. Each is filtered to periods of 100 to 200 s and its envelope taken; the trains are read off that envelope, with no travel-time table, no speed and no distance<sup class=\"ref\"><a href=\"#s-seis-n20\">[20]</a></sup><sup class=\"ref\"><a href=\"#s-seis-n15\">[15]</a></sup>.",
+  "opener": false,
+  "k": "orb-p1"
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "k": "orb-anim",
+  "html": "<div class=\"fig\"><canvas id=\"orbAnim\" class=\"orb-anim\" role=\"img\" aria-label=\"Animation: on the left a circle, the great circle through the earthquake and the station ANMO, with two dots leaving the earthquake in opposite directions and going round, reaching the station four times; on the right a flat disc with the earthquake and the station, a direct front and an echo from the rim, nothing returning after a lap; below, the station's recorded ground motion unrolling with time, the arrivals R1 to R4 marked and the angle computed from their times\"></canvas><div class=\"fcap\"><b>One station, one clock.</b> ANMO, Albuquerque, during Tōhoku 2011. Left, the globe seen face-on in the plane of the great circle through the earthquake E and the station S, to the scale of its angles: two fronts leave E in opposite directions and go round; S hears the short way (R1), the long way (R2), the short way again after a lap (R3), then R4. The speed is the one the station's own clock gives, 360° per R3 − R1, and S is placed at the angle the three times give. Right, the flat disc the records prefer, to the scale of the map: the direct front (set to arrive at R1, its best case) and the shortest echo from the rim, at the speed fitted for this earthquake; nothing comes round after a lap. Below, the measured ground motion at the station, unrolled with time, the trains as picked, and the angle computed from them. Click to pause.</div></div>"
+ },
+ {
+  "t": "formula",
+  "fig": "seisFxOrb",
+  "flat": false,
+  "style": "",
+  "lines": [
+   {
+    "tex": "R_1 = t_0 + \\frac{\\Delta}{v},\\quad R_2 = t_0 + \\frac{2\\pi - \\Delta}{v},\\quad R_3 = t_0 + \\frac{2\\pi + \\Delta}{v}",
+    "fallback": "R₁ = t₀ + Δ/v,  R₂ = t₀ + (2π − Δ)/v,  R₃ = t₀ + (2π + Δ)/v"
+   },
+   {
+    "tex": "T = R_3 - R_1 = \\frac{2\\pi}{v} \\qquad \\Delta = 180°\\,(1 - \\frac{R_2 - R_1}{R_3 - R_1})",
+    "fallback": "T = R₃ − R₁ = 2π/v,   Δ = 180°·(1 − (R₂ − R₁)/(R₃ − R₁))"
+   }
+  ],
+  "gloss": "t₀ is the moment of the earthquake and v the wave's speed along the surface, in degrees per second: neither is known, and both cancel. Δ is the angle at the centre between the earthquake and the station. Three times read on one clock give it: no distance, no speed, no origin time, no coordinate. Picks: a train is a point where the envelope stands out from the twenty minutes on each side; R1 and R2 are the two that each come back a lap later, R3 and R4 their returns; the lap T is the delay at which the records' envelopes repeat best, found on all of them together.",
+  "k": "orb-f1"
+ },
+ {
+  "t": "raw",
+  "tag": "p",
+  "class": "reads",
+  "id": "orbRead",
+  "html": "<p class=\"reads\" id=\"orbRead\"></p>"
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "html": "<div class=\"fig\"><canvas id=\"orbEnv\" class=\"orb-env\" role=\"img\" aria-label=\"The envelopes of vertical ground motion at eight stations for eight hours after the 2011 Tōhoku earthquake, with the four trains R1, R2, R3 and R4 marked: R1 and R3 shift together with distance, R2 moves towards R1\"></canvas><div class=\"fcap\"><b>Tōhoku 2011 at eight stations, from the nearest to the farthest.</b> Each line is the envelope of the vertical ground motion at periods of 100 to 200 s, on a logarithmic scale, its R1 peak set to 1. The marks are the four trains as picked: R1 and R3 in green, R2 and R4 in red. R1 and R3 move right together as the station gets farther; R2 moves left, towards R1, and meets it at the antipode. On the left, the angle the three times give, and the great-circle angle from the coordinates, for comparison only. Nearer than about 20° to the source or to its antipode, two trains merge and the picks fail (MAJO at 4°, EFI at 160°): those records are in the next figure, not here.</div></div>",
+  "k": "orb-fig1"
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "html": "<div class=\"fig\"><canvas id=\"orbDelta\" class=\"orb-delta\" role=\"img\" aria-label=\"Top, the angle from the three times against the great-circle angle for every record, tight along the diagonal; bottom, the miss on the time between R1 and R2, tight around zero for the globe, spread over tens of minutes for the echo from a flat disc's rim\"></canvas><div class=\"fcap\"><b>The angle from the clocks against the angle from the map, and what a flat disc would need.</b> Top: one dot per record, coloured by earthquake; along the dashed line the two agree. Bottom: the time between R1 and R2, measured minus predicted. The globe predicts it from the station's own lap and the great-circle angle, with nothing fitted. The flat disc gets the most that can be given to it: R2 as an echo from its rim, one speed per earthquake and the centre of the map, both chosen to fit these very records; misses beyond an hour are drawn at the edge.</div></div>",
+  "k": "orb-fig2"
+ },
+ {
+  "t": "notes",
+  "html": "Of <span class=\"cv\" data-orb=\"all\">300</span> records, <span class=\"cv\" data-orb=\"n\">218</span> show two trains that come back after a lap; the others have gaps, or trains that do not stand out, and are listed in the data file. The lap, common to all of them, is <b><span class=\"cv\" data-orb=\"lap\">3 h 4 min</span></b>, and station by station R3 − R1 stays within <span class=\"cv\" data-orb=\"lapsd\">2.3</span> min of it (one standard deviation): the same circuit in every direction, from every source. The angle from the three times alone lands <b><span class=\"cv\" data-orb=\"med\">1.5</span>°</b> from the great circle in the median record, <span class=\"cv\" data-orb=\"w5\">85</span> % of records within 5°, <span class=\"cv\" data-orb=\"w10\">90</span> % within 10°. The <span class=\"cv\" data-orb=\"bad\">22</span> records off by more than 10° are kept and drawn: in <span class=\"cv\" data-orb=\"edge\">9</span> of them the station is within 30° of the earthquake or of its antipode, where R2 runs into R3 or into R1 and the picks take one train for another.",
+  "k": "orb-n1"
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "html": "<b>The flat model, at its best.</b> On a plane no wave comes back from the other side. A disc can return an echo from its rim, and that echo is fitted here as R2, with one speed for each earthquake and the map's centre, both chosen on these records (best centre <span class=\"cv\" data-orb=\"best\">23° N 102° E</span>). It misses R2 by <b><span class=\"cv\" data-orb=\"fmed\">19.1</span> min</b> in the median record (<span class=\"cv\" data-orb=\"pmed\">28.7</span> min on the North Pole map), where the globe, with nothing fitted, misses by <b><span class=\"cv\" data-orb=\"gmed\">1.6</span> min</b>. And the rim gives no R3 at all: a delay that is the same at every station, whatever its place, is what a closed surface returns and no echo does, unless the earthquake struck again, at the same place, <span class=\"cv\" data-orb=\"lap\">3 h 4 min</span> later, five times out of five. <b>What would vindicate the flat model:</b> R2 arriving when the rim echo says, better than the globe's (R3 − R1)(1 − Δ/180°); or no train coming back after a lap.",
+  "k": "orb-c1"
+ },
+ {
+  "t": "notes",
+  "html": "<b>What this uses, and what it does not.</b> The origin time of the ISC only places the eight-hour window and keeps R1 within half a lap of it. The epicentres and the stations' coordinates enter only for the comparison, as angles<sup class=\"ref\"><a href=\"#s-seis-n13\">[13]</a></sup>. No speed: R = vT/2π would give a radius, but v was measured with distances on the globe, so none is given. Limits: one envelope per record, picked automatically; at 100 to 200 s the wave's speed varies by a few per cent from path to path, which is the scatter of the lap; and the five earthquakes are those of the list, none chosen after looking.",
+  "k": "orb-n2"
+ },
+ {
+  "t": "h2",
   "html": "And then the whole thing rings",
   "k": "sq-h5"
  },

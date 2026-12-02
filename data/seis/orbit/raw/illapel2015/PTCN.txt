@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|PTCN|00|LHZ|-25.0713|-130.0953|218.0|2.0|0.0|-90.0|Streckeisen STS-2.5|2.43622E9|0.02|m/s|1.0|2014-11-30T00:00:00.0000|
+IU|PTCN|10|LHZ|-25.0713|-130.0953|218.0|2.0|0.0|-90.0|Trillium 240 broad band|1.97369E9|0.02|m/s|1.0|2014-11-30T00:00:00.0000|

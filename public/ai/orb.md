@@ -201,7 +201,7 @@ $$\frac{r_{\max}}{r_{\min}} = \frac{\theta_{\max}}{\theta_{\min}} = \frac{1+e}{1
 
 ## The Sun's Doppler shift: rotation in a day, orbit in a year [evidence: check — Where the radius enters: the observed velocity is rebuilt by adding back a barycentric correction computed from ephemerides, and the Sun's declination comes from one.]
 
-Where the radius could enter: refraction: none (no light ray). None: a velocity, not a direction. distances: none used. None. inputs: made with a globe. The observed velocity is rebuilt by adding back a barycentric correction computed from ephemerides. A flag flips: check.
+Where the radius could enter: refraction: none (no light ray). None: a velocity, not a direction. distances: none used. None. inputs: made with a globe. The observed velocity is rebuilt by adding back a barycentric correction computed from ephemerides. A flag flips: check. Without the globe: not done here, the raw velocity, before the barycentric correction, is not in the DACE archive; only the corrected one is.
 
 **Since 2015 a small telescope on La Palma has fed the whole Sun into the HARPS-N spectrograph every five minutes of every clear day.** The release gives the Sun's velocity in the solar system's frame and the correction that was subtracted to get there; adding it back gives what the spectrograph actually saw[3]. In the morning the Sun approaches, in the afternoon it recedes, by 411 m/s at most: the speed of La Palma around the Earth's axis, projected toward the Sun. Over the year the daily mean swings by ±494 m/s: the Earth closing in on the Sun toward January and moving away toward July.
 

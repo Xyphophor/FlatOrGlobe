@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|MSEY|00|LHZ|-4.6737|55.4792|475.0|91.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|6.06697E9|0.05|m/s|1.0|2003-01-22T08:37:00.0000|2007-05-04T23:59:59.0000

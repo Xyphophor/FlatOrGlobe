@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|KONO|00|LHZ|59.6491|9.5982|-124.0|340.0|0.0|-90.0|Streckeisen STS-1VBB w/E300|5.34094E9|0.05|m/s|1.0|2011-01-10T20:14:59.0000|2015-10-03T00:00:00.0000
+IU|KONO|10|LHZ|59.6491|9.5982|-124.0|340.0|0.0|-90.0|Guralp CMG3-T Seismometer|3.39621E10|0.02|m/s|1.0|2011-01-11T07:58:00.0000|2015-10-01T12:00:00.0000

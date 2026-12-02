@@ -72,7 +72,9 @@ test("published eccentric dipole (Schmidt method on IGRF-14): ~590 km towards ~2
 });
 
 test("the globe is never fitted: stored fits are flat-only, globe F keeps IGRF's scale", () => {
-  assert.deepEqual(Object.keys(MAG_OBS_FIT).sort(), ["flat1", "flat2", "flat2bal"]);
+  // `pole` = epic40/UC02 (owner, 2026-11-29): the separate "without the reference model" section, where the IGRF axis is
+  // removed and every model, the globe included, gets its axis fitted; the sections that use the IGRF never read it.
+  assert.deepEqual(Object.keys(MAG_OBS_FIT).sort(), ["flat1", "flat2", "flat2bal", "pole"]);
   const a = analyse(OBS, MAG_OBS_FIT);
   assert.equal(a.scale.globe, 1);
   assert.equal(a.scale.globeEcc, 1);
@@ -146,4 +148,21 @@ test("text: box figure -- off-centre dipole a few degrees right of zero, calibra
     assert.ok(a.stats.flat1.med > 10 && a.stats.flat2.med > 10, k);
     for (const m of ["flat1fit", "flat2fit"]) assert.ok(a.stats[m].iqr > 2.5 * a.stats.globe.iqr && Math.abs(a.stats[m].med) > 5, `${k} ${m}`);
   }
+});
+
+// epic40/UC02 : sans l'IGRF, le pôle enregistré (MAG_OBS_FIT.pole) est un optimum local : aucun voisin à 0,2° (et ±50 km
+// de profondeur pour les plats) ne fait mieux ; le globe à axe libre reste loin devant les plats à axe et profondeur libres.
+test("pôle libre : l'ajustement enregistré est l'optimum, et le plat reste loin derrière", async () => {
+  const { MAG_OBS_FIT } = await import("../../data/presets/mag-obs-fit.js");
+  const { MAG_OBS } = await import("../../data/presets/mag-obs.js");
+  const { poleCost, obsFromPreset, analysePole } = await import("./obs-logic.js");
+  const obs = obsFromPreset(MAG_OBS);
+  for (const m of ["globe", "flat1", "flat2"]) {
+    const P = MAG_OBS_FIT.pole[m], c0 = poleCost(obs, m, P, P.depth);
+    assert.ok(Math.abs(c0 - P.rms) < 0.01, `${m} : rms ${c0} ≠ ${P.rms}`);
+    for (const [a, b] of [[0.2, 0], [-0.2, 0], [0, 0.6], [0, -0.6]]) assert.ok(poleCost(obs, m, { lat: Math.min(90, P.lat + a), lon: P.lon + b }, P.depth) >= c0 - 1e-3, `${m} : un voisin fait mieux`);
+    if (P.depth != null) for (const dd of [-50, 50]) assert.ok(poleCost(obs, m, P, P.depth + dd) >= c0 - 1e-3, `${m} : une autre profondeur fait mieux`);
+  }
+  const A = analysePole(obs, MAG_OBS_FIT.pole);
+  assert.ok(A.globe.stats.within5 > 3 * Math.max(A.flat1.stats.within5, A.flat2.stats.within5));
 });

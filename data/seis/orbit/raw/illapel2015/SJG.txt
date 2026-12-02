@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|SJG|00|LHZ|18.1091|-66.15|420.0|0.0|0.0|-90.0|Velocity Sensor|4.09936E9|0.02|m/s|1.0|2010-04-16T00:00:00.0000|2016-05-01T22:48:00.0000
+IU|SJG|10|LHZ|18.1091|-66.15|420.0|0.0|0.0|-90.0|Velocity Sensor|3.24742E10|0.02|m/s|1.0|2013-01-11T00:00:00.0000|

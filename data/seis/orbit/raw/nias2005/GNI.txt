@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|GNI|00|LHZ|40.148|44.741|1509.0|100.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|4.31886E9|0.02|m/s|1.0|1999-04-16T09:30:00.0000|2009-07-10T00:00:00.0000

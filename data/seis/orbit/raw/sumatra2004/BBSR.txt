@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|BBSR|00|LHZ|32.371299|-64.696299|-1.3|31.4|0.0|-90.0|Guralp CMG3-T Seismometer (borehole)|3.39993E10|0.02|m/s|1.0|2002-07-10T00:00:00.0000|2008-07-31T00:00:00.0000

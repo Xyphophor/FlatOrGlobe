@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|KIEV|00|LHZ|50.7012|29.2242|140.0|40.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|4.39202E9|0.05|m/s|1.0|2011-09-21T21:09:00.0000|2017-10-27T00:00:00.0000

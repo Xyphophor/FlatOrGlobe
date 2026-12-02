@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "seis-orbit",
+  "title": "Five great earthquakes at sixty GSN stations, long-period vertical records over eight hours: the Rayleigh wave the short way, the long way and after a lap, and the angle from the source read off the clocks alone",
+  "tab": "seis",
+  "build": "fog:seis-orbit",
+  "kind": "api",
+  "evidence": "measure",
+  "radius_enters_via": [],
+  "verdict_rule": "Flat would win if the second wave train (R2) arrived when an echo from the rim of a flat disc predicts, with one speed per earthquake and the map's centre free, better than the globe's (R3 − R1)(1 − Δ/180°), which has nothing to fit; or if no train came back after a lap.",
+  "license": "other",
+  "license_note": "GSN (networks IU, Albuquerque Seismological Laboratory/USGS, and II, IRIS/IDA), open data from the EarthScope (ex-IRIS) data centre; cite the network DOIs 10.7914/SN/IU and 10.7914/SN/II.",
+  "sources": [
+    {
+      "cite": "Albuquerque Seismological Laboratory/USGS (2014), Global Seismograph Network (GSN - IRIS/USGS), International Federation of Digital Seismograph Networks, network IU",
+      "url": "https://doi.org/10.7914/SN/IU"
+    },
+    {
+      "cite": "Scripps Institution of Oceanography (1986), Global Seismograph Network - IRIS/IDA, International Federation of Digital Seismograph Networks, network II",
+      "url": "https://doi.org/10.7914/SN/II"
+    },
+    {
+      "cite": "EarthScope Consortium, FDSN web services (station, dataselect)",
+      "url": "https://service.earthscope.org/fdsnws/"
+    },
+    {
+      "cite": "K. Aki and P. G. Richards (2002), Quantitative Seismology, 2nd ed., University Science Books, §7.3 (surface waves going round the Earth, R1, R2, R3)"
+    }
+  ],
+  "collected": "2026-11-29",
+  "units": {
+    "times": "s after the window start (10 min before the ISC origin time)",
+    "angles": "degrees of arc"
+  },
+  "inputs": [
+    {
+      "path": "stations.txt",
+      "how": "ours",
+      "origin": "Our list of sixty GSN stations (IU, II), chosen for coverage before looking at any record."
+    },
+    {
+      "glob": "raw/*/*.txt",
+      "how": "api",
+      "origin": "EarthScope FDSN station service, the LHZ channels of each station at the time of each earthquake (location codes, coordinates)."
+    },
+    {
+      "glob": "raw/*/*.mseed",
+      "gitignored": true,
+      "how": "api",
+      "origin": "EarthScope FDSN dataselect, channel LHZ (1 sample/s), from 10 min before the ISC origin time to 7 h 50 min after it, for each of the five earthquakes; an empty file when the station has no record."
+    }
+  ],
+  "outputs": [
+    "src/data/presets/seis-orbit.js"
+  ],
+  "notes": "The origin time sets the data window only, and R1 is looked for within half a lap of it. No travel time, speed or distance enters the picks or the angle they give. The epicentres (ISC, data/seis/events.json) and the stations' coordinates enter only afterwards, as angles, for the comparison. Records with gaps over 2 % of the window, or without two trains that stand out and come back after a lap, are set aside and listed in the output.",
+  "public_raw": "yes",
+  "code": [
+    "tools/internal/build/seisorbit",
+    "src/tabs/seis/orbitfig.js"
+  ],
+  "sections": [
+    "seis/sq-horb"
+  ]
+}

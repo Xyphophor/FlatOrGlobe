@@ -48,5 +48,20 @@
   "f3d-h-globe": "<b><span style=\"color:var(--globe)\">Globe</span> — central dipole</b>",
   "f3d-h-flat1": "<b><span style=\"color:var(--flat)\">Flat disc ①</span> — magnet under the centre</b>",
   "f3d-h-flat2": "<b><span style=\"color:var(--flat)\">Flat disc ②</span> — centre pole + rim ring</b>",
-  "f3d-cap": "<b>The field lines of the three models in 3D — drag to turn them, or use the arrow keys.</b> They are computed from the same fields as the rest of this tab, each panel at true scale (bar at the bottom left; the three panels have different scales). The arrows give the direction of the field. On the globe the lines leave the southern hemisphere, enter the northern one and close through the Earth (the liquid core in orange). Under flat disc ① they close through the buried magnet. Under flat disc ② they leave the rim ring, above or below the plane of the poles, enter the centre pole and run back to the rim inside the buried magnetised disc (grey, black lines). In all three, every line is a closed loop: none begins or ends. Pale lines run below the surface or inside the Earth."
+  "f3d-cap": "<b>The field lines of the three models in 3D — drag to turn them, or use the arrow keys.</b> They are computed from the same fields as the rest of this tab, each panel at true scale (bar at the bottom left; the three panels have different scales). The arrows give the direction of the field. On the globe the lines leave the southern hemisphere, enter the northern one and close through the Earth (the liquid core in orange). Under flat disc ① they close through the buried magnet. Under flat disc ② they leave the rim ring, above or below the plane of the poles, enter the centre pole and run back to the rim inside the buried magnetised disc (grey, black lines). In all three, every line is a closed loop: none begins or ends. Pale lines run below the surface or inside the Earth.",
+  "pole-box-alt": "Box plots of measured minus predicted magnetic inclination at {n} sites, for a dipole in a sphere and two flat discs, each with its axis fitted to the measured dips",
+  "pole-m-globe": "Globe",
+  "pole-m-flat1": "Flat ①",
+  "pole-m-flat2": "Flat ②",
+  "pole-p-globe": "axis fitted (2)",
+  "pole-p-flat1": "axis + depth (3)",
+  "pole-p-flat2": "axis + depth (3)",
+  "fx-mp-alt": "A sphere with its rotation axis and a second, tilted axis: the magnet's axis, whose pole P is placed by two free angles. A site at latitude φ and longitude λ, taken as angles, lies at λ′ from the magnet's equator; its needle dips by I, with tan I = 2 tan λ′. The two angles of P are chosen to make the measured dips fit best; the flat disc gets the same two angles for its centre, and its depth",
+  "fx-mp-1": "two free angles",
+  "fx-mp-2": "globe: 2 free angles",
+  "fx-mp-3": "flat ①, ②: the same 2 angles",
+  "fx-mp-4": "for the centre, + the depth",
+  "fx-mp-5": "no IGRF, no ellipsoid:",
+  "fx-mp-6": "the sites' latitudes and",
+  "fx-mp-7": "longitudes as angles"
 }

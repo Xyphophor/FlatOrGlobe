@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|PALK|00|LHZ|7.2728|80.7022|460.0|90.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|6.23285E9|0.05|m/s|1.0|2002-06-22T09:00:00.0000|2007-12-08T02:59:59.0000

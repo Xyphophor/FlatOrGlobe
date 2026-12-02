@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|PAB|00|LHZ|39.5446|-4.3499|950.0|0.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|3.99242E9|0.02|m/s|1.0|1999-02-18T10:00:00.0000|2009-08-13T19:00:00.0000

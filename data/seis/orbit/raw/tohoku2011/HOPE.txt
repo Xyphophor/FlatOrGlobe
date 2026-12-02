@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|HOPE|00|LHZ|-54.2836|-36.4879|20.0|0.0|0.0|-90.0|Streckeisen STS-2 Seismometer|4.23858E9|0.05|m/s|1.0|2010-02-05T10:21:00.0000|2011-03-13T11:59:59.0000

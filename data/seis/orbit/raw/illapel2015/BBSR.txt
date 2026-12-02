@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|BBSR|00|LHZ|32.371299|-64.696299|-1.4|31.4|0.0|-90.0|Velocity Sensor|1.96535E9|0.02|m/s|1.0|2014-03-09T18:00:00.0000|2015-12-05T00:00:00.0000
+IU|BBSR|10|LHZ|32.371299|-64.696299|30.0|0.0|0.0|-90.0|Velocity Sensor|3.24742E10|0.02|m/s|1.0|2015-08-13T18:00:00.0000|2018-10-26T00:00:00.0000

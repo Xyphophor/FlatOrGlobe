@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|KMBO|00|LHZ|-1.1271|37.2525|1930.0|20.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|4.17249E9|0.02|m/s|1.0|2004-07-14T07:10:00.0000|2009-07-30T00:00:00.0000
+IU|KMBO|10|LHZ|-1.1271|37.2525|1930.0|20.0|0.0|-90.0|Streckeisen STS-2 High-gain|3.32931E10|0.02|m/s|1.0|1999-05-21T07:00:00.0000|2009-07-30T00:00:00.0000

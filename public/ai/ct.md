@@ -134,7 +134,7 @@ Which rows are in: every row of the *data_table* sheet carrying the seven number
 
 ## 6 · The radius, recovered from the same data [evidence: check — Where the radius enters: crest angles from distances in km computed from coordinates and map heights.]
 
-Where the radius could enter: refraction: correction uses R. Corrected with the observers' k = 0.148, a coefficient measured with the radius known. distances: km computed with R. Distances to the crest in km, computed from coordinates and map heights. inputs: local corrections only. The stars' setting times, as recorded. A flag flips: check.
+Where the radius could enter: refraction: correction uses R. Corrected with the observers' k = 0.148, a coefficient measured with the radius known. distances: km computed with R. Distances to the crest in km, computed from coordinates and map heights. inputs: local corrections only. The stars' setting times, as recorded. A flag flips: check. Without the globe: not done here, the crest's distance comes from a terrain model; a distance measured on the ground (a base line, or an electronic level) would be needed.
 
 Every case can be run backwards. Instead of asking whether a radius of 6,371 km fits, solve for the radius each observation implies and see where they land. This is the page's unifying claim applied to flat-earth data: one R has to satisfy everything, and here it is being asked to emerge from a flat-earth dataset. **Only cases beyond 20 km are used**, and the threshold is geometric rather than chosen after the fact: below it the two models differ by under 5′, the denominator is the size of the crest error, and the division returns noise or a negative radius.
 

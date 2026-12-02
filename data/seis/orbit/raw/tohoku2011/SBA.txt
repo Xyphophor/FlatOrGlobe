@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|SBA|00|LHZ|-77.8492|166.7572|48.0|2.0|0.0|-90.0|Guralp CMG3-T Seismometer|3.37602E10|0.1|m/s|1.0|2009-08-09T00:00:00.0000|2014-12-04T00:00:00.0000

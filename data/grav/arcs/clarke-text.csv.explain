@@ -1,0 +1,73 @@
+# clarke-text.csv
+
+Dataset: grav-arcs — Arcs of meridian as published: Delambre and Méchain (Dunkerque to Montjouy,
+  1810), Maclear (Cape of Good Hope, 1866), Struve (Staro-Nekrassowka to Mäki-päälys, 1860), and
+  the nine arcs of Clarke's compilation (Ordnance Survey, 1858: English, French, Russian, Indian,
+  Lambton's, Prussian, Peruvian, Hanoverian, Danish); lengths, astronomic latitudes and the printed
+  figures that check them; our transcription
+File: data/grav/arcs/clarke-text.csv
+SHA-256: cb49017dc46d794b8ab6e4ac1a2138cc6abeecf4a5922dad29e7067ffe7056f8 (also in
+  data/grav/arcs/inputs.lock; check with: cd data/grav/arcs && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: typed by hand (or OCR checked by hand) from a printed or scanned source.
+From: Clarke (1858), numbers of the running text that tie the tables together: the metre and toise
+  in feet of O1 (p. 745), Everest's lengths and the factor 1 − 0.00000974 (p. 756), Bessel's
+  Indian latitudes (p. 756), the later amplitudes of Everest (p. 757), the Lough Foyle and Salisbury
+  Plain 1849 bases and their reductions to sea level (pp. 214, 225, 422), Delambre's Peruvian
+  latitudes and Clarke's additions (pp. 758-759); typed by hand by the assistant (Claude) from the
+  page images, under Xyphophor's review.
+Check it yourself: fog verify grav-arcs (tools/) downloads it again into a temporary directory and
+  compares it with this hash.
+Checks: Used by the checks of the build: Everest's feet x 0.00000974 = his corrections, the reduced
+  lengths = the Indian table, the bases' reductions against the table of bases, Peru's latitudes.
+Collected: 2026-11-29
+Licence: public-domain
+Sources:
+- J.-B. J. Delambre, Base du système métrique décimal, ou mesure de l'arc du méridien compris
+  entre les parallèles de Dunkerque et Barcelone, t. 3 (Paris, 1810), pp. 74-77 (the arc, 551584
+  toises) and 89 (partial arcs, latitudes, degrees); ETH-Bibliothek Zürich copy
+  <https://doi.org/10.3931/e-rara-11803>
+- T. Maclear, Verification and Extension of La Caille's Arc of Meridian at the Cape of Good Hope
+  (London, 1866), p. 358 (the Zwartland base) and p. 624 (meridional distances, amplitudes, value of
+  one degree); Cornell copy <https://archive.org/details/cu31924012313437>
+- F. G. W. Struve, Arc du méridien de 25° 20′ entre le Danube et la mer Glaciale, t. 1 (St
+  Petersburg, 1860), pp. 321 (azimuths and distances of the eight partial arcs), 328-329
+  (calculation of the distances of the parallels) and 330 (the differences u)
+  <https://archive.org/details/dli.pahar.0518>
+- A. R. Clarke, Account of the Observations and Calculations of the Principal Triangulation
+  (Ordnance Survey, 1858; public domain), chapter Figure of the Earth: arc tables printed pp. 743
+  (English), 744 (French), 752 (Russian), 757-758 (Indian), 758 (Lambton, Prussian), 759 (Peruvian,
+  Hanoverian, Danish), the stations counted p. 760, the toise and metre p. 745, the British bases
+  pp. 214, 225, 422 (pdf pp. 772-789, 243, 254, 451)
+  <https://archive.org/details/clarke-1858-account-of-the-observations-and-calculat>
+Evidence class (rule 10): check
+Where the Earth's radius enters:
+- L (length of each arc): the chain of triangles is built on bases reduced to sea level (a base is
+  shortened by L·h/R, 3e-6 to 4.5e-5 of its length in these publications) and projected on the
+  meridian; the reductions to sea level of the bases are those of surv-excess and are undone as a
+  range, the projection is printed only for Struve's oblique arcs and is not undone; Clarke's
+  English arc: the two compensation bases (reductions 8.5e-7 and 1.7e-5, printed) are undone as a
+  range, the other arcs of his compilation have no printed reduction and are not undone
+- latitudes: none: the astronomic latitudes are angles between a plumb line and the stars; the
+  amplitude θ is their difference and needs no length
+What would vindicate the flat model (rule 5): Arcs whose amplitude does not grow with their length
+  (a plane gives the same angle, zero, at every length), or whose length per degree changes with the
+  reductions by more than the scatter of the arcs.
+Built by: fog build grav-arcs
+Generated files:
+- src/data/presets/grav-arcs.js
+Code:
+- tools/internal/build/gravarcs
+- tools/internal/build/survexcess
+- src/tabs/grav/arcs.js
+Shown on the page:
+- #tab-grav/gv-h1
+Notes: The reductions of the bases to sea level of Delambre, Maclear and Struve are not typed again:
+  they are those of surv-excess (tools/internal/build/survexcess, Base.Red, printed in the same
+  volumes); Clarke's English bases are typed in clarke-text.csv. Method and references: go doc -all
+  ./internal/build/gravarcs (from tools/). Not done: the Peruvian, Lapland and American (Schott)
+  arcs beyond what Clarke tabulates, whose reductions and base altitudes are not printed in the
+  volumes at hand; the projection of the chains on the meridian and their reduction to the spheroid
+  (bounded in the page and in the Go documentation).
+
+Written by `fog build explain` from data/grav/arcs/dataset.json and data/grav/arcs/inputs.lock: edit those, not this file.

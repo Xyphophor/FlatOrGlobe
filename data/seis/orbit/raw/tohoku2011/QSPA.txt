@@ -1,0 +1,6 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|QSPA|00|LHZ|-89.9289|144.4382|2580.0|270.0|0.0|-90.0|Velocity Sensor|3.2177E9|0.02|m/s|1.0|2011-01-18T00:00:00.0000|2020-01-20T23:00:00.0000
+IU|QSPA|10|LHZ|-89.9289|144.4382|2596.0|254.0|0.0|-90.0|Velocity Sensor|3.28483E10|0.02|m/s|1.0|2011-01-18T00:00:00.0000|
+IU|QSPA|60|LHZ|-89.9289|144.4382|2847.0|3.0|0.0|-90.0|Velocity Sensor|2.43624E9|0.02|m/s|1.0|2011-01-18T00:00:00.0000|2012-11-21T00:00:00.0000
+IU|QSPA|70|LHZ|-89.9289|144.4382|2703.7|146.3|0.0|-90.0|Velocity Sensor|3.16226E10|0.02|m/s|1.0|2011-01-18T00:00:00.0000|
+IU|QSPA|80|LHZ|-89.9289|144.4382|2847.0|3.0|0.0|-90.0|Velocity Sensor|1.13254E9|0.02|m/s|1.0|2011-01-18T00:00:00.0000|2012-11-21T00:00:00.0000

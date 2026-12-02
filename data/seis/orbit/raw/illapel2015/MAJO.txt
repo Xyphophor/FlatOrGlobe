@@ -1,0 +1,4 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|MAJO|00|LHZ|36.54567|138.20406|405.0|0.0|0.0|-90.0|Streckeisen STS-1VBB w/E300|5.94181E9|0.05|m/s|1.0|2014-06-16T17:17:00.0000|2023-09-22T08:00:00.0000
+IU|MAJO|10|LHZ|36.54567|138.20406|405.0|0.0|0.0|-90.0|Streckeisen STS-2 High-gain|3.2474E10|0.02|m/s|1.0|2015-07-25T02:30:00.0000|2023-09-22T08:00:00.0000
+IU|MAJO|60|LHZ|36.54567|138.20406|405.0|0.0|0.0|-90.0|Metrozet M2166 VBB seismometer|1.00481E9|0.05|m/s|1.0|2015-07-24T07:00:00.0000|2023-09-22T08:00:00.0000

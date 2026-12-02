@@ -765,3 +765,6 @@ func (res *Result) File() preset.File {
 		Body: "export const SEIS_WAVES = " + pyjson.Dumps(o, compact) + ";\n",
 	}
 }
+
+// Bandpass is bandpass for other packages (seisorbit): 4-pole Butterworth, zero phase.
+func Bandpass(x []float64, lo, hi, fs float64) []float64 { return bandpass(x, lo, hi, fs) }

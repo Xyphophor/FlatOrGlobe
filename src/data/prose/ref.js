@@ -624,6 +624,24 @@ export const PROSE = [
  },
  {
   "t": "notes",
+  "k": "rf-igra5",
+  "html": "<b>Without the radius: the ray's curvature in kilometres.</b> k is the ray's curvature divided by the ground's, so the radius is its unit, and that makes this section a check. But the number 503 in the formula is 6,371 km times the lab's refractivity of air, 78.95 × 10⁻⁶ K/hPa, so the ray's own radius of curvature, ρ = R/k, comes from the pressure and the temperature gradient alone: ρ = 1/(78.95 × 10⁻⁶ · P/T² · (0.0342 + dT/dh)), no radius in it. In the lowest layer its median is <b><span class=\"cv\" data-v=\"igRhoDay\">…</span> km</b> by day (half of the soundings between <span class=\"cv\" data-v=\"igRhoDayQ\">…</span> km) and <b><span class=\"cv\" data-v=\"igRhoNight\">…</span> km</b> by night; over the first kilometre <span class=\"cv\" data-v=\"igRhoKmDay\">…</span> and <span class=\"cv\" data-v=\"igRhoKmNight\">…</span> km. A horizontal ray bends down, by a curvature four to eight times smaller than the ground's."
+ },
+ {
+  "t": "raw",
+  "class": "fig",
+  "id": "",
+  "k": "x:rf-igra-rho",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"refFigIgraRho\"></div> <div class=\"fcap\"><b>The same soundings, as the ray's own curvature.</b> 1/ρ in units of one over 10,000 km, down positive, lowest layer, by day and by night; the top scale gives ρ in km. Dashed blue: the curvature of the ground, the 6,383 km that the triangles of the Surveying tab give from their angles. Orange, shaded: what the plane needs, light bent upward along every line as strongly as the ground curves on the globe, ρ ≈ −7,500 km, the effective radius of the reciprocal zenith angles.</div> </div>"
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "k": "rf-igra6",
+  "html": "<b>What the plane needs from the air, in kilometres.</b> With straight light a plane hides nothing and shows no dip. To give back the hidden bases, the dips and the 639 reciprocal sums above 180°, its light must bend <em>upward</em> on every line, with a radius near −7,500 km. In the lowest layer that air was measured in <span class=\"cv\" data-v=\"igUpD\">…</span> daytime and <span class=\"cv\" data-v=\"igUpN\">…</span> night-time soundings out of more than 240,000, and over the first kilometre in none; light bent upward at all, ρ negative, in <span class=\"cv\" data-v=\"igNegD\">…</span> % of daytime soundings and <span class=\"cv\" data-v=\"igNegN\">…</span> % at night, with a radius beyond 60,000 km in four cases out of five by day and two out of three at night."
+ },
+ {
+  "t": "notes",
   "k": "rf-igra4",
   "html": "<b>Limits.</b> A radiosonde's lowest reading is taken at the launch site, sometimes over a warm tarmac; the levels are tens to hundreds of metres apart, so the thin layers that make mirages are not resolved; the heights of levels without a printed height are computed from pressure and temperature (the hypsometric equation, a lab constant and g only). Water vapour, under 1 % of the refractivity for visible light, is left out. And k is the ray's curvature divided by the Earth's, so the radius is its unit: a check, not a measurement."
  },

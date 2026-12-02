@@ -192,6 +192,10 @@ sup.ref a { text-decoration: none; }
 .rflags .rf-flip { color: #b91c1c; }
 .rflags .rf-v { color: var(--ink-soft); font-size: 12px; }
 .rflags.rf-check .rf-v { color: #15803d; }
+.rflags .rf-ng { flex-basis: 100%; font-size: 12.5px; color: var(--ink-2); border-top: 1px dashed var(--line); padding-top: 3px; }   /* epic40 : le globe retiré */
+.rflags .rf-ng b { color: var(--ink); }
+.rflags.rf-ngonly { border-color: var(--ink-soft); }
+.rflags.rf-ngonly .rf-ng { border-top: 0; padding-top: 0; }
 :root[data-theme="dark"] .rflags .rf-flip { color: #f87171; }
 :root[data-theme="dark"] .rflags.rf-check, :root[data-theme="dark"] .rflags.rf-check .rf-v { border-color: #4ade80; color: #4ade80; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rflags .rf-flip { color: #f87171; }

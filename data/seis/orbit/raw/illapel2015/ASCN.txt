@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|ASCN|00|LHZ|-7.9327|-14.3601|173.0|100.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.68535E9|0.05|m/s|1.0|2013-09-07T12:00:00.0000|2021-11-21T23:59:59.0000
+II|ASCN|10|LHZ|-7.9327|-14.3601|173.0|6.0|0.0|-90.0|Nanometrics Trillium 120 (Type A) Posthole BB Seis|2.01786E9|0.05|m/s|1.0|2013-09-07T12:00:00.0000|2016-05-11T23:59:59.0000

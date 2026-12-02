@@ -1,0 +1,48 @@
+# ABPO.txt
+
+Dataset: seis-orbit — Five great earthquakes at sixty GSN stations, long-period vertical records
+  over eight hours: the Rayleigh wave the short way, the long way and after a lap, and the angle
+  from the source read off the clocks alone
+File: data/seis/orbit/raw/illapel2015/ABPO.txt
+SHA-256: 90cff1cff6b035b28bba177098786f9af34335183e59c00bc975b94d9df2dbc9 (also in
+  data/seis/orbit/inputs.lock; check with: cd data/seis/orbit && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: the answer of a public web API to the request given.
+From: EarthScope FDSN station service, the LHZ channels of each station at the time of each
+  earthquake (location codes, coordinates).
+Check it yourself: fog verify seis-orbit (tools/) downloads it again into a temporary directory and
+  compares it with this hash.
+Collected: 2026-11-29
+Licence: other — GSN (networks IU, Albuquerque Seismological Laboratory/USGS, and II, IRIS/IDA),
+  open data from the EarthScope (ex-IRIS) data centre; cite the network DOIs 10.7914/SN/IU and
+  10.7914/SN/II.
+Sources:
+- Albuquerque Seismological Laboratory/USGS (2014), Global Seismograph Network (GSN - IRIS/USGS),
+  International Federation of Digital Seismograph Networks, network IU
+  <https://doi.org/10.7914/SN/IU>
+- Scripps Institution of Oceanography (1986), Global Seismograph Network - IRIS/IDA, International
+  Federation of Digital Seismograph Networks, network II <https://doi.org/10.7914/SN/II>
+- EarthScope Consortium, FDSN web services (station, dataselect)
+  <https://service.earthscope.org/fdsnws/>
+- K. Aki and P. G. Richards (2002), Quantitative Seismology, 2nd ed., University Science Books,
+  §7.3 (surface waves going round the Earth, R1, R2, R3)
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): Flat would win if the second wave train (R2) arrived
+  when an echo from the rim of a flat disc predicts, with one speed per earthquake and the map's
+  centre free, better than the globe's (R3 − R1)(1 − Δ/180°), which has nothing to fit; or if
+  no train came back after a lap.
+Built by: fog build seis-orbit
+Generated files:
+- src/data/presets/seis-orbit.js
+Code:
+- tools/internal/build/seisorbit
+- src/tabs/seis/orbitfig.js
+Shown on the page:
+- #tab-seis/sq-horb
+Notes: The origin time sets the data window only, and R1 is looked for within half a lap of it. No
+  travel time, speed or distance enters the picks or the angle they give. The epicentres (ISC,
+  data/seis/events.json) and the stations' coordinates enter only afterwards, as angles, for the
+  comparison. Records with gaps over 2 % of the window, or without two trains that stand out and
+  come back after a lap, are set aside and listed in the output.
+
+Written by `fog build explain` from data/seis/orbit/dataset.json and data/seis/orbit/inputs.lock: edit those, not this file.

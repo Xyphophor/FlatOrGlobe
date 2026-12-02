@@ -9,7 +9,7 @@
 // drapeau est dans l'infobulle (title), la légende dans celle de l'encadré.
 // Formes : rfHtml (sous le titre de la section, prose.js), rfMarks + drawMarks / figMarks (une ligne dans l'encadré
 // d'ajustement, fitbox.js), drawFlagBox / figFlagBox (l'encadré seul, là où il n'y a pas d'ajustement).
-import { RADIUS_FLAGS, flips, flagClass } from "../data/radius-flags.js";
+import { RADIUS_FLAGS, NO_GLOBE, flips, flagClass } from "../data/radius-flags.js";
 import { makeT } from "./i18n.js";
 
 export const RF_WARN = "#b45309", RF_FLIP = "#b91c1c", RF_CHECK = "#15803d";
@@ -37,12 +37,29 @@ export function rfMarks(id, lang = lang0()) {
 /** La légende en une ligne (infobulles). */
 export const rfLegend = (lang = lang0()) => makeT(lang, "rflags")("legend");
 
-/** L'encadré de la page (HTML), ou "" quand la section n'a pas de drapeaux. */
+/**
+ * Le globe retiré (epic40, src/data/radius-flags.js NO_GLOBE) : { kind: "done"|"none", text (court), note (détail), fit
+ * (ligne de l'encadré d'ajustement, ou null) }, ou null quand la section n'en a pas.
+ */
+export function ngOf(id, lang = lang0()) {
+  const kind = NO_GLOBE[id]; if (!kind) return null;
+  const t = makeT(lang, "rflags"), opt = (k) => { const v = t(k); return v && v !== k ? v : null; };
+  return { kind, text: t(`ng.${id}`), note: opt(`ng.${id}.note`), fit: kind === "done" ? opt(`ng.${id}.fit`) : null };
+}
+function ngHtml(id, lang) {
+  const n = ngOf(id, lang); if (!n) return "";
+  const t = makeT(lang, "rflags");
+  return `<span class="rf-ng rf-ng-${n.kind}"${n.note ? ` title="${esc(n.note)}"` : ""}><b>${esc(t(`ng-head-${n.kind}`))}</b> ${esc(n.text)}</span>`;
+}
+
+/** L'encadré de la page (HTML), ou "" quand la section n'a ni drapeaux ni « sans le globe ». */
 export function rfHtml(tab, k, lang = lang0()) {
-  const id = `${tab}/${k}`, f = rfFlags(id); if (!f) return "";
-  const t = makeT(lang, "rflags"), cls = flagClass(f);
+  const id = `${tab}/${k}`, f = rfFlags(id), ng = ngHtml(id, lang); if (!f && !ng) return "";
+  const t = makeT(lang, "rflags");
+  if (!f) return `<aside class="rflags rf-ngonly" aria-label="${esc(t("ng-aria"))}">${ng}</aside>`;
+  const cls = flagClass(f);
   const chips = rfMarks(id, lang).map((m) => `<span class="rf-chip rf-${m.state}" title="${esc(`${m.label}. ${m.note}`)}"><b>${m.sym}</b> ${m.glyph} <span class="rf-t">${esc(m.label)}</span></span>`).join("");
-  return `<aside class="rflags rf-${cls}" title="${esc(`${t("head")}. ${rfLegend(lang)}`)}" aria-label="${esc(t("head"))}">${chips}<span class="rf-v">${esc(t(`verdict-${cls}`))}</span></aside>`;
+  return `<aside class="rflags rf-${cls}" title="${esc(`${t("head")}. ${rfLegend(lang)}`)}" aria-label="${esc(t("head"))}">${chips}<span class="rf-v">${esc(t(`verdict-${cls}`))}</span>${ng}</aside>`;
 }
 
 // largeur d'une marque « k ○ » en unités de taille de police (lettre, espace fine, symbole, intervalle)

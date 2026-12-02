@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|NNA|00|LHZ|-11.9875|-76.8422|575.0|40.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|6.03842E9|0.05|m/s|1.0|2002-07-22T18:00:00.0000|2006-06-02T23:59:59.0000

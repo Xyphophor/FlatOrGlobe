@@ -44,7 +44,7 @@ export function mountEotFit(root, tr) {
       ctx.fill(); ctx.globalAlpha = 1;
       dot(ctx, X(J.om), Y(J.km), 4.5, globe);
       // l'encadré de l'ajustement (core/fitbox.js, 2026-11-27) : deux paramètres libres (Ω, R), pas une droite ; dispersion = rms
-      drawFitBox(ctx, W < 480 ? x0 + 4 : x1 - 4, W < 480 ? y0 + 20 : y1 - 4, { flags: "avia/avia-h2eo", R: J.km, range: `± ${num(J.seKm)} km`, r: J.multR, rOf: tr("jf-rof", "multiple, Ω and R"), scatter: `${num(J.rms, 1)} mGal rms`, chi2nu: null, title: `Ω = ${num(J.om, 4)} Ω₀`, col: globe, size: W < 480 ? 9 : 10, align: W < 480 ? "left" : "right", valign: W < 480 ? "top" : "bottom" });   // étroit : en haut à gauche, l'encadré et ses drapeaux couvriraient le point
+      drawFitBox(ctx, W < 480 ? x0 + 4 : x1 - 4, W < 480 ? y0 + 20 : y1 - 4, { flags: "avia/avia-h2eo", ng: false, R: J.km, range: `± ${num(J.seKm)} km`, r: J.multR, rOf: tr("jf-rof", "multiple, Ω and R"), scatter: `${num(J.rms, 1)} mGal rms`, chi2nu: null, title: `Ω = ${num(J.om, 4)} Ω₀`, col: globe, size: W < 480 ? 9 : 10, align: W < 480 ? "left" : "right", valign: W < 480 ? "top" : "bottom" });   // étroit : en haut à gauche, l'encadré et ses drapeaux couvriraient le point
       label(ctx, tr("jf-best", "all pairs (±1 σ)"), X(J.om) + 8, Y(J.km) + 12, { col: globe, font: "600 10.5px system-ui, sans-serif", halo: true });
       // R = ∞ : hors cadre, en haut
       const fx = X(Math.min(oHi, J.flat.om));

@@ -97,6 +97,108 @@ export const PROSE = [
   "k": "x:gv-n1"
  },
  {
+  "t": "notes",
+  "k": "gv-arc-p1",
+  "html": "<b>What the globe put into that last column, and what is left without it.</b> A degree of a meridian arc is a length divided by an angle. The angle is the difference of the astronomic latitudes of the two ends: two plumb lines compared with the same stars, with no length in it. The length is not read off the ground. It comes from a chain of triangles built on a measured base that was <em>reduced to sea level</em> (a base shrinks by L·h/R, which already uses a radius), then projected on the meridian<sup class=\"ref\"><a href=\"#s-grav-n19\">[19]</a></sup>. So the table below keeps the angle as printed, gives each length as published, and puts the reductions of the bases back where the volume prints them. Three publications print the lengths, the astronomic latitudes and the reductions of their bases: Delambre and Méchain's arc from Dunkerque to Montjouy<sup class=\"ref\"><a href=\"#s-grav-n19\">[19]</a></sup>, Maclear's arc at the Cape of Good Hope<sup class=\"ref\"><a href=\"#s-grav-n20\">[20]</a></sup> and Struve's eight arcs from the Danube to the Gulf of Finland<sup class=\"ref\"><a href=\"#s-grav-n21\">[21]</a></sup>: <span class=\"cv\" data-v=\"arcN\">…</span> arcs, <span class=\"cv\" data-v=\"arcLmin\">…</span> to <span class=\"cv\" data-v=\"arcLmax\">…</span> km long. Clarke's 1858 compilation, below, adds nine more tables<sup class=\"ref\"><a href=\"#s-grav-n22\">[22]</a></sup>."
+ },
+ {
+  "t": "raw",
+  "tag": "table",
+  "class": "cnav-table",
+  "id": "gravTabArcs",
+  "html": "<table class=\"cnav-table\" id=\"gravTabArcs\"></table>"
+ },
+ {
+  "t": "fcap",
+  "k": "gravTabArcs-cap",
+  "html": "<b>Fifteen arcs of meridian as their authors published them.</b> θ: the difference of the astronomic latitudes of the end stations, or the amplitude of the sector (Maclear). Reductions: the shortening of the bases to sea level, as a fraction of the base, smallest to largest of the publication's bases (the volumes do not say which base carries which arc). Per degree: the length divided by θ, as published and with the largest reduction put back. Last column: the same length divided by θ in radians. Struve's lengths are the distance of the two parallels (his D, the mean of two computations); Delambre's whole arc is the sum of his four; Maclear's second arc contains the first and carries the pull of Table Mountain, which he says himself."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "gv-arc-fx",
+  "fig": "gravFigArcs",
+  "lines": [
+   {
+    "tex": "\\g{R = \\frac{L}{\\theta}}",
+    "fallback": "<b>R = L / θ</b>"
+   },
+   {
+    "tex": "\\f{\\theta = 0\\ \\text{at every}\\ L}",
+    "fallback": "flat plane: <b style=\"color:var(--flat)\">θ = 0 at every L</b>"
+   }
+  ],
+  "gloss": "L: the length of an arc of meridian, as published or with the reductions of its bases put back; θ: the angle between the plumb lines at its two ends, read on the stars. Through zero, the <span class=\"cv\" data-v=\"arcIndep\">…</span> independent arcs give R = <span class=\"cv\" data-v=\"arcR0\">…</span> km as published and <span class=\"cv\" data-v=\"arcR0G\">…</span> km with the reductions put back. The angle, which needs no length, is never zero: its root mean square over the arcs is <span class=\"cv\" data-v=\"arcRms\">…</span>°, the plane's prediction being 0."
+ },
+ {
+  "t": "fcap",
+  "k": "gravFigArcs-cap",
+  "html": "<b>The angle between the plumb lines against the length of the arc.</b> Thirteen independent arcs (dots) and the whole arc of Delambre (open circle, the sum of his four); the grey ring is each arc with the reductions of its bases put back, which moves it by under 5 × 10⁻⁵ of its length, invisible at this scale. Both axes are to scale. The dashed line is one radius for every arc, fitted through zero; the flat model's line is the horizontal axis."
+ },
+ {
+  "t": "notes",
+  "k": "gv-arc-p2",
+  "html": "<b>Reading the table.</b> The reductions are <span class=\"cv\" data-v=\"arcFmin\">…</span> to <span class=\"cv\" data-v=\"arcFmax\">…</span> of a base here (Delambre <span class=\"cv\" data-v=\"arcDelF\">…</span>, Maclear <span class=\"cv\" data-v=\"arcMacF\">…</span>, Struve <span class=\"cv\" data-v=\"arcStrF\">…</span>): put back, they lengthen a degree by at most <span class=\"cv\" data-v=\"arcDegMove\">…</span> m in 111 km, and the radius of the pooled arcs by <span class=\"cv\" data-v=\"arcR0Move\">…</span> km in <span class=\"cv\" data-v=\"arcR0\">…</span>. What stays is the scatter, which is real: the radius of an arc runs from <span class=\"cv\" data-v=\"arcRmin\">…</span> to <span class=\"cv\" data-v=\"arcRmax\">…</span> km (mean <span class=\"cv\" data-v=\"arcMean\">…</span>, standard deviation <span class=\"cv\" data-v=\"arcSD\">…</span> km, <span class=\"cv\" data-v=\"arcSDpct\">…</span> %; <span class=\"cv\" data-v=\"arcDrop\">…</span> arcs beyond three standard deviations of the others). The meridian is not a circle, and a plumb line is pulled by mountains: the degree of Delambre's southern arc is shorter than his northern one, Struve's tends to grow towards the pole, and at the Cape the degrees of the two overlapping arcs are 118 feet apart, which Maclear puts down to Table Mountain."
+ },
+ {
+  "t": "notes",
+  "k": "gv-arc-cl-p",
+  "html": "<b>Clarke's compilation.</b> In 1858 Clarke put together every arc he could use for the figure of the Earth, with the stations, astronomic latitudes, amplitudes and distances of each<sup class=\"ref\"><a href=\"#s-grav-n22\">[22]</a></sup>. We typed all nine tables from the page images: <span class=\"cv\" data-v=\"clSt\">…</span> stations, as many as he counts when he sets up his equations (p. 760), in feet of the Ordnance Standard or in toises, converted with his own ratios (his toise is the law of 1799 to 0.0003 parts per million). His French arc is Delambre's again, without Évaux (a local disturbance of perhaps 8″, he says) and with Barcelona and Formentera; his Russian arc is Struve's, with latitudes he calls not final. They are kept, checked against what we typed from the originals, and not counted twice. The cross-checks (<span class=\"cv\" data-v=\"clChecks\">…</span> in all) agree to 0.002 toise on the Russian distances and 0.05 toise on the French; <span class=\"cv\" data-v=\"clKnown\">…</span> disagreements are printed as such and kept: Dunkirk is 0.79″ lower in Clarke than in Delambre, and Daumergida and Kalianpur differ from Bessel's older latitudes by 0.95″ and 0.60″, which Clarke says Everest redetermined. There is no table for the Cape: he says its account was not advanced enough (p. 778)."
+ },
+ {
+  "t": "raw",
+  "tag": "table",
+  "class": "cnav-table",
+  "id": "gravTabClarke",
+  "html": "<table class=\"cnav-table\" id=\"gravTabClarke\"></table>"
+ },
+ {
+  "t": "fcap",
+  "k": "gravTabClarke-cap",
+  "html": "<b>The nine arcs of Clarke's compilation, as he prints them.</b> One row per table, first station to last: θ is the difference of the first and last astronomic latitudes, L the difference of the printed distances (feet of the Ordnance Standard for the English and Indian arcs, toises for the others; here in kilometres with his ratios). Reductions: the English arc leans on two bases whose reduction to sea level Clarke prints (Lough Foyle and Salisbury Plain 1849: the range is undone); the French and Russian arcs take the ranges of Delambre and Struve; for the other arcs the reductions are not printed in his volume, nor an altitude of their bases (Peru: not in Delambre's third volume either), and nothing is undone. His English latitudes are corrected for the attraction of masses at some stations (p. 742), the Russian ones are not final, and the Indian distances south of Daumergida are less certain (p. 757)."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "gv-arc-lat-fx",
+  "fig": "gravFigArcsLat",
+  "lines": [
+   {
+    "tex": "\\g{d(\\varphi) = \\frac{L}{\\theta} = a + b\\,\\varphi}",
+    "fallback": "<b>d(φ) = L/θ = a + b·φ</b>"
+   },
+   {
+    "tex": "\\f{\\theta = 0\\ \\text{at every}\\ L}",
+    "fallback": "flat plane: <b style=\"color:var(--flat)\">θ = 0 at every L: no degree to draw</b>"
+   }
+  ],
+  "gloss": "d: the length of one degree of an arc, L/θ with θ in degrees; φ: the mean latitude of the stretch. A sphere has b = 0, one degree everywhere. Through the <span class=\"cv\" data-v=\"latN\">…</span> independent stretches, b = <span class=\"cv\" data-v=\"latB\">…</span> ± <span class=\"cv\" data-v=\"latBse\">…</span> m per degree of latitude (<span class=\"cv\" data-v=\"latT\">…</span> standard errors from 0) and a = <span class=\"cv\" data-v=\"latA\">…</span> km."
+ },
+ {
+  "t": "fcap",
+  "k": "gravFigArcsLat-cap",
+  "html": "<b>Length of a degree against the latitude of the stretch.</b> Every independent stretch of the arcs above: dots for Delambre, Maclear and Struve; rings for Clarke's English, Indian, Prussian, Peruvian, Hanoverian and Danish arcs, cut between his stations into stretches of at least one degree of latitude (his French and Russian arcs are not counted again). The line is ordinary least squares; the dashed line is the one mean degree a sphere would give. The flat model has no point here: its angle is 0. The horizontal axis is to scale; the vertical axis starts at 110.4 km, not at 0, and says so on the figure."
+ },
+ {
+  "t": "notes",
+  "k": "gv-arc-p3",
+  "html": "<b>What the <span class=\"cv\" data-v=\"latN\">…</span> stretches say.</b> A degree is <span class=\"cv\" data-v=\"latPeru\">…</span> km at <span class=\"cv\" data-v=\"latPeruLat\">…</span>° (Peru) and <span class=\"cv\" data-v=\"latTop\">…</span> km at <span class=\"cv\" data-v=\"latTopLat\">…</span>° (Scotland): <span class=\"cv\" data-v=\"latRise\">…</span> m longer, from printed latitudes and printed distances alone. The straight line rises by <span class=\"cv\" data-v=\"latB\">…</span> ± <span class=\"cv\" data-v=\"latBse\">…</span> m per degree of latitude, <span class=\"cv\" data-v=\"latT\">…</span> standard errors from 0; written in sin²φ, the degree is <span class=\"cv\" data-v=\"latA2\">…</span> km at the equator and gains <span class=\"cv\" data-v=\"latB2\">…</span> km towards the pole (<span class=\"cv\" data-v=\"latT2\">…</span> standard errors). A sphere would give one degree everywhere: the stretches scatter by <span class=\"cv\" data-v=\"latSD0\">…</span> m about their one mean, and by <span class=\"cv\" data-v=\"latRms\">…</span> m about the line; <span class=\"cv\" data-v=\"latDrop\">…</span> lies beyond three standard deviations of the others. With every arc's largest reduction undone the slope is <span class=\"cv\" data-v=\"latBG\">…</span> m per degree, <span class=\"cv\" data-v=\"latBgap\">…</span> % away. This is the flattening of the globe, found with no ellipsoid in the fit and no radius in the angles; the lengths still carry the radius through the reductions, so it stays a check. The same trend shows in the radius L/θ of Clarke's whole arcs, from <span class=\"cv\" data-v=\"clPeR\">…</span> km (Peru) through <span class=\"cv\" data-v=\"clIndR\">…</span> km (India) and <span class=\"cv\" data-v=\"clEngR\">…</span> km (England) to <span class=\"cv\" data-v=\"clRmax\">…</span> km: the radius of a stretch rises with its latitude, as its degree does."
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "k": "gv-arc-c",
+  "html": "<b>What the flat model would need.</b> On a plane the two plumb lines are parallel and the angle is 0, whatever the length; its root mean square over the first <span class=\"cv\" data-v=\"arcIndep\">…</span> arcs is <span class=\"cv\" data-v=\"arcRms\">…</span>° against <span class=\"cv\" data-v=\"arcRes\">…</span>″ for the line through zero. To keep the verticals parallel and still have these angles, the stars would have to be a finite height h = L/tan θ above the ground; for those arcs h comes out between <span class=\"cv\" data-v=\"arcRmin\">…</span> and <span class=\"cv\" data-v=\"arcRmax\">…</span> km, the same for France, Russia and South Africa, which is R again, found from the same angle. Clarke's arcs do not keep it: h would be <span class=\"cv\" data-v=\"clPeR\">…</span> km over Peru and <span class=\"cv\" data-v=\"clRmax\">…</span> km over Prussia, a different stellar height for each country, one free parameter per place where the globe needs one shape. What would count for the flat model: arcs whose angle stays the same when the length doubles, or lengths per degree that follow the reductions instead of staying within the scatter, or a degree that does not rise with latitude and an h that does not either."
+ },
+ {
+  "t": "callout",
+  "flat": false,
+  "k": "gv-arc-lim",
+  "html": "<b>What this does not undo.</b> Undone: the reduction of the bases to sea level, as a range and to the precision printed, for Delambre, Maclear, Struve and Clarke's English arc (two printed bases, <span class=\"cv\" data-v=\"clEngF\">…</span> of a base); a reduction is the one the author computed, with the radius he used, not recomputed here. Not undone, and why: Clarke prints no reduction and no altitude for the bases of his Indian, Prussian, Peruvian, Hanoverian and Danish arcs, and Delambre's third volume prints no altitude for the Peruvian bases (Yarouqui, Tarqui), the largest case. A base lying h above the sea is too long by h/R of its length, <span class=\"cv\" data-v=\"perHf\">…</span> per kilometre of height, which would move the Peruvian degree by <span class=\"cv\" data-v=\"perH\">…</span> m per kilometre. The projection of the chains on the meridian and their reduction to the spheroid are not undone either. For a chain that strays a distance x from the meridian of its ends, Napier's rule for the right spherical triangle<sup class=\"ref\"><a href=\"#s-grav-n23\">[23]</a></sup> gives r² = L² + x² − L²x²/(3R²): the sphere moves the length by at most x²/(6R²) of it, <span class=\"cv\" data-v=\"projF100\">…</span> at x = 100 km and <span class=\"cv\" data-v=\"projF300\">…</span> at 300 km (about <span class=\"cv\" data-v=\"projM300\">…</span> m in a degree), where Struve prints the measured ratio, <span class=\"cv\" data-v=\"arcProjMin\">…</span> to <span class=\"cv\" data-v=\"arcProjMax\">…</span> % of his geodesic lines (large for his two oblique arcs, which is geometry). The rise of the degree between Peru and Scotland is <span class=\"cv\" data-v=\"projNeed\">…</span> % of a degree, <span class=\"cv\" data-v=\"projRatio\">…</span> times the bound at 300 km. The angles of the chains are not recomputed without the spheroid. Struve's latitudes are those given to his calculation, to the second (31 m); Delambre's degree of his third arc is 0.44 toise away from his own length over his own amplitude, and is kept as printed. The Peruvian, Lapland and American arcs are in Clarke's tables only as far as he tabulates them. The measurement stays a check: the lengths still rest on the globe through the reductions and the spheroid of the chains."
+ },
+ {
   "t": "h2",
   "html": "02 · Give the flat model the best gravity it can have",
   "k": "gv-h2"

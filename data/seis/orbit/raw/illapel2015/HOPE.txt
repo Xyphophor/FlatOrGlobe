@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|HOPE|00|LHZ|-54.2836|-36.4879|20.0|0.0|0.0|-90.0|Streckeisen STS-2 Seismometer|2.48404E9|0.05|m/s|1.0|2015-01-08T17:00:00.0000|2017-03-09T23:59:59.0000
+II|HOPE|10|LHZ|-54.2836|-36.4879|20.0|0.0|0.0|-90.0|Nanometrics Trillium 240 Seismometer|1.94683E9|0.05|m/s|1.0|2015-01-08T17:00:00.0000|2017-03-09T23:59:59.0000

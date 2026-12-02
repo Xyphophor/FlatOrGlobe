@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|ABPO|00|LHZ|-19.018|47.229|1528.0|5.3|0.0|-90.0|Streckeisen STS-1 Seismometer with Metrozet E300|5.79411E9|0.05|m/s|1.0|2010-09-29T00:00:00.0000|2011-09-30T23:59:59.0000
+II|ABPO|10|LHZ|-19.018|47.229|1528.0|5.3|0.0|-90.0|Streckeisen STS-2 Seismometer|2.4557E9|0.05|m/s|1.0|2010-09-29T00:00:00.0000|2012-07-17T10:41:19.0000

@@ -21,6 +21,7 @@ import (
 	"flatorglobe/tools/internal/build/refbord"
 	"flatorglobe/tools/internal/build/satdop"
 	"flatorglobe/tools/internal/build/seisbulk"
+	"flatorglobe/tools/internal/build/seisorbit"
 	"flatorglobe/tools/internal/build/seiswaves"
 	"flatorglobe/tools/internal/build/tonga"
 	"flatorglobe/tools/internal/build/tongalaps"
@@ -189,6 +190,9 @@ var fetchers = map[string]func(ctx context.Context, root string, refresh bool, l
 	},
 	"seis-radius": func(ctx context.Context, root string, refresh bool, log io.Writer) error {
 		return seisbulk.Fetch(ctx, root, nil, log)
+	},
+	"seis-orbit": func(ctx context.Context, root string, refresh bool, log io.Writer) error {
+		return seisorbit.Fetch(ctx, root, nil, log)
 	},
 	"seis-waves": func(ctx context.Context, root string, refresh bool, log io.Writer) error {
 		return seiswaves.Fetch(ctx, root, nil, log)

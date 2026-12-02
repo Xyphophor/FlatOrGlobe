@@ -53,5 +53,20 @@
   "fx-mm-alt": "À gauche : une sphère avec un aimant en son centre ; à la latitude magnétique λm l'aiguille plonge de I, avec tan I = 2 tan λm. À droite : une coupe du disque plat avec un aimant enfoui à la profondeur D sous le centre ; à la distance r du centre l'aiguille plonge de I donné par tan I = (2D² − r²)/(3rD) ; la disposition deux ajoute un anneau de pôle opposé au bord. Chaque site mesuré donne I mesuré moins I prédit",
   "fx-mm-1": "② + anneau au bord",
   "fx-mm-2": "chaque site : résidu = I mesuré − I prédit",
-  "fx-mm-s": "schéma"
+  "fx-mm-s": "schéma",
+  "pole-box-alt": "Boîtes à moustaches de l'inclinaison magnétique mesurée moins prédite en {n} sites, pour un dipôle dans une sphère et deux disques plats, chacun avec son axe ajusté sur les inclinaisons mesurées",
+  "pole-m-globe": "Globe",
+  "pole-m-flat1": "Plat ①",
+  "pole-m-flat2": "Plat ②",
+  "pole-p-globe": "axe ajusté (2)",
+  "pole-p-flat1": "axe + profondeur (3)",
+  "pole-p-flat2": "axe + profondeur (3)",
+  "fx-mp-alt": "Une sphère avec son axe de rotation et un second axe incliné : l'axe de l'aimant, dont le pôle P est placé par deux angles libres. Un site de latitude φ et de longitude λ, prises comme des angles, est à λ′ de l'équateur de l'aimant ; son aiguille plonge de I, avec tan I = 2 tan λ′. Les deux angles de P sont choisis pour que les inclinaisons mesurées collent au mieux ; le disque plat reçoit les deux mêmes angles pour son centre, et sa profondeur",
+  "fx-mp-1": "deux angles libres",
+  "fx-mp-2": "globe : 2 angles libres",
+  "fx-mp-3": "plat ①, ② : les 2 mêmes angles",
+  "fx-mp-4": "pour le centre, + la profondeur",
+  "fx-mp-5": "ni IGRF, ni ellipsoïde :",
+  "fx-mp-6": "latitudes et longitudes",
+  "fx-mp-7": "des sites comme angles"
 }

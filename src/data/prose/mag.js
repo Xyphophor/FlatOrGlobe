@@ -338,6 +338,67 @@ export const PROSE = [
  },
  {
   "t": "h2",
+  "html": "Without the reference model: the magnet's axis taken from the dips themselves",
+  "k": "mg-obs-hP"
+ },
+ {
+  "t": "lead",
+  "html": "The two sections above place every site on the magnet's axis of the reference model, IGRF, whose coefficients were fitted on the globe: that is where a globe model entered. Take it out. The axis becomes two free angles, chosen to make the <span data-pole=\"n\"></span> measured dips fit a dipole in a sphere as well as they can, with each site's published latitude and longitude taken as plain angles (no reference ellipsoid either). The globe now has two parameters fitted to the answers, which it did not have above; each flat disc gets the same two angles for its centre, and keeps its own depth: three parameters.",
+  "opener": false,
+  "k": "mg-pole-p1"
+ },
+ {
+  "t": "formula",
+  "fig": "magFxPole",
+  "flat": false,
+  "style": "",
+  "lines": [
+   {
+    "tex": "\\sin\\lambda' = \\sin\\varphi\\sin\\varphi_P + \\cos\\varphi\\cos\\varphi_P\\cos(\\lambda - \\lambda_P)",
+    "fallback": "sin λ′ = sin φ sin φ_P + cos φ cos φ_P cos(λ − λ_P)"
+   },
+   {
+    "tex": "\\text{globe: } \\tan I = 2\\tan\\lambda' \\qquad \\min_{\\varphi_P,\\,\\lambda_P} \\sum (I_{\\text{measured}} - I)^2",
+    "fallback": "globe: tan I = 2 tan λ′,   min over φ_P, λ_P of Σ (I_measured − I)²"
+   }
+  ],
+  "gloss": "φ, λ: the site's latitude and longitude as published, taken as angles · φ_P, λ_P: the pole of the magnet's axis, free · λ′: the site's latitude measured from that axis · the flat discs: the same formulas as above, their centre at the free pole, r = R(π/2 − λ′) as before, and their depth free · least squares on I, a search over the northern hemisphere then refined",
+  "k": "mg-pole-f1"
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "k": "mg-pole-fig",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"magPoleBox\"></div> <div class=\"fcap\"><b>Three box plots, every model with its axis fitted to the dips.</b> Same convention as above: box between the quartiles, bar at the median, whiskers to 1.5 interquartile ranges, dots past them, the count of those past ±70° at the edge. Fitted on the same <span data-pole=\"n\"></span> sites, the dipole in a sphere keeps its box on zero; the two flat discs, each with a free centre and a free depth, keep theirs wide and off zero.</div></div>"
+ },
+ {
+  "t": "raw",
+  "tag": "table",
+  "class": "cnav-table",
+  "id": "magPoleTab",
+  "k": "mg-pole-tab",
+  "html": "<table class=\"cnav-table\" id=\"magPoleTab\"><caption>Each model with its axis taken from the dips: what was fitted, the pole found, the median residual, the quartiles, the share of sites within ±5°, the median north / south of the magnet's equator, and, for field strength, the share within ±10 % with a free scale for every model</caption><thead><tr><th>Model</th><th>Fitted</th><th>Pole found</th><th>Median</th><th>Quartiles</th><th>Within ±5°</th><th>North / south</th><th>F within ±10 %</th></tr></thead><tbody id=\"magPoleRows\"></tbody></table>"
+ },
+ {
+  "t": "notes",
+  "html": "The dipole in a sphere, its axis free, puts its pole at <b><span data-pole=\"globePole\"></span></b>, <span data-pole=\"globeOff\"></span>° from the reference model's dipole pole of 2010 (<span data-pole=\"igrf\"></span>): the dips alone find the axis. Its residuals: median <span data-pole=\"globeMed\"></span>°, quartiles <span data-pole=\"globeQ\"></span>°, <span data-pole=\"globeW5\"></span> % of sites within ±5° (with the reference model's axis: 72 %), <span data-pole=\"globeN\"></span>° north of the magnet's equator and <span data-pole=\"globeS\"></span>° south. On field strength, with a free scale since no published strength is kept either, <span data-pole=\"globeFw10\"></span> % of sites within ±10 %.",
+  "k": "mg-pole-n1"
+ },
+ {
+  "t": "callout",
+  "flat": true,
+  "html": "<b>The flat disc, given the same freedom and one more.</b> Its centre goes where it fits best, <span data-pole=\"flat1Pole\"></span> for layout ① (magnet <span data-pole=\"flat1Depth\"></span> km deep) and <span data-pole=\"flat2Pole\"></span> for layout ② (buried <span data-pole=\"flat2Depth\"></span> km), and both still miss on both sides of the magnet's equator: ① by a median <span data-pole=\"flat1N\"></span>° north and <span data-pole=\"flat1S\"></span>° south, ② by <span data-pole=\"flat2N\"></span>° and <span data-pole=\"flat2S\"></span>°, with <span data-pole=\"flat1W5\"></span> % and <span data-pole=\"flat2W5\"></span> % of sites within ±5°. Removing the reference model changes the details, not the verdict: the dip steepens toward two poles, and a disc has one centre. <b>What would vindicate the flat disc:</b> a fitted centre and depth that bring its box onto zero, as narrow as the sphere's, with the same median north and south.",
+  "k": "mg-pole-c1"
+ },
+ {
+  "t": "notes",
+  "html": "<b>What changes, and the limits.</b> The globe here is fitted, which the sections above refuse it on purpose: this is the test with the reference model removed, not a replacement for them. One axis serves for 1990–2025, while the real axis moved by about 1.5° over the period. A centred dipole also absorbs part of the field that is not a dipole, chiefly under the South Atlantic, which is why its pole lands <span data-pole=\"globeOff\"></span>° from the reference model's: with three times more sites in the north than in the south, the fit leans north. The fit is done once (scripts/fit_mag_obs.mjs) and checked to be the optimum by the tab's tests.",
+  "k": "mg-pole-n2"
+ },
+ {
+  "t": "h2",
   "html": "Why the needle aligns — and how the dip is actually read",
   "k": "35feff0c"
  },

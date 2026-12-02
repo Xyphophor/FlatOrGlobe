@@ -189,6 +189,44 @@ function figIgra(tr) {
   return f;
 }
 
+
+// epic40/UC04 (2026-11-29) : les mêmes radiosondages, sans le rayon : la courbure du rayon lumineux 1/ρ elle-même, en
+// 1/(10 000 km). k = R/ρ avec 503 = R · 78,95 × 10⁻⁶ et R = 6 371 km, donc 1/ρ = k/6 371 km exactement : un changement
+// d'unité, où le rayon ne reste que comme repère (la courbure du sol, mesurée dans surv). Le plan demande un rayon courbé
+// vers le haut, aussi fort que le sol courbe sur le globe : 1/ρ ≈ −1/7 500 km (R/(1 − k) des lignes réciproques).
+function figIgraRho(tr) {
+  const f = FIG.make({ w: 380, h: 230, alt: tr("fx-igrho-alt", "The same radiosondes, as the curvature of a horizontal light ray, in units of one over ten thousand kilometres: by day and by night almost every ray bends down, with radii of 20,000 to 80,000 km. Marked: the curvature of the ground, about one over 6,400 km, and the upward curvature the flat plane needs on every line, about one over 7,500 km upward, where almost no sounding lies") });
+  const X0 = 40, X1 = 368, Y0 = 160, Y1 = 34, c0 = -1.8, c1 = 2.2, K = 1e4 / 6371;
+  const x = (c) => X0 + (c - c0) / (c1 - c0) * (X1 - X0);
+  const H = (o) => o.hist.map((n) => n / o.n / (0.05 * K));
+  const hd = H(REF_IGRA.lowDay), hn = H(REF_IGRA.lowNight), top = Math.max(...hd, ...hn) * 1.08;
+  const y = (v) => Y0 - v / top * (Y0 - Y1);
+  f.line(X0, Y0, X1, Y0, { c: C.faint, w: 1 });
+  // le plan demande : 1/ρ ≤ −1/7 500 km, partout
+  const cp = -1e4 / 7500;
+  f.path(`M${x(c0)} ${Y0}V${Y1}H${x(cp)}V${Y0}Z`, { c: "none", w: 0, fill: "#fbe9dc" });
+  f.line(x(cp), Y0, x(cp), Y1, { c: C.flat, w: 2 });
+  f.line(x(1e4 / 6383), Y0, x(1e4 / 6383), Y1, { c: C.globe, w: 1.6, dash: "4 3" });
+  f.line(x(0), Y0, x(0), Y1, { c: C.soft, w: 1 });
+  const curve = (h, col) => { const p = []; h.forEach((v, i) => { const cc = (-1 + (i + 0.5) * 0.05) * K; if (cc >= c0 && cc <= c1) p.push(`${p.length ? "L" : "M"}${x(cc).toFixed(1)} ${y(v).toFixed(1)}`); }); f.path(p.join(""), { c: col, w: 2 }); };
+  curve(hd, "#d97706"); curve(hn, "#1e3a8a");
+  for (const c of [-1, 0, 1, 2]) f.note(x(c), Y0 + 13, String(c).replace("-", "−"), { anchor: "middle", size: 9.5 });
+  f.note(X1, Y0 + 27, tr("fx-igrho-x", "1/ρ, the ray's curvature, per 10,000 km (down +)"), { anchor: "end", size: 9.5 });
+  // les rayons en km, en haut
+  for (const r of [50000, 20000, 10000]) { f.note(x(1e4 / r), Y1 - 6, `${(r / 1000).toLocaleString(document.documentElement.lang || "en")}k`, { anchor: "middle", size: 8.5, c: C.soft }); f.line(x(1e4 / r), Y1 - 3, x(1e4 / r), Y1, { c: C.soft, w: 1 }); }
+  f.note(x(0), Y1 - 6, "∞", { anchor: "middle", size: 9.5, c: C.soft });
+  f.note(X0, Y1 - 18, tr("fx-igrho-r", "ρ, km"), { size: 8.5, c: C.soft });
+  f.note(x(cp) - 4, Y1 + 14, tr("fx-igrho-p1", "plane needs"), { anchor: "end", size: 9.5, c: C.flat });
+  f.note(x(cp) - 4, Y1 + 26, tr("fx-igrho-p2", "ρ ≈ −7,500 km"), { anchor: "end", size: 9.5, c: C.flat });
+  f.note(x(1e4 / 6383) + 4, Y1 + 14, tr("fx-igrho-g1", "the ground"), { size: 9.5, c: C.globe });
+  f.note(x(1e4 / 6383) + 4, Y1 + 26, tr("fx-igrho-g2", "6,383 km (surv)"), { size: 9.5, c: C.globe });
+  f.note(x(0.55), y(Math.max(...hn) * 0.7), tr("fx-igra-3", "night"), { size: 10, c: "#1e3a8a" });
+  f.note(x(0.05), y(Math.max(...hd) * 0.92), tr("fx-igra-2", "day"), { anchor: "end", size: 10, c: "#d97706" });
+  f.note(X0, 214, tr("fx-igrho-n", "lowest layer · ρ = 1/(78.95 × 10⁻⁶ · P/T² · (0.0342 + dT/dh)): no radius"), { size: 9 });
+  axesStamp(f, tr, tr("fx-igra-st", "IGRA 2, NOAA, 2026"));
+  return f;
+}
+
 // Section laser (2026-10-31) : le faisceau qui s'élargit (largeur θd, bord bas sur l'eau à 2h/θ sur un plan, lumière droite).
 function figLaser(tr) {
   const f = FIG.make({ w: 380, h: 220, alt: tr("fx-las-alt", "A laser on a post at height h above water fires a level beam that widens with distance at the angle θ. Its lower edge reaches the water at the distance 2h over θ, 2 km for 1 m and one milliradian; at 15.3 km the beam is 15 m tall, so an eye anywhere in that height can catch it") });
@@ -234,5 +272,5 @@ function figLasK(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { refFxRay: figRay, refFxLayer: figLayer, refFxRecip: figRecip, refFigR206: figR206, refFigR206Setup: figR206Setup, refFigIgra: figIgra, refFxLaser: figLaser, refFxLasK: figLasK };
+export const FORMULA_FIGS = { refFxRay: figRay, refFxLayer: figLayer, refFxRecip: figRecip, refFigR206: figR206, refFigR206Setup: figR206Setup, refFigIgra: figIgra, refFigIgraRho: figIgraRho, refFxLaser: figLaser, refFxLasK: figLasK };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "ref"); }

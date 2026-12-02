@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|SACV|00|LHZ|14.9702|-23.6085|387.0|97.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|6.71322E9|0.05|m/s|1.0|2008-05-29T00:00:00.0000|2011-06-15T23:59:59.0000

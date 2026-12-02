@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|KURK|00|LHZ|50.7154|78.6202|184.0|25.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|3.22523E9|0.05|m/s|1.0|2009-09-18T00:00:00.0000|2010-08-06T08:59:59.0000

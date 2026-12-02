@@ -134,5 +134,13 @@
   "rs-fx-gap": "gap = needed − day",
   "rs-fx-cold": "← colder",
   "rs-fx-warm": "warmer →",
-  "rs-fx-st": "a scheme"
+  "rs-fx-st": "a scheme",
+  "fx-igrho-alt": "The same radiosondes, as the curvature of a horizontal light ray, in units of one over ten thousand kilometres: by day and by night almost every ray bends down, with radii of 20,000 to 80,000 km. Marked: the curvature of the ground, about one over 6,400 km, and the upward curvature the flat plane needs on every line, about one over 7,500 km upward, where almost no sounding lies",
+  "fx-igrho-x": "1/ρ, the ray's curvature, per 10,000 km (down +)",
+  "fx-igrho-r": "ρ, km",
+  "fx-igrho-p1": "plane needs",
+  "fx-igrho-p2": "ρ ≈ −7,500 km",
+  "fx-igrho-g1": "the ground",
+  "fx-igrho-g2": "6,383 km (surv)",
+  "fx-igrho-n": "lowest layer · ρ = 1/(78.95 × 10⁻⁶ · P/T² · (0.0342 + dT/dh)): no radius"
 }

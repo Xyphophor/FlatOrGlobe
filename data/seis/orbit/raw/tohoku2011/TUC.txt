@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|TUC|00|LHZ|32.3098|-110.7847|909.0|1.0|0.0|-90.0|Velocity Sensor|3.67189E9|0.02|m/s|1.0|2009-05-28T19:40:00.0000|2011-06-29T00:00:00.0000
+IU|TUC|10|LHZ|32.3098|-110.7847|909.0|1.0|0.0|-90.0|Velocity Sensor|3.2865E10|0.02|m/s|1.0|2009-05-28T19:40:00.0000|2011-06-29T00:00:00.0000

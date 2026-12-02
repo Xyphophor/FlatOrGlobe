@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+II|CMLA|00|LHZ|37.7637|-25.5243|429.0|97.0|0.0|-90.0|Geotech KS-54000 Borehole Seismometer|3.70184E9|0.05|m/s|1.0|2010-03-28T00:00:00.0000|2016-09-02T23:59:59.0000
+II|CMLA|10|LHZ|37.7637|-25.5243|429.0|7.0|0.0|-90.0|Guralp CMG-3T Seismometer|2.48048E9|0.05|m/s|1.0|2010-03-28T00:00:00.0000|2011-11-10T23:59:59.0000

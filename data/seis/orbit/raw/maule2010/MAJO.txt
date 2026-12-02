@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|MAJO|00|LHZ|36.54567|138.20406|405.0|0.0|0.0|-90.0|Streckeisen STS-1VBB w/E300|5.94181E9|0.05|m/s|1.0|2009-11-07T12:00:00.0000|2011-01-26T19:55:59.0000
+IU|MAJO|10|LHZ|36.54567|138.20406|405.0|0.0|0.0|-90.0|Streckeisen STS-2 High-gain|3.2474E10|0.02|m/s|1.0|2009-11-07T12:00:00.0000|2011-01-22T08:40:59.0000

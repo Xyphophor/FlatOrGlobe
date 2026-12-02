@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|GUMO|00|LHZ|13.5893|144.8684|33.0|109.0|0.0|-90.0|Velocity Sensor|3.2344E9|0.02|m/s|1.0|2010-01-12T00:00:00.0000|2011-10-22T00:00:00.0000
+IU|GUMO|10|LHZ|13.5893|144.8684|142.0|0.0|0.0|-90.0|Velocity Sensor|3.24742E10|0.02|m/s|1.0|2010-01-12T00:00:00.0000|2012-12-20T00:00:00.0000

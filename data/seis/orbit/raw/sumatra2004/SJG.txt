@@ -1,0 +1,2 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|SJG|00|LHZ|18.1091|-66.15|420.0|0.0|0.0|-90.0|Streckeisen STS-1V/VBB Seismometer|4.24741E9|0.05|m/s|1.0|1999-04-19T16:00:00.0000|2009-09-18T00:00:00.0000

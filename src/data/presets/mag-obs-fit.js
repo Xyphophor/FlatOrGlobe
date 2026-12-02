@@ -3,6 +3,8 @@
 // flat1.d = magnet depth, km; flat2.d2 = burial depth, km (ring = equal and opposite
 // charge to the centre pole: net magnetic charge zero, div B = 0 -- 2026-09-30).
 // flat2bal = flat2 fitted with both hemispheres weighted equally (quoted in the text only).
+// pole = without the IGRF (epic40): the axis fitted (lat, lon, deg; geodetic latitudes taken as angles), and the
+// depth (km) for the flat layouts, whose centre is that pole.
 export const MAG_OBS_FIT = {
   "flat1": {
     "d": 8449,
@@ -15,5 +17,25 @@ export const MAG_OBS_FIT = {
   "flat2bal": {
     "d2": 4572,
     "rms": 37.619
+  },
+  "pole": {
+    "globe": {
+      "lat": 79.4,
+      "lon": -101.8,
+      "depth": null,
+      "rms": 5.858
+    },
+    "flat1": {
+      "lat": 74.7,
+      "lon": -13.8,
+      "depth": 7595,
+      "rms": 24.194
+    },
+    "flat2": {
+      "lat": 73.3,
+      "lon": -31.8,
+      "depth": 5418,
+      "rms": 27.069
+    }
   }
 };

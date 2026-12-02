@@ -1,0 +1,3 @@
+#Network | Station | Location | Channel | Latitude | Longitude | Elevation | Depth | Azimuth | Dip | SensorDescription | Scale | ScaleFreq | ScaleUnits | SampleRate | StartTime | EndTime
+IU|SSPA|00|LHZ|40.6358|-77.8876|170.0|100.0|0.0|-90.0|Velocity Sensor|3.65519E9|0.02|m/s|1.0|2015-03-24T20:45:00.0000|2017-09-23T17:30:00.0000
+IU|SSPA|10|LHZ|40.6358|-77.8876|270.0|0.0|0.0|-90.0|Velocity Sensor|1.97537E9|0.02|m/s|1.0|2013-01-03T00:00:00.0000|2017-09-23T17:30:00.0000

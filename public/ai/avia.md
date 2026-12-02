@@ -36,7 +36,7 @@ T: pull of the rope on a stone of mass m going round at speed v on a circle of r
 
 ## Weighing an aircraft flying east and west [evidence: check — Where the radius enters: NOAA removed the Eötvös effect with the GRS80 radii; putting it back needs those radii.]
 
-Where the radius could enter: refraction: none (no light ray). None: gravity readings, no light ray. distances: angles only, no km. Positions and headings as angles. inputs: made with a globe. NOAA removed the Eötvös effect with the GRS80 radii; putting it back needs those radii. A flag flips: check.
+Where the radius could enter: refraction: none (no light ray). None: gravity readings, no light ray. distances: angles only, no km. Positions and headings as angles. inputs: made with a globe. NOAA removed the Eötvös effect with the GRS80 radii; putting it back needs those radii. A flag flips: check. Without the globe: GRS80 radius removed (R = ∞, Ω free): 34 mGal rms between the lines, against 3.7 with R fitted. What the globe puts in: the Eötvös correction NGS subtracted, computed with the GRS80 radii, and the speeds from WGS84 coordinates. The joint fit leaves R free: 6,273 ± 71 km. Forcing R = ∞, the plane's value, with the rotation term kept and Ω free, the lines flown east and west no longer agree: 34 mGal rms, nine times worse. Rebuilding NGS's correction on a sphere instead of the ellipsoid moves R from 6,239 to 6,224 km.
 
 Flying east, an aircraft circles the Earth's axis faster than the ground below it; flying west, slower. It needs a little less lift in the first case and a little more in the second: the Eötvös effect, demonstrated by Loránd Eötvös in 1919.[14][15] Airborne gravimeters must correct every reading for it, and the correction is the globe's:[16][17]
 
