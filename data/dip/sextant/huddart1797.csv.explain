@@ -1,0 +1,52 @@
+# huddart1797.csv
+
+Dataset: dip-sextant — The dip of the sea horizon measured directly: Huddart's sextant at sea
+  (Phil. Trans. 1797) and a surveyor's theodolite in Maine (2019)
+File: data/dip/sextant/huddart1797.csv
+SHA-256: df34d0090dd6809aac18929de389a929b0cd55b14c422aac423dab31b86cbca6 (also in
+  data/dip/sextant/inputs.lock; check with: cd data/dip/sextant && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: typed by hand (or OCR checked by hand) from a printed or scanned source.
+From: Typed by the assistant (Claude) from the text layer of the archive.org scan of Phil. Trans. 87
+  (1797), pp. 40-41, under Xyphophor's review; the OCR is garbled in places, every value was read
+  from the context of the reduction.
+Check it yourself: fog verify dip-sextant (tools/) downloads it again into a temporary directory and
+  compares it with this hash.
+Checks: Huddart's printed distances corrected for refraction and his printed reduced sum
+  (180°12′50″) are recomputed from the observed distances and the corrections; the build fails
+  on a difference of one second.
+What could still be wrong: Huddart prints neither his eye height nor the date or place of the
+  example; the dip is an angle without a height, used as a sign test.
+Collected: 2026-12-03
+Licence: other — Huddart (1797) is in the public domain; the Maine Surveyor's reading is quoted as
+  a fact from its publication on mctoon.net, with credit.
+Sources:
+- J. Huddart, Observations on horizontal refractions which affect the appearance of terrestrial
+  objects, and the dip, or depression of the horizon of the sea, Phil. Trans. R. Soc. 87 (1797)
+  29-42, example on pp. 40-41
+  <https://archive.org/details/bim_eighteenth-century_philosophical-transactio_royal-society-great-bri_1797_87>
+- W. H. Wollaston, Observations on the quantity of horizontal refraction; with a method of measuring
+  the dip at sea, Phil. Trans. R. Soc. 93 (1803) 1-11 (the method, no reading used)
+  <https://doi.org/10.1098/rstl.1803.0001>
+- The Maine Surveyor, Earth's Radius Follow-Up 2 (YouTube); readings and field notes published by
+  MCToon, Horizon dip measured 1 (July 2019) <https://mctoon.net/horizon-dip-measured-1/>
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): The Sun's distances from the south and north sea
+  horizons adding up to exactly 180° (no excess), or a levelled instrument finding the sea horizon
+  at eye level, at any height.
+Built by: fog build dip-sextant
+Generated files:
+- src/data/presets/dip-sextant.js
+Code:
+- tools/internal/build/dipsextant
+- src/tabs/dip/sextant.js
+- src/tabs/dip/dipall.js
+Shown on the page:
+- #tab-dip/dip-sx-h2
+- #tab-dip/dip-all-h2
+Notes: No radius enters: Huddart's excess over 180° is a sign test, the Maine dip an angle read on
+  a levelled theodolite. The page compares the Maine dip with the almanac's 1.76′√h and with a
+  bare sphere of 6,371 km (src/tabs/dip/sextant.js); those comparisons are model, the readings are
+  measure. Method and references: go doc -all ./internal/build/dipsextant.
+
+Written by `fog build explain` from data/dip/sextant/dataset.json and data/dip/sextant/inputs.lock: edit those, not this file.

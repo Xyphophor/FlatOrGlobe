@@ -13,8 +13,10 @@ Used by:
 - src/data/cards/index.js
 - src/tabs/contrib/flightdip/air.js
 - src/tabs/contrib/flightdip/contribution.js
+- src/tabs/contrib/flightdip/dip.js
 - src/tabs/contrib/flightdip/logic.test.js
 - src/tabs/contrib/flightdip/prose.js
+- src/tabs/dip/dipall.js
 - src/tabs/dip/exp.js
 - src/tabs/dip/index.js
 - src/tabs/dip/logic.js

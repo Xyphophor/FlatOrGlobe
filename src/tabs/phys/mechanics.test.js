@@ -1,3 +1,4 @@
+import { sockValues } from "./windsock.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { TABLE, tableForces, tableRelax, sumF, G, atwood, tackle, kickResult, billiard, lorentzR, M_P, M_E, Q_E, wireB, compassDeflection,
@@ -56,7 +57,7 @@ test("balistique : la masse, la poussée F + poids, la portée intégrée = la f
 });
 
 test("prose de la mécanique : valeurs et renvois existent", () => {
-  const vals = mechValues("en"), all = JSON.stringify(MECH);
+  const vals = { ...mechValues("en"), ...sockValues("en") }, all = JSON.stringify(MECH);
   for (const m of all.matchAll(/data-v=\\"(\w+)\\"/g)) assert.ok(vals[m[1]] != null, `valeur ${m[1]}`);
   for (const m of all.matchAll(/s-phys-n(\d+)/g)) assert.ok(+m[1] >= 1 && +m[1] <= SOURCES.length, `[${m[1]}]`);
   const cited = new Set([...all.matchAll(/s-phys-n(\d+)/g)].map((m) => +m[1]));

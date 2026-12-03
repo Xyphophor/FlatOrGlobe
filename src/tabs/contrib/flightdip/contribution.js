@@ -123,6 +123,8 @@ export default {
   figs: { fdFx: figDip, fdFxTilt: figTilt },
   // sa ligne et son paragraphe dans la statistique de l'air de l'onglet ref (2026-11-13), chargés à la demande
   air: () => import("./air.js"),
+  // ses points dans le graphe de tous les dips mesurés de l'onglet dip (2026-12-03)
+  dip: () => import("./dip.js"),
   canaries: ["earthlyskeptic", "contrib-flightdip", "fdEnv", "FD_POINTS", "Hunter Research", "AAL6322"],
   photos: ["photos/contrib-flightdip-"],
   start(container, tv, lang) {

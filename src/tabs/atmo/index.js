@@ -11,6 +11,7 @@ import { drawTonga } from "./tonga.js";
 import { drawKrakatoa } from "./krakatoa.js";
 import { drawLambPool, lambValues } from "./lambfig.js";
 import { drawFormulaFigs } from "./formfigs.js";
+import { pressValues } from "./pressfig.js";
 import { mountColumn, mountRadio, mountHeat, mountRad } from "./anims.js";
 import { mountEruptReel } from "./reel.js";
 import "./style.css";
@@ -51,7 +52,7 @@ export default {
     const t = makeT(lang, KEY), tr = (k, fb) => { const v = t(k); return v && v !== k ? v : fb; };
     registerSources(KEY, SOURCES);
     container.innerHTML = renderProse(KEY, PROSE, { dict: getProseDict(lang, KEY) });
-    const vals = { ...atmoValues(lang), ...lambValues(lang) };
+    const vals = { ...atmoValues(lang), ...lambValues(lang), ...pressValues(lang) };
     container.querySelectorAll("span.cv[data-v]").forEach((s) => { const v = vals[s.dataset.v]; if (v != null) s.textContent = v; });
     const tb = container.querySelector("#atmo-tbBands");
     if (tb) tb.innerHTML = BANDS.map(([b, f, k1, d1, k2, d2]) => `<tr><td>${b}</td><td>${f}</td><td>${tr(k1, d1)}</td><td>${tr(k2, d2)}</td></tr>`).join("");

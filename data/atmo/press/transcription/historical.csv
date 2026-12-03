@@ -1,0 +1,15 @@
+# Pressure measured at a known height, from the original reports (typed by the assistant, Claude, under Xyphophor's review).
+# perier1648: F. Perier's letter to B. Pascal (22 September 1648), printed in Pascal, Récit de la grande expérience de l'équilibre
+#   des liqueurs (Paris, 1648); text in Œuvres de Blaise Pascal (Brunschvicg, Boutroux, Gazier), vol. 2. Heights in toises ABOVE
+#   THE LOWEST STATION (the garden of the Minimes, Clermont), as Périer gives them ("environ", and he says they were measured "bien
+#   moins" exactly than the mercury); mercury in pouces and lignes (12 lignes = 1 pouce). Units of Paris: 1 toise = 1.949 m,
+#   1 pouce = 27.07 mm.
+# everest1981: J. B. West et al., J. Appl. Physiol. 54 (1983) 1188-1194: barometric pressure measured on the summit of Mount
+#   Everest by C. J. Pizzo, 24 October 1981, 253 Torr; height 8,848 m (the survey height of the time).
+source,site,h,h_unit,p,p_unit
+perier1648,Minimes garden (lowest station),0,toise,26 3.5,pouce ligne
+perier1648,house at the top of the town,7,toise,26 3,pouce ligne
+perier1648,top of the tower of Notre-Dame de Clermont,27,toise,26 1,pouce ligne
+perier1648,Lafon de l'Arbre,150,toise,25 0,pouce ligne
+perier1648,summit of the Puy de Dôme,500,toise,23 2,pouce ligne
+everest1981,summit of Mount Everest,8848,m,253,Torr

@@ -17,6 +17,7 @@ import { drawSymbols } from "../../core/symbols.js";
 import { STAR } from "./star-legacy.js";
 import { mountOpen, mountSky } from "./trails.js";
 import { mountSphere, mountPrec, mountPM, mountVis, drawFormulaFigs, fillTables } from "./radec.js";
+import { drawHistFigs, histValues } from "./histfig.js";
 import { PROSE } from "../../data/prose/star.js";
 import { SOURCES, READING } from "../../data/sources/star.js";
 import "./style.css";
@@ -41,6 +42,8 @@ export default {
     // sections « sky-* » (2026-11-11) : ascension droite et déclinaison, précession, mouvement propre, visibilité
     drawFormulaFigs(container, tr);
     fillTables(container, tr, lang);
+    // quatre catalogues historiques contre Hipparcos (2026-12-03, fog build star-hist)
+    { const v = histValues(lang); container.querySelectorAll("span.cv[data-v]").forEach((s) => { if (v[s.dataset.v] != null) s.textContent = v[s.dataset.v]; }); drawHistFigs(container, tr, v); }
     this._anims = [];
     for (const [id, mount] of [["stAnimSphere", mountSphere], ["stAnimPrec", mountPrec], ["stAnimPM", mountPM], ["stAnimVis", mountVis]]) {
       const cv = container.querySelector("#" + id); if (cv) this._anims.push(mount(cv, tr, lang));

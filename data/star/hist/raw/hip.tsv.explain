@@ -1,0 +1,59 @@
+# hip.tsv
+
+Dataset: star-hist — Four historical star catalogues (Ptolemy AD 137, Ulugh Beg 1437, Tycho Brahe
+  1601, Hevelius 1661) against Hipparcos: the longitudes drift with precession, the shapes stay,
+  Arcturus and Sirius move
+File: data/star/hist/raw/hip.tsv
+SHA-256: e5d77dc46d09290cf6d99bb5aad74894782f6180688c98bbe50b2a97ef59bd36 (also in
+  data/star/hist/inputs.lock; check with: cd data/star/hist && sha256sum -c inputs.lock)
+In the public repository: no, only this description and the hash: CDS/VizieR distributes it free for
+  scientific use with citation; its terms do not say that a copy may be republished, so only the
+  hash and the request are given. Get it from
+  https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Vmag,RAICRS,DEICRS,pmRA,pmDE&Vmag=%3C6.5&-out.max=20000&-sort=HIP
+  (or fog fetch star-hist), then compare its SHA-256 with the one above.
+Obtained: the answer of a public web API to the request given.
+From: Hipparcos main catalogue, every star brighter than V = 6.5 (all the stars identified in the
+  four catalogues are). Harvard mirror of VizieR, the request in the URL; the file's header carries
+  the request and its date.
+URL:
+  https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Vmag,RAICRS,DEICRS,pmRA,pmDE&Vmag=%3C6.5&-out.max=20000&-sort=HIP
+Check it yourself: fog verify star-hist (tools/) downloads it again into a temporary directory and
+  compares it with this hash; the lines matching ^# change at every download (the date of the
+  request), so it also compares the rest: SHA-256 without them
+  196e6e4edb10dd29699ef7949269668648772291b87fa6a357710594f2ba8fb0.
+Collected: 2026-12-03
+Licence: other — The machine-readable catalogues of F. Verbunt and R. H. van Gent (Astron.
+  Astrophys., CDS/VizieR) and the Hipparcos catalogue (ESA 1997, VizieR I/239), free for scientific
+  use with citation.
+Sources:
+- F. Verbunt and R. H. van Gent, The star catalogues of Ptolemaios and Ulugh Beg. Machine-readable
+  versions and comparison with the modern Hipparcos Catalogue, Astron. Astrophys. 544 (2012) A31;
+  VizieR J/A+A/544/A31 <https://doi.org/10.1051/0004-6361/201219596>
+- F. Verbunt and R. H. van Gent, Three editions of the star catalogue of Tycho Brahe, Astron.
+  Astrophys. 516 (2010) A28; VizieR J/A+A/516/A28 <https://doi.org/10.1051/0004-6361/201014002>
+- F. Verbunt and R. H. van Gent, The star catalogue of Hevelius, Astron. Astrophys. 516 (2010) A29;
+  VizieR J/A+A/516/A29 <https://doi.org/10.1051/0004-6361/201014003>
+- ESA, The Hipparcos and Tycho Catalogues, ESA SP-1200 (1997); VizieR I/239, table hip_main
+  <https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239>
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): Catalogues of different centuries whose longitudes
+  agree (no precession), or whose star-to-star angles differ by more than their scatter
+  (constellations reshaped); or Arcturus, Sirius and Procyon staying where Ptolemy put them.
+Built by: fog build star-hist
+Generated files:
+- src/data/presets/star-hist.js
+Code:
+- tools/internal/build/starhist
+- src/tabs/star/histfig.js
+Shown on the page:
+- #tab-star/sky-h2d
+Notes: The identifications (which modern star each old entry is) are Verbunt and van Gent's, only
+  those they call secure (flag I = 1) are used, and Ulugh Beg's entries copied from Ptolemy (n_U =
+  c) are left out. Longitudes are compared without any precession model: the Hipparcos star is moved
+  to the catalogue's date by its own proper motion only, turned to ecliptic coordinates of J2000,
+  and the old longitude is subtracted; the median over all stars of a catalogue divided by its age
+  gives the rate. The proper-motion test (Halley 1718) does use a precession model (IAU 2006,
+  Capitaine et al. 2003) to bring each star to the ecliptic of the catalogue's date with and without
+  its proper motion. Method and references: go doc -all ./internal/build/starhist.
+
+Written by `fog build explain` from data/star/hist/dataset.json and data/star/hist/inputs.lock: edit those, not this file.

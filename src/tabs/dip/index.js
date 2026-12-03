@@ -23,6 +23,8 @@ import { ELEV_CAUS } from "../../data/presets/elev.js";
 import { FLATTEN_CASES } from "../../data/presets/flatten.js";
 import { fillOwn, mountOwn } from "./own.js";
 import { drawFormulaFigs } from "./formfigs.js";
+import { sextantValues } from "./sextant.js";
+import { drawDipAll } from "./dipall.js";
 import { mountMlo } from "./mlo-anim.js";
 import "./style.css";
 
@@ -114,7 +116,12 @@ export default {
     }
     this._own = mountOwn(container, this._t);
     drawSymbols(KEY);
-    drawFormulaFigs(container, (k, fb) => { const v = this._t(k); return v && v !== k ? v : fb; });   // epic15/UC03 : une figure par formule
+    // le sextant (2026-12-03) : valeurs de Huddart et du géomètre du Maine
+    const sx = sextantValues(lang);
+    container.querySelectorAll("span.cv[data-v^='sx']").forEach((s) => { if (sx[s.dataset.v] != null) s.textContent = sx[s.dataset.v]; });
+    drawFormulaFigs(container, (k, fb) => { const v = this._t(k); return v && v !== k ? v : fb; }, sx);
+    // tous les dips mesurés, un graphe (2026-12-03)
+    drawDipAll(container, (k, fb) => { const v = this._t(k); return v && v !== k ? v : fb; }, lang);   // epic15/UC03 : une figure par formule
   },
 
   render() { this._draw(); this._flat?.start(); this._caus?.start(); this._own?.draw(); this._mlo?.start(); },

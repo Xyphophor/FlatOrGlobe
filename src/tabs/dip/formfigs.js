@@ -2,6 +2,7 @@
 // epic15/UC03 : « les formules doivent avoir des figures »). Montés par
 // index.js après drawSymbols, avant renderTexIn. Schématiques, tamponnés.
 import { FIG, polar } from "../../core/fig.js";
+import { SEXTANT_FIGS } from "./sextant.js";
 import { stamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 
 const C = FIG.C;
@@ -70,5 +71,5 @@ function figMlo(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { dipFxBouguer: figBouguer, dipFxMlo: figMlo };
+export const FORMULA_FIGS = { dipFxBouguer: figBouguer, dipFxMlo: figMlo, ...SEXTANT_FIGS };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "dip"); }

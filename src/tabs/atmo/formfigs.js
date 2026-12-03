@@ -2,6 +2,7 @@
 import { FIG, polar } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { USSA1976 } from "../../data/presets/atmo-ussa.js";
+import { PRESS_FIGS } from "./pressfig.js";
 
 const C = FIG.C;
 const poly = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("");
@@ -175,5 +176,5 @@ function figKrak(tr) {
 }
 
 /** Le cercle qui grandit autour d'un centre inconnu : chaque station donne une heure et une position (des angles) ; la courbe t(distance) est libre. */
-export const FORMULA_FIGS = { atmoFxHydro: figHydro, atmoFigProfile: figProfile, atmoFxPlasma: figPlasma, atmoFxHop: figHop, atmoFxHeat: figHeat, atmoFxBal: figBal, atmoFxRad: figRad, seisFxTonga: figTonga, seisFxDome: figDome, seisFxKrak: figKrak };
+export const FORMULA_FIGS = { atmoFxHydro: figHydro, atmoFigProfile: figProfile, atmoFxPlasma: figPlasma, atmoFxHop: figHop, atmoFxHeat: figHeat, atmoFxBal: figBal, atmoFxRad: figRad, seisFxTonga: figTonga, seisFxDome: figDome, seisFxKrak: figKrak, ...PRESS_FIGS };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "atmo"); }

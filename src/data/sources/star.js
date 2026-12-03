@@ -12,6 +12,10 @@ export const SOURCES = [
   { id: "n9", html: "Ptolemy, <em>Almagest</em>, VII 2–3, trans. G. J. Toomer (Duckworth, 1984) — Hipparchus's discovery of precession from the position of Spica measured by Timocharis and by himself." },
   { id: "n10", html: "<a href=\"https://doi.org/10.1098/rstl.1717.0025\">E. Halley, Considerations on the change of the latitudes of some of the principal fixt stars, <em>Philosophical Transactions</em> 30 (1718) 736–738</a> — the discovery of proper motion." },
   { id: "n11", html: "<a href=\"http://classics.mit.edu/Aristotle/heavens.2.ii.html\">Aristotle, <em>On the Heavens</em>, II 14 (297b–298a)</a> — stars seen in Egypt and near Cyprus that are not seen in the northerly regions." },
+  // quatre catalogues historiques (2026-12-03)
+  { id: "n12", html: "F. Verbunt and R. H. van Gent, <a href=\"https://doi.org/10.1051/0004-6361/201219596\">“The star catalogues of Ptolemaios and Ulugh Beg. Machine-readable versions and comparison with the modern Hipparcos Catalogue”</a>, <em>Astronomy &amp; Astrophysics</em> 544 (2012) A31; <a href=\"https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/544/A31\">VizieR J/A+A/544/A31</a>: the two catalogues typed in, each entry matched to a Hipparcos star, and the question of Ptolemy's longitudes discussed." },
+  { id: "n13", html: "F. Verbunt and R. H. van Gent, <a href=\"https://doi.org/10.1051/0004-6361/201014002\">“Three editions of the star catalogue of Tycho Brahe”</a>, <em>Astronomy &amp; Astrophysics</em> 516 (2010) A28; <a href=\"https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/516/A28\">VizieR J/A+A/516/A28</a>: Kepler's 1627 edition, emended from the manuscript, for the equinox of 1601." },
+  { id: "n14", html: "F. Verbunt and R. H. van Gent, <a href=\"https://doi.org/10.1051/0004-6361/201014003\">“The star catalogue of Hevelius”</a>, <em>Astronomy &amp; Astrophysics</em> 516 (2010) A29; <a href=\"https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/516/A29\">VizieR J/A+A/516/A29</a>: the <em>Prodromus astronomiae</em> (1690), for 1661." },
 ];
 
 export const READING = [

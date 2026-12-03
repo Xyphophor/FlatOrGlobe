@@ -65,6 +65,97 @@ export const PROSE = [
   "html": "<div class=\"fig\"><div class=\"figsym\" id=\"atmoFigProfile\"></div> <div class=\"fcap\">The 1976 standard atmosphere from the ground to 500 km: the pressure on a logarithmic axis (blue), falling smoothly over a dozen powers of ten with no edge, and the temperature (orange), which falls in the troposphere, rises in the stratosphere, falls again in the mesosphere and climbs to about 1,000 K in the thermosphere.</div> </div>"
  },
  {
+  "t": "notes",
+  "k": "atmo-press3",
+  "html": "<b>Measured, not assumed.</b> The profile above is a model. The same law can be read off instruments. Every station that launches a weather balloon first reads its own barometer and thermometer, and NOAA's archive keeps those readings<sup class=\"ref\"><a href=\"#s-atmo-n18\">[18]</a></sup>. In 2026 that is <span class=\"cv\" data-v=\"prSnd\">…</span> launches from <span class=\"cv\" data-v=\"prAll\">…</span> stations with a known elevation, from the sea shore to Junín, <span class=\"cv\" data-v=\"prMaxH\">…</span> m up in the Peruvian Andes. The elevations come from levelling, not from the balloons, and the balloon itself is not used here. One median pressure per station against its elevation: the points fall on a straight line on a logarithmic axis, which is an exponential, with p₀ = <span class=\"cv\" data-v=\"prP0\">…</span> hPa at sea level and H = <span class=\"cv\" data-v=\"prH\">…</span> km (± <span class=\"cv\" data-v=\"prSH\">…</span> m), the stations scattering by <span class=\"cv\" data-v=\"prSd\">…</span> % about the line. The temperature alone predicts the slope: H = R<sub>d</sub>T/g gives <span class=\"cv\" data-v=\"prHT\">…</span> km for the stations' median air, <span class=\"cv\" data-v=\"prT\">…</span> °C."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "atmo-fx-meas",
+  "fig": "atmoFigPressSt",
+  "lines": [
+   {
+    "tex": "\\ln p = \\ln p_0 - \\frac{h}{H}",
+    "fallback": "ln p = ln p₀ − h/H"
+   },
+   {
+    "tex": "\\g{H = \\frac{R_d\\,T}{g}} = 29.27\\ \\text{m/K} \\times T",
+    "fallback": "H = R_d T / g = 29.27 m/K × T"
+   }
+  ],
+  "gloss": "p is the barometer reading at a station, h the station's levelled elevation, p₀ and H the two numbers the fit finds; R<sub>d</sub> = 287.05 J/(kg·K) is the gas constant of dry air and g = 9.81 m/s². A straight line on a logarithmic axis is an exponential: every H of height divides the pressure by e = 2.718. Fitted: p₀ = <span class=\"cv\" data-v=\"prP0\">…</span> hPa and H = <span class=\"cv\" data-v=\"prH\">…</span> km; from the median temperature, <span class=\"cv\" data-v=\"prHT\">…</span> km. Right, Périer's five readings of 1648 against the stations' curve. Hollow points: the <span class=\"cv\" data-v=\"prOut\">…</span> stations set aside by the site's rule, more than three standard deviations from the line through the others. Most of them are weather, not errors: the coast of Antarctica lies under a ring of lasting low pressure, northern India under the summer heat low, and Concordia, 3,233 m up on the Antarctic plateau, under air at −61 °C that packs the column closer (H = 6.2 km). A few, such as Naze in Japan, may be a barometer or an elevation in the list."
+ },
+ {
+  "t": "notes",
+  "k": "atmo-press4",
+  "html": "<b>Three and a half centuries apart.</b> The first such measurement was made on 19 September 1648. At Pascal's request, his brother-in-law Florin Périer carried a mercury barometer from the garden of the Minimes in Clermont to the summit of the Puy de Dôme, with a second one left below as a control and watched all day. The mercury stood at 26 pouces 3½ lignes below and at 23 pouces 2 lignes on the summit, about 500 toises higher; on the way down, at Lafon de l'Arbre, at 25 pouces<sup class=\"ref\"><a href=\"#s-atmo-n19\">[19]</a></sup>. His five readings give H = <span class=\"cv\" data-v=\"prPerH\">…</span> km, 12 % below the stations' value. Périer warns that his heights were measured “much less” exactly than the mercury, and that is the size of his error. On 24 October 1981 Christopher Pizzo read 253 mmHg, <span class=\"cv\" data-v=\"prEvP\">…</span> hPa, on the summit of Everest, 8,848 m<sup class=\"ref\"><a href=\"#s-atmo-n20\">[20]</a></sup>. The stations' line predicts <span class=\"cv\" data-v=\"prEvFit\">…</span> hPa there: higher up the air is colder and packs closer, as the soundings below show; their median at that height is <span class=\"cv\" data-v=\"prEvSnd\">…</span> hPa."
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"atmoFigPressProf\"></div></div>"
+ },
+ {
+  "t": "fcap",
+  "k": "atmoFigPressProf-cap",
+  "html": "<b>The column, kilometre by kilometre.</b> At each whole kilometre of height, the pressure of every 2026 sounding whose printed heights bracket it (<span class=\"cv\" data-v=\"prN10\">…</span> at 10 km)<sup class=\"ref\"><a href=\"#s-atmo-n18\">[18]</a></sup>: the median (blue) and the band holding 90 % of them. Half the pressure is gone at about 5.6 km, nearly three quarters at 10 km (<span class=\"cv\" data-v=\"prP10\">…</span> hPa), 99 % at 30 km (<span class=\"cv\" data-v=\"prP30\">…</span> hPa); the highest balloons, at <span class=\"cv\" data-v=\"prTop\">…</span> km, still read <span class=\"cv\" data-v=\"prPTop\">…</span> hPa. There is no step and no edge. The marks ½, ¼, ⅛… show where the median halves again; they come closer together above 11 km, where the air is colder. Amber: the summit of Everest in 1981<sup class=\"ref\"><a href=\"#s-atmo-n20\">[20]</a></sup>."
+ },
+ {
+  "t": "notes",
+  "k": "atmo-press5",
+  "html": "<b>What the soundings can and cannot show.</b> A radiosonde does not measure its height and its pressure independently. Older sondes compute the height from the pressure and the temperature with the same hydrostatic law; newer ones take the height from GPS and often compute the pressure from it the same way. So the column shows how the measured atmosphere is shaped, how high it goes and how smoothly it thins, but it cannot test dp/dh = −ρg by itself. The station barometers against levelled heights, Périer's mercury and the Everest summit are independent of it, and they agree with it."
+ },
+ {
+  "t": "notes",
+  "k": "atmo-press6",
+  "html": "<b>A barometer is the same law in a liquid.</b> In 1644 Torricelli filled a glass tube with mercury, closed it with a finger and turned it over into a dish: the mercury dropped to about 76 cm and stayed there, with nothing above it<sup class=\"ref\"><a href=\"#s-atmo-n21\">[21]</a></sup>. The column hangs because the air presses on the dish: its weight per square metre equals the weight of all the air above that square metre. Inside the mercury the pressure grows with depth exactly as it does in the air, dp = ρ g dh, but mercury is 11,000 times denser than the air at sea level, so 76 cm of it balance the whole height of the atmosphere. Périer's barometer was this tube carried uphill. Near sea level, climbing about <span class=\"cv\" data-v=\"mPerMm\">…</span> m takes 1 mm off the column: Périer's first step, 7 toises (13.6 m) for half a ligne (1.1 mm), is that number."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "atmo-fx-baro",
+  "fig": "atmoFxBaro",
+  "lines": [
+   {
+    "tex": "\\g{p = \\rho_{\\text{Hg}}\\,g\\,h}",
+    "fallback": "p = ρ_Hg g h"
+   },
+   {
+    "tex": "h = \\frac{101\\,325\\ \\text{Pa}}{13\\,595\\ \\text{kg/m}^3 \\times 9.807\\ \\text{m/s}^2} = 0.760\\ \\text{m}",
+    "fallback": "h = 101,325 Pa / (13,595 kg/m³ × 9.807 m/s²) = 0.760 m"
+   }
+  ],
+  "gloss": "ρ<sub>Hg</sub> = 13,595 kg/m³ is the density of mercury at 0 °C, g the acceleration of gravity and h the height of the column above the level in the dish. The standard atmosphere, 101,325 Pa, holds <span class=\"cv\" data-v=\"hgMm\">…</span> mm of mercury, or <span class=\"cv\" data-v=\"wM\">…</span> m of water: a water barometer needs a tube as tall as a three-storey house. The same pressure is the weight of the air above each square metre of ground, <span class=\"cv\" data-v=\"airT\">…</span> tonnes."
+ },
+ {
+  "t": "notes",
+  "k": "atmo-press7",
+  "html": "<b>Why a wooden water tank has its hoops closer together at the bottom.</b> In water the same law holds with nothing to compress: the pressure grows in proportion to depth, p = ρ g d, about 1 bar for every 10 m, as Pascal set out in his <i>Traité de l'équilibre des liqueurs</i><sup class=\"ref\"><a href=\"#s-atmo-n22\">[22]</a></sup>. It pushes the wall of a tank outwards, and in a round tank that push becomes a tension running round the wall, p r for every metre of its height (the thin-cylinder formula of any mechanics-of-materials textbook<sup class=\"ref\"><a href=\"#s-atmo-n23\">[23]</a></sup>). The staves of a wooden tank cannot carry that tension; the hoops carry all of it. If every hoop may carry the same force, each must hold the same share: near the surface the push is weak and one hoop covers a wide band of wall, near the bottom only a narrow one. The spacing shrinks as one over the depth: a hoop 6 m down sits six times closer to its neighbours than one 1 m down. The rows of hoops on a rooftop tank are a drawing of the pressure gradient of water; the air's is the same law, 800 times weaker at the ground, and thinning as it rises."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "atmo-fx-hoop",
+  "fig": "atmoFxHoop",
+  "lines": [
+   {
+    "tex": "p = \\rho\\,g\\,d,\\qquad N = p\\,r",
+    "fallback": "p = ρ g d, N = p r"
+   },
+   {
+    "tex": "\\g{s = \\frac{F}{\\rho\\,g\\,d\\,r}}",
+    "fallback": "s = F / (ρ g d r)"
+   }
+  ],
+  "gloss": "d is the depth below the water surface, ρ = 1,000 kg/m³ the density of water, r the radius of the tank, N the tension per metre of wall height that the hoops must carry, F the force one hoop may carry and s the height of wall it can hold, that is its spacing. The product s × d is the same for every hoop. Hoops placed for equal loads therefore stand at depths D√(i/n), where D is the depth of the tank and i counts the n hoops from the top: they crowd towards the bottom, as on the figure."
+ },
+ {
   "t": "callout",
   "flat": true,
   "k": "atmo-press2",

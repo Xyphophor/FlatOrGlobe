@@ -103,6 +103,84 @@ export const PROSE = [
  },
  {
   "t": "h2",
+  "k": "dip-all-h2",
+  "html": "Every dip measured, in one graph"
+ },
+ {
+  "t": "notes",
+  "k": "dip-all-p1",
+  "html": "<b>All the measured dips of this site together</b>, against the height of the eye: a surveyor's theodolite in Maine<sup class=\"ref\"><a href=\"#s-dip-n13\">[13]</a></sup>, the author's photograph from Caussols (its own section below), eleven readings from airliner windows (Contributions tab) and Huddart's sextant at sea in 1797<sup class=\"ref\"><a href=\"#s-dip-n11\">[11]</a></sup>, whose height he did not print. Each comes from a different instrument and a different century. A plane predicts no dip at any height; a sphere predicts one that grows as the square root of the height."
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"dipFigAll\"></div></div>"
+ },
+ {
+  "t": "fcap",
+  "k": "dipFigAll-cap",
+  "html": "<b>Every dip, one graph.</b> Logarithmic axes, so the globe's √h is a straight line: solid without refraction, dashed with k = 0.13. Bars: each measurement's range (the photograph: its six measuring decisions; the windows: screen reading, EXIF and the aircraft's tilt). For the aircraft the height is taken above the ground at the horizon, a relief 70 to 300 km away rather than the sea, and the readings are raw: the constant offset the contribution studies is not removed. Huddart's 6′25″ has no height and is drawn as a line; the curves meet it at 11 to 13 m. Al-Bīrūnī's 34′ is left out: his height is in cubits whose length is not settled. Each point keeps the class of its own section: the theodolite and the sextant are measures, the photograph and the windows are checks (their horizons were found on a model of the globe)."
+ },
+ {
+  "t": "h2",
+  "k": "dip-sx-h2",
+  "html": "The sextant: why every sight is corrected for the dip, and how the dip itself was measured"
+ },
+ {
+  "t": "notes",
+  "k": "dip-sx-p1",
+  "html": "<b>A sextant measures the angle between two things seen at once.</b> Its index mirror sits on an arm that turns over an engraved arc; the light of the Sun bounces off it onto a half-silvered horizon mirror and into the telescope, beside the horizon seen straight through the clear half. The navigator turns the arm until the Sun's edge rests on the sea horizon and reads the arc. A double reflection turns a ray by twice the angle between the mirrors, so an arc of 60° reads up to 120°, and the instrument stays steady on a rolling deck because both images move together. What it reads is the Sun's height above the <i>sea horizon</i>, and the sea horizon is not level: it lies below the true horizontal by the dip. So the first correction of every sight, before refraction and the Sun's half-diameter, is to subtract the dip for the height of the eye, from a table printed in every nautical almanac and in Bowditch<sup class=\"ref\"><a href=\"#s-dip-n1\">[1]</a></sup>. Navigators have applied it since the 18th century; a navigator who left it out on a high bridge would put the ship several miles off."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "dip-sx-fx",
+  "fig": "dipFxSextant",
+  "lines": [
+   {
+    "tex": "\\theta = 2\\,\\alpha,\\qquad \\g{H_o = H_s - D},\\qquad D \\approx 1.76\\arcmin\\times\\sqrt{h}",
+    "fallback": "θ = 2α, Ho = Hs − D, D ≈ 1.76′ × √h"
+   }
+  ],
+  "gloss": "α is the angle the index arm has turned, θ the angle between the two things brought together, twice α. H<sub>s</sub> is the altitude read on the arc, from the sea horizon; H<sub>o</sub> the altitude from the true horizontal; D the dip for an eye h metres above the sea. A sextant cannot tell the sea horizon from the true horizontal, so the dip has to come from somewhere else: the almanac's table, built on the globe with the usual refraction."
+ },
+ {
+  "t": "notes",
+  "k": "dip-sx-p2",
+  "html": "<b>The dip, measured with the sextant itself.</b> In 1797 Joseph Huddart, a captain of the East India Company, described what he did at sea to get a latitude without trusting the dip table: at noon he measured the Sun's distance from the south horizon and from the north horizon in turn, the Sun passing near the zenith<sup class=\"ref\"><a href=\"#s-dip-n11\">[11]</a></sup>. The two distances meet at the Sun, so with a level horizon they would add up to exactly 180°; each horizon lies one dip below the level, so on a curved sea they add up to 180° plus twice the dip. His printed example: 78°36′30″ from the south horizon and 101°1′20″ from the north, to which he added twice his instrument's error (1′32″) and twice the Sun's half-diameter (15′58″, the edge nearest each horizon having been observed); refraction cancels between the two. Total 180°12′50″: twice the dip is <span class=\"cv\" data-v=\"sxHud2D\">…</span> and the dip <span class=\"cv\" data-v=\"sxHudD\">…</span>, the almanac's value for an eye about <span class=\"cv\" data-v=\"sxHudH\">…</span> m above the sea; Huddart does not print his height. In 1803 W. H. Wollaston proposed the same idea for any latitude with the sextant's back observation: the whole angle between two opposite points of the horizon, measured at once; half its excess over 180° is the dip<sup class=\"ref\"><a href=\"#s-dip-n12\">[12]</a></sup>. Both men measured it because the dip varied with the air, by minutes, which is why they wanted it measured rather than taken from a table. Neither found it zero. <b>What would have vindicated the plane:</b> the two distances adding up to 180°, or the back observation finding no excess, at any height."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "dip-sx-fx2",
+  "fig": "dipFxHuddart",
+  "lines": [
+   {
+    "tex": "\\g{\\alpha_S + \\alpha_N = 180\\deg + 2D}\\qquad \\f{\\alpha_S + \\alpha_N = 180\\deg}",
+    "fallback": "α_S + α_N = 180° + 2D (globe), α_S + α_N = 180° (plane)"
+   }
+  ],
+  "gloss": "α<sub>S</sub> and α<sub>N</sub> are the Sun's angular distances from the south and the north sea horizon at the same moment, corrected for the instrument's error and the Sun's half-diameter. The sign test needs no radius and no table: any excess over 180° is a horizon below eye level on both sides at once. Huddart's excess: <span class=\"cv\" data-v=\"sxHud2D\">…</span>."
+ },
+ {
+  "t": "notes",
+  "k": "dip-sx-p3",
+  "html": "<b>A surveyor's theodolite.</b> In 2019 a professional geodetic surveyor, publishing as The Maine Surveyor, levelled a theodolite <span class=\"cv\" data-v=\"sxMeH\">…</span> m above the sea on the coast of Maine and read the dip of the sea horizon 20 times, on both faces of the instrument to cancel its collimation error: <span class=\"cv\" data-v=\"sxMeD\">…</span> with a scatter of 3″<sup class=\"ref\"><a href=\"#s-dip-n13\">[13]</a></sup>. The bare globe gives <span class=\"cv\" data-v=\"sxMeGeo\">…</span> at that height, the almanac <span class=\"cv\" data-v=\"sxMeAlm\">…</span>, the globe with this site's k = 0.13 <span class=\"cv\" data-v=\"sxMeK13\">…</span>. The measured dip is <span class=\"cv\" data-v=\"sxMePct\">…</span> % below the bare globe's, as if the light bent with k ≈ <span class=\"cv\" data-v=\"sxMeK\">…</span>, stronger than usual over cold water, and well within the range that refraction is known to take. A plane predicts no dip. The height is the surveyor's own, above a sea level he does not say how he took, and the tide moves the sea by more than a metre there: the comparison is good to about 2 %, not 0.1 %."
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "",
+  "id": "",
+  "k": "x:dip-sx-tab",
+  "html": "<table class=\"cnav-table\"><caption>The dip measured directly, without any value of the radius: what each observer read, against the almanac's table and the bare globe; a plane predicts no dip at all.</caption><thead><tr><th>Observer</th><th>Instrument</th><th>Eye height</th><th>Dip measured</th><th>Almanac 1.76′√h</th><th>Globe, no refraction</th><th>Plane</th></tr></thead><tbody><tr><td>J. Huddart, at sea, before 1796<sup class=\"ref\"><a href=\"#s-dip-n11\">[11]</a></sup></td><td>sextant: Sun from the south and the north horizon at noon</td><td>not printed</td><td><span class=\"cv\" data-v=\"sxHudD\">…</span></td><td>(that dip at <span class=\"cv\" data-v=\"sxHudH\">…</span> m)</td><td>—</td><td>0</td></tr><tr><td>The Maine Surveyor, 2019<sup class=\"ref\"><a href=\"#s-dip-n13\">[13]</a></sup></td><td>theodolite, 20 readings on both faces</td><td><span class=\"cv\" data-v=\"sxMeH\">…</span> m</td><td><span class=\"cv\" data-v=\"sxMeD\">…</span> ± 3″</td><td><span class=\"cv\" data-v=\"sxMeAlm\">…</span></td><td><span class=\"cv\" data-v=\"sxMeGeo\">…</span></td><td>0</td></tr><tr><td>The page's author, Caussols, 2026</td><td>photograph</td><td colspan=\"5\"><a class=\"xref\" href=\"#tab-dip/dip-own-h2\" data-xref=\"dip\" data-sec=\"dip-own-h2\">below, with its own table</a></td></tr></tbody></table>"
+ },
+ {
+  "t": "h2",
   "html": "Solve the triangle: the flat model contradicts itself",
   "k": "e711563d"
  },

@@ -13,6 +13,7 @@ import { CONSTANTS, physValues } from "./logic.js";
 import { drawFormulaFigs } from "./formfigs.js";
 import { mechValues } from "./mechanics.js";
 import { mountCollReel } from "./collreel.js";
+import { sockValues, mountSock } from "./windsock.js";
 import { mountTable, mountPulley, mountKick, mountFrames, mountImpulseSum, mountMag, mountBallistic } from "./anims.js";
 import "./style.css";
 
@@ -32,7 +33,7 @@ export default {
     const t = makeT(lang, KEY), tr = (k, fb) => { const v = t(k); return v && v !== k ? v : fb; };
     registerSources(KEY, SOURCES);
     container.innerHTML = renderProse(KEY, PROSE, { dict: getProseDict(lang, KEY) });
-    const vals = { ...physValues(lang), ...mechValues(lang) };
+    const vals = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang) };
     container.querySelectorAll("span.cv[data-v]").forEach((s) => { const v = vals[s.dataset.v]; if (v != null) s.textContent = v; });
     const tb = container.querySelector("#phys-tbConst");
     if (tb) tb.innerHTML = CONSTANTS.map((c) => {
@@ -44,7 +45,7 @@ export default {
     drawSymbols(KEY);
     // les animations de la mécanique (2026-10-27)
     this._anims = [];
-    for (const [id, mount] of [["physAnimTable", mountTable], ["physAnimPulley", mountPulley], ["physAnimKick", mountKick], ["physAnimFrames", mountFrames], ["physAnimISum", mountImpulseSum], ["physAnimMag", mountMag], ["physAnimBall", mountBallistic]]) {
+    for (const [id, mount] of [["physAnimTable", mountTable], ["physAnimPulley", mountPulley], ["physAnimKick", mountKick], ["physAnimFrames", mountFrames], ["physAnimISum", mountImpulseSum], ["physAnimMag", mountMag], ["physAnimBall", mountBallistic], ["physAnimSock", mountSock]]) {
       const cv = container.querySelector(`#${id}`); if (cv) this._anims.push(mount(cv, tr, lang));
     }
     // la vitrine du choc (2026-10-27)

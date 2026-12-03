@@ -4,8 +4,9 @@
 // Textes : src/i18n/<langue>/phys-cards.json ; {{clé}} = valeur de physValues (src/tabs/phys/logic.js).
 import { physValues } from "../../tabs/phys/logic.js";
 import { mechValues } from "../../tabs/phys/mechanics.js";
+import { sockValues } from "../../tabs/phys/windsock.js";
 
-const V = (lang) => { const v = { ...physValues(lang), ...mechValues(lang) }; return (k) => String(v[k] ?? k); };
+const V = (lang) => { const v = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang) }; return (k) => String(v[k] ?? k); };
 
 export const SOURCES = {
   si: "BIPM, The International System of Units (SI), 9th edition (2019): the seven defining constants.",
@@ -31,6 +32,8 @@ export const SOURCES = {
   steel: "EN 1993-1-1 (Eurocode 3), § 3.2.6: density of steel 7,850 kg/m³.",
   ussa: "U.S. Standard Atmosphere, 1976: air density at sea level 1.225 kg/m³.",
   marlow: "W. C. Marlow, The Physics of Pocket Billiards (1995): ball-ball contact 0.1–0.6 ms; 0.25–0.3 ms measured by Sorokin.",
+  faa: "FAA, AC 150/5345-27F, Specification for Wind Cone Assemblies (2021): size 1 is 2.5 m long, fully extended at 15 knots, turns in 3 knots.",
+  comer: "R. L. Comer, S. Levy, AIAA J. 1 (1963) 1652: an inflated tube buckles at a bending moment π p r³.",
   hoerner: "S. F. Hoerner, Fluid-Dynamic Drag (1965), ch. 3: smooth sphere C_D ≈ 0.47 below Re ≈ 3 × 10⁵.",
 };
 
@@ -54,5 +57,6 @@ export const CARDS = [
   { id: "isum", figs: ["physAnimISum"], fx: ["phys-fx-sumJ"], fxFigs: false, values: V, src: ["newton"] },
   { id: "frames", figs: ["physAnimFrames"], fx: ["phys-fx-kickframes"], fxFigs: false, values: V, src: ["galileo", "newton"] },
   { id: "magnetic", figs: ["physAnimMag"], fx: ["phys-fx-lorentz", "phys-fx-oersted"], fxFigs: false, values: V, src: ["oersted", "lorentz", "codata", "igrf"] },
+  { id: "windsock", figs: ["physAnimSock"], fx: ["phys-fx-sock"], fxFigs: false, values: V, src: ["faa", "comer", "hoerner", "ussa"] },
   { id: "ballistic", figs: ["physAnimBall"], fx: ["phys-fx-ballistic", "phys-fx-drag"], fxFigs: false, values: V, src: ["steel", "galileo2", "ussa", "hoerner"] },
 ];

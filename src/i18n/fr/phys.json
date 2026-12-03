@@ -214,5 +214,17 @@
   "fx-sj-1": "vent constant",
   "fx-sj-2": "deux coups",
   "fx-sj-3": "un coup",
-  "fx-sj-4": "même aire : même Δv"
+  "fx-sj-4": "même aire : même Δv",
+  "an-sk-t": "Pourquoi une manche à air se lève : le vent la gonfle, puis la soulève",
+  "an-sk-kt": "nœuds",
+  "an-sk-x": "vent (nœuds)",
+  "an-sk-y": "inclinaison sous l'horizontale",
+  "an-sk-faa3": "FAA : pivote",
+  "an-sk-faa15": "FAA : déployée",
+  "an-sk-nostiff": "tirets : sans la raideur du tube",
+  "an-sk-key": "ambre : poids du tissu · bleu : poussée du vent à travers le tube · arc vert : moment que porte le tube gonflé",
+  "an-sk-st": "manche à l'échelle (FAA taille 1, 2,5 m) ; forces à une même échelle ; modèle calé sur les 15 nœuds de la FAA",
+  "fx-sk-alt": "Une manche à air vue de côté : une armature rigide tient l'embouchure ouverte, la partie libre pend d'un angle thêta sous l'horizontale depuis le bout de l'armature. Trois moments autour de ce point : le poids du tissu m g, appliqué à son centre de gravité à une distance a le long de la manche, la tire vers le bas ; l'air arrêté à l'intérieur monte la pression à q et le tube gonflé résiste à la flexion jusqu'à pi q r au cube ; le vent rencontre le tube incliné et le pousse de travers, vers le haut et l'aval, avec q C_n S sinus carré de thêta",
+  "fx-sk-frame": "armature rigide (3/8)",
+  "fx-sk-st": "schéma"
 }

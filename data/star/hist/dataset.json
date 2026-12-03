@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "id": "star-hist",
+  "title": "Four historical star catalogues (Ptolemy AD 137, Ulugh Beg 1437, Tycho Brahe 1601, Hevelius 1661) against Hipparcos: the longitudes drift with precession, the shapes stay, Arcturus and Sirius move",
+  "tab": "star",
+  "build": "fog:star-hist",
+  "kind": "archive",
+  "evidence": "measure",
+  "radius_enters_via": [],
+  "verdict_rule": "Catalogues of different centuries whose longitudes agree (no precession), or whose star-to-star angles differ by more than their scatter (constellations reshaped); or Arcturus, Sirius and Procyon staying where Ptolemy put them.",
+  "license": "other",
+  "license_note": "The machine-readable catalogues of F. Verbunt and R. H. van Gent (Astron. Astrophys., CDS/VizieR) and the Hipparcos catalogue (ESA 1997, VizieR I/239), free for scientific use with citation.",
+  "sources": [
+    {
+      "cite": "F. Verbunt and R. H. van Gent, The star catalogues of Ptolemaios and Ulugh Beg. Machine-readable versions and comparison with the modern Hipparcos Catalogue, Astron. Astrophys. 544 (2012) A31; VizieR J/A+A/544/A31",
+      "url": "https://doi.org/10.1051/0004-6361/201219596"
+    },
+    {
+      "cite": "F. Verbunt and R. H. van Gent, Three editions of the star catalogue of Tycho Brahe, Astron. Astrophys. 516 (2010) A28; VizieR J/A+A/516/A28",
+      "url": "https://doi.org/10.1051/0004-6361/201014002"
+    },
+    {
+      "cite": "F. Verbunt and R. H. van Gent, The star catalogue of Hevelius, Astron. Astrophys. 516 (2010) A29; VizieR J/A+A/516/A29",
+      "url": "https://doi.org/10.1051/0004-6361/201014003"
+    },
+    {
+      "cite": "ESA, The Hipparcos and Tycho Catalogues, ESA SP-1200 (1997); VizieR I/239, table hip_main",
+      "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239"
+    }
+  ],
+  "collected": "2026-12-03",
+  "units": {
+    "Elon, Elat": "deg:arcmin, ecliptic longitude and latitude in the catalogue's own equinox, as Verbunt and van Gent transcribed them",
+    "RAICRS, DEICRS": "deg, ICRS, epoch J1991.25 (Hipparcos)",
+    "pmRA, pmDE": "mas/yr (pmRA includes cos dec)",
+    "dl": "deg, Hipparcos longitude (J2000 ecliptic, star moved to the catalogue's epoch by its proper motion) minus the catalogue's"
+  },
+  "inputs": [
+    {
+      "path": "raw/ptolemy.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/544/A31/ptolema&-out=P,cst,N,Elon,Elat,VP,HIP,I&-out.max=3000&-sort=P",
+      "how": "api",
+      "origin": "Ptolemy's catalogue (Almagest VII-VIII) as transcribed by Verbunt and van Gent (2012), with their Hipparcos identifications; VizieR J/A+A/544/A31, table ptolema. Harvard mirror of VizieR, the request in the URL; the file's header carries the request and its date.",
+      "verify_skip": "^#"
+    },
+    {
+      "path": "raw/ulughbeg.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/544/A31/ulughbeg&-out=U,n_U,P,cst,N,Elon,Elat,VU,HIP,I&-out.max=3000&-sort=U",
+      "how": "api",
+      "origin": "Ulugh Beg's catalogue (Samarkand) as transcribed by Verbunt and van Gent (2012); n_U = c marks the positions he took from Ptolemy through al-Sufi; VizieR J/A+A/544/A31, table ulughbeg. Harvard mirror of VizieR, the request in the URL; the file's header carries the request and its date.",
+      "verify_skip": "^#"
+    },
+    {
+      "path": "raw/tycho.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/516/A28/Tycho-Brahe&-out=M,K,cst,N,Elon,Elat,VB,HIP,I&-out.max=3000&-sort=M",
+      "how": "api",
+      "origin": "Tycho Brahe's catalogue, Kepler's 1627 edition emended from the manuscript, as transcribed by Verbunt and van Gent (2010); VizieR J/A+A/516/A28. Harvard mirror of VizieR, the request in the URL; the file's header carries the request and its date.",
+      "verify_skip": "^#"
+    },
+    {
+      "path": "raw/hevelius.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J/A+A/516/A29/hevelius&-out=H,cst,N,Elon,Elat,VH,HIP,I&-out.max=3000&-sort=H",
+      "how": "api",
+      "origin": "Hevelius's catalogue (Prodromus astronomiae, 1690) as transcribed by Verbunt and van Gent (2010); VizieR J/A+A/516/A29. Harvard mirror of VizieR, the request in the URL; the file's header carries the request and its date.",
+      "verify_skip": "^#"
+    },
+    {
+      "path": "raw/hip.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I/239/hip_main&-out=HIP,Vmag,RAICRS,DEICRS,pmRA,pmDE&Vmag=%3C6.5&-out.max=20000&-sort=HIP",
+      "how": "api",
+      "origin": "Hipparcos main catalogue, every star brighter than V = 6.5 (all the stars identified in the four catalogues are). Harvard mirror of VizieR, the request in the URL; the file's header carries the request and its date.",
+      "verify_skip": "^#"
+    }
+  ],
+  "outputs": [
+    "src/data/presets/star-hist.js"
+  ],
+  "notes": "The identifications (which modern star each old entry is) are Verbunt and van Gent's, only those they call secure (flag I = 1) are used, and Ulugh Beg's entries copied from Ptolemy (n_U = c) are left out. Longitudes are compared without any precession model: the Hipparcos star is moved to the catalogue's date by its own proper motion only, turned to ecliptic coordinates of J2000, and the old longitude is subtracted; the median over all stars of a catalogue divided by its age gives the rate. The proper-motion test (Halley 1718) does use a precession model (IAU 2006, Capitaine et al. 2003) to bring each star to the ecliptic of the catalogue's date with and without its proper motion. Method and references: go doc -all ./internal/build/starhist.",
+  "public_raw": "no",
+  "public_raw_why": "CDS/VizieR distributes it free for scientific use with citation; its terms do not say that a copy may be republished, so only the hash and the request are given.",
+  "code": [
+    "tools/internal/build/starhist",
+    "src/tabs/star/histfig.js"
+  ],
+  "sections": [
+    "star/sky-h2d"
+  ]
+}

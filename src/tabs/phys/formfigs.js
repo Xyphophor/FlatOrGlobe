@@ -3,6 +3,7 @@
 import { FIG, polar } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { MECH_FIGS } from "./mechfigs.js";
+import { figSock } from "./windsock.js";
 
 const C = FIG.C;
 const foot = (f, s) => f.note(8, f.h - 6, s, { size: 9.5 });
@@ -320,5 +321,6 @@ export const FORMULA_FIGS = {
   physFxOmega: figOmega, physFxCentri: figCentri, physFxSidereal: figSidereal, physFxEnergy: figEnergy, physFxMom: figMom, physFxKep2: figKep2, physFxKep3: figKep3,
   physFxWave: figWave, physFxSnell: figSnell, physFxDoppler: figDoppler, physFxMetre: figMetre, physFxGvar: figGvar,
   ...MECH_FIGS,   // la mécanique (2026-10-27), mechfigs.js
+  physFxSock: figSock,   // la manche à air (2026-12-03), windsock.js
 };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "phys"); }

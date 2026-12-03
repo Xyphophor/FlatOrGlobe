@@ -1,0 +1,6 @@
+# The Maine Surveyor (YouTube, "Earth's Radius Follow-Up 2", https://www.youtube.com/watch?v=pH2DrgstQ0U), readings and field
+# notes as published by MCToon, "Horizon dip measured 1" (https://mctoon.net/horizon-dip-measured-1/, July 2019): a theodolite at
+# Williams Reset, 20 measurements, 10 on each face. Typed by the assistant (Claude) under Xyphophor's review. eye_m = the
+# instrument's elevation as given ("Elevation: 21.986 meters"; datum not stated); dip and its standard deviation as given.
+observer,place,lat,lon,eye_m,dip,dip_sd_arcsec,n
+The Maine Surveyor,Williams Reset (Maine),43 37 26.52402,-70 12 37.43712,21.986,0 7 39,3,20

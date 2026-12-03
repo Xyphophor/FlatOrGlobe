@@ -28,7 +28,7 @@ export const EVIDENCE = {
   cnav: { c974926c: { cls: P }, "405078b5": { cls: P } },
   ct: { "ct-h2b": { cls: P }, "ct-h2g": c("ct", "stars"), "ct-h2h": c("ct", "crest") },
   curv: { "curv-h2z": c("curv", "map"), "curv-h2a": { cls: P }, "curv-h2b": { cls: P }, "curv-h2d": { cls: P } },
-  dip: { e711563d: { cls: P }, bfb8cbb7: { cls: P }, "84acea2b": { cls: M }, "dip-own-h2": c("dip", "own"), "dp-h1": { cls: P }, "ml-h1": c("dip", "mlo") },
+  dip: { "dip-sx-h2": { cls: M }, e711563d: { cls: P }, bfb8cbb7: { cls: P }, "84acea2b": { cls: M }, "dip-own-h2": c("dip", "own"), "dp-h1": { cls: P }, "ml-h1": c("dip", "mlo") },
   dist: { "dist-h2a": { cls: P }, "dist-h2b": { cls: P }, "dist-h2c": { cls: P }, "115dab3c": { cls: P } },
   ecl: { "ecl-h23": { cls: P }, "ecl-h2sel": { cls: P }, "ecl-h26": { cls: P } },
   elev: { "3e969c47": { cls: P }, "x:2c10dc42": { cls: P }, bb6b4bd0: { cls: P }, "2f1430f7": { cls: P } },

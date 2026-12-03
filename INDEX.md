@@ -71,6 +71,8 @@ The horizon drops as you rise — by a measured amount — Dip of the horizon ·
   - [`data/dip/atmos/`](data/dip/atmos/) · `fog build dip-atmos` · Go `tools/internal/build/dipatmos` · → `src/data/presets/dip-atmos.js` · sections `dip/dip-own-h2`, `ref/rf-hair`
 - dataset **`dip-mlo`** (check): Mauna Loa Observatory: last direct sunlight of every evening of 2016 (NOAA GML) and the horizon towards the setting Sun (Copernicus DEM)
   - [`data/dip/mlo/`](data/dip/mlo/) · `fog build dip-mlo` · Go `tools/internal/build/mlo` · → `src/data/presets/dip-mlo.js`, `src/data/presets/dip-mlo-profile.js` · sections `dip/ml-h1`
+- dataset **`dip-sextant`** (measure): The dip of the sea horizon measured directly: Huddart's sextant at sea (Phil. Trans. 1797) and a surveyor's theodolite in Maine (2019)
+  - [`data/dip/sextant/`](data/dip/sextant/) · `fog build dip-sextant` · Go `tools/internal/build/dipsextant` · → `src/data/presets/dip-sextant.js` · sections `dip/dip-sx-h2`, `dip/dip-all-h2`
 
 ### Horizon curve (`curv`)
 
@@ -215,6 +217,8 @@ Two people watch the same sky turn opposite ways. — Star trails · the one thi
 - text [`public/ai/star.md`](public/ai/star.md) · code [`src/tabs/star/`](src/tabs/star/) · prose `src/data/prose/star.js` · sources `src/data/sources/star.js` · cards `src/data/cards/star.js` · texts `src/i18n/en/star.json`
 - dataset **`star-hip`** (measure): Hipparcos main catalogue: the 960 stars brighter than V = 4.55 that have a position and six fast-moving stars, positions (ICRS, epoch J1991.25) and proper motions
   - [`data/star/hip/`](data/star/hip/) · `fog build star-hip` · Go `tools/internal/build/starhip` · → `src/data/presets/star-hip.js` · sections `star/sky-h2a`, `star/sky-h2b`, `star/sky-h2c`
+- dataset **`star-hist`** (measure): Four historical star catalogues (Ptolemy AD 137, Ulugh Beg 1437, Tycho Brahe 1601, Hevelius 1661) against Hipparcos: the longitudes drift with precession, the shapes sta…
+  - [`data/star/hist/`](data/star/hist/) · `fog build star-hist` · Go `tools/internal/build/starhist` · → `src/data/presets/star-hist.js` · sections `star/sky-h2d`
 
 ### Foucault (`fou`)
 
@@ -279,6 +283,8 @@ They swapped the theodolite for a clock. That part works. — Celestial theodoli
 The air above us: why it stays, how it bends radio waves, why satellites do not melt — Atmosphere · pressure, eruptions, radio waves, heat
 
 - text [`public/ai/atmo.md`](public/ai/atmo.md) · code [`src/tabs/atmo/`](src/tabs/atmo/) · prose `src/data/prose/atmo.js` · sources `src/data/sources/atmo.js` · cards `src/data/cards/atmo.js` · texts `src/i18n/en/atmo.json`
+- dataset **`atmo-press`** (measure): Pressure against height, measured: the station barometers and the soundings of every IGRA 2 station in 2026, Périer's barometer on the Puy de Dôme (1648) and the summit…
+  - [`data/atmo/press/`](data/atmo/press/) · `fog build atmo-press` · Go `tools/internal/build/atmopress` · → `src/data/presets/atmo-press.js` · sections `atmo/atmo-h2press`
 - dataset **`atmo-tonga-laps`** (measure): Hunga Tonga 2022 pressure wave: every passage over seven days at the 102 US ASOS barometers of seis-tonga (IEM one-minute pressure)
   - [`data/atmo/tonga-laps/`](data/atmo/tonga-laps/) · `fog build atmo-tonga-laps` · Go `tools/internal/build/tongalaps` · → `src/data/presets/atmo-tonga-laps.js` · sections `atmo/lp-h1`
 - dataset **`atmo-tsar`** (measure): Pressure wave of the 30 October 1961 Novaya Zemlya explosion: three passages at eight Japanese microbarographs and Showa Base (Murayama 1962, Table 1)

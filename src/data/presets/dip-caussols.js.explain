@@ -13,6 +13,7 @@ Inputs:
 - src/data/dem/caussols-view.json
 Licence: CC-BY-4.0 (the site's content licence, LICENSE)
 Used by:
+- src/tabs/dip/dipall.js
 - src/tabs/dip/own.js
 - src/tabs/ref/caussols-air.js
 

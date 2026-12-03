@@ -214,5 +214,19 @@
   "open-alt": "Mouvement des étoiles en un lieu, globe et disque plat",
   "sky-trails-alt": "Traînées d'étoiles depuis un lieu, globe et disque plat",
   "sky-trails-expo": "pose {h} h {m} min sur {H} h",
-  "sky-trails-nts": "pas à l'échelle — caméra gnomonique, même objectif dans les deux panneaux"
+  "sky-trails-nts": "pas à l'échelle — caméra gnomonique, même objectif dans les deux panneaux",
+  "hs-rt-alt": "Pour chacun de quatre catalogues historiques, de combien les longitudes des étoiles sont en retard sur celles d'aujourd'hui, en fonction de la date du catalogue : Ptolémée (137) environ 27 degrés, Ulugh Beg (1437) 7,7, Tycho Brahe (1601) 5,6, Hevelius (1661) 4,7 ; les points tombent sur la courbe de la précession adoptée par l'UAI, celui de Ptolémée un degré au-dessus",
+  "hs-rt-iau": "trait : précession UAI 2006, 50,3″ par an",
+  "hs-rt-off": "(′) : écart à la courbe de l'UAI",
+  "hs-rt-y": "longitude d'aujourd'hui moins celle du catalogue",
+  "hs-rt-x": "date du catalogue",
+  "hs-rt-st": "moyennes de 790 à 1 300 étoiles",
+  "hs-sh-alt": "Orion, la Grande Ourse, Cassiopée et le Lion tracés d'après les coordonnées imprimées par Ptolémée, Ulugh Beg, Tycho Brahe et Hevelius et d'après Hipparcos pour l'an 2000. Dans chaque panneau, les cinq figures ont la même forme et ne diffèrent que par un glissement en longitude, d'autant plus grand que le catalogue est ancien",
+  "hs-sh-uma": "Grande Ourse",
+  "hs-sh-leo": "Lion",
+  "hs-sh-st": "coordonnées écliptiques telles qu'imprimées ; est à gauche",
+  "hs-pm-alt": "Pour Arcturus, Sirius, Procyon et Aldébaran, de combien chaque ancien catalogue place l'étoile au nord de sa place actuelle, une fois la précession retirée, en fonction de l'âge du catalogue ; la droite est le déplacement que prédit le mouvement propre mesuré par Hipparcos. Arcturus s'est déplacée de plus d'un degré depuis Ptolémée, Sirius des deux tiers d'un degré, Aldébaran à peine",
+  "hs-pm-1": "de combien l'ancien catalogue place l'étoile au nord (′), en fonction des années avant 2000",
+  "hs-pm-2": "droite : ce que prédit le mouvement propre d'Hipparcos",
+  "hs-pm-st": "barres : la dispersion propre de chaque catalogue"
 }

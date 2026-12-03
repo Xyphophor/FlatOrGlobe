@@ -205,6 +205,71 @@ export const PROSE = [
  },
  {
   "t": "h2",
+  "k": "sky-h2d",
+  "html": "Four catalogues over eighteen centuries: the sky measured again"
+ },
+ {
+  "t": "notes",
+  "k": "sky-hp1",
+  "html": "<b>The motions above can be read off old books.</b> Four star catalogues survive from before the telescope or from its first decades, each giving every star's ecliptic longitude and latitude as its author measured them: Ptolemy's <i>Almagest</i>, dated to AD 137; Ulugh Beg's, from his observatory in Samarkand, 1437; Tycho Brahe's, for 1601; and Hevelius's, for 1661. F. Verbunt and R. H. van Gent have typed all four in and matched each entry to a modern star<sup class=\"ref\"><a href=\"#s-star-n12\">[12]</a></sup><sup class=\"ref\"><a href=\"#s-star-n13\">[13]</a></sup><sup class=\"ref\"><a href=\"#s-star-n14\">[14]</a></sup>. This section takes the <span class=\"cv\" data-v=\"hN\">…</span> entries they call secure and compares them with Hipparcos<sup class=\"ref\"><a href=\"#s-star-n7\">[7]</a></sup>, with no model of precession: each Hipparcos star is moved back to the catalogue's date by its own measured proper motion, turned into ecliptic coordinates of J2000, and the old longitude is subtracted. Entries more than three robust standard deviations from the median are set aside, by the rule used across the site."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "sky-fx-hrate",
+  "fig": "starFigHistRate",
+  "lines": [
+   {
+    "tex": "\\g{p = \\frac{\\overline{\\lambda_{\\text{Hip}} - \\lambda_{\\text{cat}}}}{2000 - t_{\\text{cat}}}}",
+    "fallback": "p = mean(λ_Hip − λ_cat) / (2000 − t_cat)"
+   }
+  ],
+  "gloss": "λ<sub>Hip</sub> is a star's ecliptic longitude from Hipparcos for 2000, λ<sub>cat</sub> the longitude the old catalogue prints, the bar a mean over all its stars, and t<sub>cat</sub> the catalogue's date. Tycho's stars lie <span class=\"cv\" data-v=\"htycDl\">…</span>° behind today's, Hevelius's <span class=\"cv\" data-v=\"hhevDl\">…</span>°: <span class=\"cv\" data-v=\"htycRate\">…</span> and <span class=\"cv\" data-v=\"hhevRate\">…</span>″ a year. The IAU's precession, built on modern instruments<sup class=\"ref\"><a href=\"#s-star-n8\">[8]</a></sup>, predicts <span class=\"cv\" data-v=\"htycIau\">…</span>° and <span class=\"cv\" data-v=\"hhevIau\">…</span>°: within <span class=\"cv\" data-v=\"hTyOffS\">…</span>′ and <span class=\"cv\" data-v=\"hHeOffS\">…</span>′. Ulugh Beg's <span class=\"cv\" data-v=\"huluDl\">…</span>° give <span class=\"cv\" data-v=\"huluRate\">…</span>″ a year, his whole catalogue lying 12′ off; Ptolemy's <span class=\"cv\" data-v=\"hptoDl\">…</span>° give <span class=\"cv\" data-v=\"hptoRate\">…</span>″, a degree more than the curve."
+ },
+ {
+  "t": "notes",
+  "k": "sky-hp2",
+  "html": "<b>Ptolemy's degree.</b> Ptolemy's longitudes are, as a whole, about 1° smaller than the precession predicts for AD 137 (<span class=\"cv\" data-v=\"hptoOff\">…</span>′ here). This has been known for centuries and is still argued over: Ptolemy took a precession of 1° a century from Hipparchus, too slow by more than a quarter, and one reading is that he carried Hipparchus's older positions forward with it rather than measuring them all again<sup class=\"ref\"><a href=\"#s-star-n12\">[12]</a></sup>. The comparison shows the offset without taking a side: it is a zero point common to the whole catalogue, while the stars' positions relative to one another remain good to about a third of a degree."
+ },
+ {
+  "t": "raw",
+  "tag": "div",
+  "class": "fig",
+  "id": "",
+  "html": "<div class=\"fig\"><div class=\"figsym\" id=\"starFigHistShape\"></div></div>"
+ },
+ {
+  "t": "fcap",
+  "k": "starFigHistShape-cap",
+  "html": "<b>The same constellations, slid along the ecliptic.</b> Orion, the Great Bear's seven bright stars, Cassiopeia and Leo, drawn from the longitudes and latitudes printed by Ptolemy, Ulugh Beg, Tycho Brahe and Hevelius<sup class=\"ref\"><a href=\"#s-star-n12\">[12]</a></sup><sup class=\"ref\"><a href=\"#s-star-n13\">[13]</a></sup><sup class=\"ref\"><a href=\"#s-star-n14\">[14]</a></sup>, and from Hipparcos for 2000<sup class=\"ref\"><a href=\"#s-star-n7\">[7]</a></sup>, with no correction of any kind. The figures keep their shape and only slide, a little over a degree for every 72 years. East is to the left, as on the sky; each panel has its own scale."
+ },
+ {
+  "t": "notes",
+  "k": "sky-hp3",
+  "html": "<b>The shapes stay.</b> For every pair of stars less than 15° apart, the angle between them in the old catalogue can be compared with the same angle in Hipparcos; an angle between two stars does not depend on the grid it is measured in, so precession drops out. The median difference is <span class=\"cv\" data-v=\"hptoSep\">…</span>′ for Ptolemy, <span class=\"cv\" data-v=\"huluSep\">…</span>′ for Ulugh Beg, <span class=\"cv\" data-v=\"htycSep\">…</span>′ for Tycho and <span class=\"cv\" data-v=\"hhevSep\">…</span>′ for Hevelius, the accuracy of their instruments and nothing more, while their longitudes have slid by 5 to 27°. The sky turns as one rigid whole whose axis slowly swings, and its stars hold their places to one another over eighteen centuries. Either model has to give the sky that property; it does not choose between them. <b>What would have told otherwise:</b> catalogues of different centuries agreeing in longitude, or angles between stars that change by more than the catalogues' scatter."
+ },
+ {
+  "t": "formula",
+  "flat": false,
+  "style": "border-left-color:var(--globe)",
+  "k": "sky-fx-hpm",
+  "fig": "starFigHistPM",
+  "lines": [
+   {
+    "tex": "\\g{\\Delta\\beta = \\mu_\\beta\\,(2000 - t_{\\text{cat}})}",
+    "fallback": "Δβ = μ_β (2000 − t_cat)"
+   }
+  ],
+  "gloss": "μ<sub>β</sub> is the part of a star's proper motion across the ecliptic latitudes, from Hipparcos, and Δβ the latitude it has gained or lost since the catalogue's date t<sub>cat</sub>. Here the old position is compared with the Hipparcos star carried back to the catalogue's date and grid by the IAU precession<sup class=\"ref\"><a href=\"#s-star-n8\">[8]</a></sup>, once with its proper motion and once without; each catalogue's own zero point, its median offset over all its stars, is removed. Arcturus, the fastest of the four (<span class=\"cv\" data-v=\"hArcMu\">…</span>″ a year), stands <span class=\"cv\" data-v=\"hArcT\">…</span>′ south of Tycho's place, where its proper motion predicts <span class=\"cv\" data-v=\"hArcTm\">…</span>′, and <span class=\"cv\" data-v=\"hArcH\">…</span>′ south of Hevelius's (predicted <span class=\"cv\" data-v=\"hArcHm\">…</span>′). Sirius: <span class=\"cv\" data-v=\"hSirT\">…</span>′ against <span class=\"cv\" data-v=\"hSirTm\">…</span>′ since Tycho; Procyon: <span class=\"cv\" data-v=\"hProT\">…</span>′ against <span class=\"cv\" data-v=\"hProTm\">…</span>′."
+ },
+ {
+  "t": "notes",
+  "k": "sky-hp4",
+  "html": "<b>Halley's discovery, done again.</b> In 1718 Halley noticed that Aldebaran, Sirius and Arcturus stood more than half a degree south of where Ptolemy had put them, while the other stars agreed, and concluded that these stars move by themselves<sup class=\"ref\"><a href=\"#s-star-n10\">[10]</a></sup>. Against Ptolemy the comparison finds Arcturus <span class=\"cv\" data-v=\"hArcP\">…</span>′ south (its proper motion predicts <span class=\"cv\" data-v=\"hArcPm\">…</span>′), Sirius <span class=\"cv\" data-v=\"hSirP\">…</span>′ (predicted <span class=\"cv\" data-v=\"hSirPm\">…</span>′) and Aldebaran <span class=\"cv\" data-v=\"hAldP\">…</span>′ (predicted <span class=\"cv\" data-v=\"hAldPm\">…</span>′). Ptolemy's latitudes scatter by about <span class=\"cv\" data-v=\"hptoSdb\">…</span>′, so Sirius agrees, Arcturus has moved even further than Ptolemy's figure suggests, and Aldebaran's half degree is mostly Ptolemy's error, not the star's motion: Halley's three stars were the right idea with one wrong example. Tycho and Hevelius, ten times more precise, show the motions cleanly. Procyon, which Ptolemy places within <span class=\"cv\" data-v=\"hProP\">…</span>′ of where the motion predicts <span class=\"cv\" data-v=\"hProPm\">…</span>′, shows that a single old position can mislead either way."
+ },
+ {
+  "t": "h2",
   "html": "Southern stars from the north, northern stars from the south",
   "k": "sky-h2c"
  },

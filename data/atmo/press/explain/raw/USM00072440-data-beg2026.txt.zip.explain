@@ -1,0 +1,51 @@
+# USM00072440-data-beg2026.txt.zip
+
+Dataset: atmo-press — Pressure against height, measured: the station barometers and the soundings
+  of every IGRA 2 station in 2026, Périer's barometer on the Puy de Dôme (1648) and the summit of
+  Everest (1981)
+File: data/atmo/press/raw/USM00072440-data-beg2026.txt.zip
+SHA-256: 5555816292df79c38aa1d16b6213ecb34c8c6efa917fb7d701bf3b5ca371c575 (also in
+  data/atmo/press/inputs.lock; check with: cd data/atmo/press && sha256sum -c inputs.lock)
+In the public repository: no, only this description and the hash: the file may be shared but is kept
+  out of git for its size. Get it from fog fetch atmo-press, then compare its SHA-256 with the one
+  above.
+Obtained: downloaded as published (fog fetch or by hand).
+From: NOAA NCEI, IGRA 2 current-year file of each station (data-y2d), the same files as ref-igra
+  (fog fetch ref-igra).
+Check it yourself: fog verify atmo-press (tools/) downloads it again into a temporary directory and
+  compares it with this hash.
+Collected: 2026-12-03
+Licence: public-domain — IGRA 2 is a NOAA product (public domain); Périer's letter (1648) and the
+  figures quoted from West et al. (1983) are facts read from the publications.
+Sources:
+- I. Durre, X. Yin, R. S. Vose, S. Applequist and J. Arnfield, Enhancing the Data Coverage in the
+  Integrated Global Radiosonde Archive, J. Atmos. Oceanic Technol. 35 (2018) 1753-1770; IGRA version
+  2, NOAA National Centers for Environmental Information
+  <https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/>
+- F. Périer, letter to B. Pascal of 22 September 1648, printed in B. Pascal, Récit de la grande
+  expérience de l'équilibre des liqueurs (Paris, 1648); Œuvres de Blaise Pascal, ed. L.
+  Brunschvicg and P. Boutroux, vol. 2 (Paris, Hachette, 1908)
+  <https://fr.wikisource.org/wiki/%C5%92uvres_de_Blaise_Pascal/Lettre_de_Florin_Perier_%C3%A0_Blaise_Pascal>
+- J. B. West, S. Lahiri, K. H. Maret, R. M. Peters Jr. and C. J. Pizzo, Barometric pressures at
+  extreme altitudes on Mt. Everest: physiological significance, J. Appl. Physiol. 54 (1983)
+  1188-1194 <https://doi.org/10.1152/jappl.1983.54.5.1188>
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): A pressure that stays nearly constant with height and
+  then drops to zero at a definite altitude, where a container's wall would be; or station
+  barometers that do not fall with the stations' levelled elevation.
+Built by: fog build atmo-press
+Generated files:
+- src/data/presets/atmo-press.js
+Code:
+- tools/internal/build/atmopress
+- src/tabs/atmo/pressfig.js
+Shown on the page:
+- #tab-atmo/atmo-h2press
+Notes: Three looks at the same law. The independent one is the first: station barometers (surface
+  level of each sounding, not the sonde) against the stations' levelled elevations, one median per
+  station, ln p fitted on h with the 3-SD rule. The per-km profile of the soundings uses only
+  printed heights, interpolated; inside a sonde, height and pressure are tied by the hypsometric
+  equation (one is computed from the other), which the page says. Method and references: go doc -all
+  ./internal/build/atmopress.
+
+Written by `fog build explain` from data/atmo/press/dataset.json and data/atmo/press/inputs.lock: edit those, not this file.

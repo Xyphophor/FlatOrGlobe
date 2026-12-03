@@ -68,3 +68,4 @@ __pycache__/
 !/data/**/
 !/data/**/*.explain
 /data/surv/zenith/clarke/raw/**
+/data/atmo/press/raw

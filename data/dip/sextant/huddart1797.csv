@@ -1,0 +1,13 @@
+# J. Huddart, "Observations on horizontal refractions which affect the appearance of terrestrial objects, and the dip, or
+# depression of the horizon of the sea", Phil. Trans. R. Soc. 87 (1797) 29-42, the EXAMPLE on pp. 40-41 (archive.org scan
+# bim_eighteenth-century_philosophical-transactio_royal-society-great-bri_1797_87). Typed by the assistant (Claude) from the
+# scan's text layer, under Xyphophor's review; angles as "deg min sec" with their sign. The Sun's nearest limb from each sea
+# horizon at noon; the printed reduction adds the instrument's error and the semidiameter to both, refraction cancels.
+# printed rows (kind = printed) are Huddart's own intermediate results: the build recomputes them and fails on a mismatch.
+row,kind,south,north
+observed distance of the nearest limb,observed,+78 36 30,+101 1 20
+refraction per table,correction,-0 0 11,+0 0 11
+distances corrected for refraction,printed,+78 36 19,+101 1 31
+error of the sextant,correction,+0 1 32,+0 1 32
+sun's semidiameter,correction,+0 15 58,+0 15 58
+sum of the two reduced distances (altitude reduced),printed_sum,+180 12 50,

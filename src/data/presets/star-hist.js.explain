@@ -1,0 +1,53 @@
+# star-hist.js
+
+File: src/data/presets/star-hist.js (generated: never edited by hand)
+
+From the dataset: star-hist — Four historical star catalogues (Ptolemy AD 137, Ulugh Beg 1437,
+  Tycho Brahe 1601, Hevelius 1661) against Hipparcos: the longitudes drift with precession, the
+  shapes stay, Arcturus and Sirius move (data/star/hist/, every input with its own .explain)
+Inputs:
+- data/star/hist/raw/ptolemy.tsv — api, not in the public repository (hash and source in its
+  .explain)
+- data/star/hist/raw/ulughbeg.tsv — api, not in the public repository (hash and source in its
+  .explain)
+- data/star/hist/raw/tycho.tsv — api, not in the public repository (hash and source in its
+  .explain)
+- data/star/hist/raw/hevelius.tsv — api, not in the public repository (hash and source in its
+  .explain)
+- data/star/hist/raw/hip.tsv — api, not in the public repository (hash and source in its .explain)
+Collected: 2026-12-03
+Licence: other — The machine-readable catalogues of F. Verbunt and R. H. van Gent (Astron.
+  Astrophys., CDS/VizieR) and the Hipparcos catalogue (ESA 1997, VizieR I/239), free for scientific
+  use with citation.
+Sources:
+- F. Verbunt and R. H. van Gent, The star catalogues of Ptolemaios and Ulugh Beg. Machine-readable
+  versions and comparison with the modern Hipparcos Catalogue, Astron. Astrophys. 544 (2012) A31;
+  VizieR J/A+A/544/A31 <https://doi.org/10.1051/0004-6361/201219596>
+- F. Verbunt and R. H. van Gent, Three editions of the star catalogue of Tycho Brahe, Astron.
+  Astrophys. 516 (2010) A28; VizieR J/A+A/516/A28 <https://doi.org/10.1051/0004-6361/201014002>
+- F. Verbunt and R. H. van Gent, The star catalogue of Hevelius, Astron. Astrophys. 516 (2010) A29;
+  VizieR J/A+A/516/A29 <https://doi.org/10.1051/0004-6361/201014003>
+- ESA, The Hipparcos and Tycho Catalogues, ESA SP-1200 (1997); VizieR I/239, table hip_main
+  <https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239>
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): Catalogues of different centuries whose longitudes
+  agree (no precession), or whose star-to-star angles differ by more than their scatter
+  (constellations reshaped); or Arcturus, Sirius and Procyon staying where Ptolemy put them.
+Built by: fog build star-hist
+Generated files:
+- src/data/presets/star-hist.js
+Code:
+- tools/internal/build/starhist
+- src/tabs/star/histfig.js
+Shown on the page:
+- #tab-star/sky-h2d
+Notes: The identifications (which modern star each old entry is) are Verbunt and van Gent's, only
+  those they call secure (flag I = 1) are used, and Ulugh Beg's entries copied from Ptolemy (n_U =
+  c) are left out. Longitudes are compared without any precession model: the Hipparcos star is moved
+  to the catalogue's date by its own proper motion only, turned to ecliptic coordinates of J2000,
+  and the old longitude is subtracted; the median over all stars of a catalogue divided by its age
+  gives the rate. The proper-motion test (Halley 1718) does use a precession model (IAU 2006,
+  Capitaine et al. 2003) to bring each star to the ecliptic of the catalogue's date with and without
+  its proper motion. Method and references: go doc -all ./internal/build/starhist.
+
+Written by `fog build explain` from data/star/hist/dataset.json and the lock files: edit those, not this file.

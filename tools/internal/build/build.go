@@ -12,12 +12,14 @@ import (
 	"path/filepath"
 	"strings"
 
+	"flatorglobe/tools/internal/build/atmopress"
 	"flatorglobe/tools/internal/build/aviaflights"
 	"flatorglobe/tools/internal/build/aviagravd"
 	"flatorglobe/tools/internal/build/aviamesh"
 	"flatorglobe/tools/internal/build/casep2p"
 	"flatorglobe/tools/internal/build/daylen"
 	"flatorglobe/tools/internal/build/dipatmos"
+	"flatorglobe/tools/internal/build/dipsextant"
 	"flatorglobe/tools/internal/build/ecl"
 	"flatorglobe/tools/internal/build/eclcrater"
 	"flatorglobe/tools/internal/build/flightdip"
@@ -48,6 +50,7 @@ import (
 	"flatorglobe/tools/internal/build/seisshadow"
 	"flatorglobe/tools/internal/build/seiswaves"
 	"flatorglobe/tools/internal/build/starhip"
+	"flatorglobe/tools/internal/build/starhist"
 	"flatorglobe/tools/internal/build/survexcess"
 	"flatorglobe/tools/internal/build/survzenith"
 	"flatorglobe/tools/internal/build/tonga"
@@ -770,6 +773,54 @@ func init() {
 			r, err := romer.Compute(root)
 			if err != nil {
 				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "atmo-press",
+		Dataset: "atmo-press",
+		Desc:    "atmo: pressure against height measured (IGRA 2 station barometers and soundings, 2026; Périer 1648; Everest 1981)",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := atmopress.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "star-hist",
+		Dataset: "star-hist",
+		Desc:    "star: Ptolemy, Ulugh Beg, Tycho Brahe and Hevelius against Hipparcos: precession measured, shapes kept, Halley's proper motions",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := starhist.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "dip-sextant",
+		Dataset: "dip-sextant",
+		Desc:    "dip: the dip measured directly, Huddart's sextant (Phil. Trans. 1797, printed arithmetic checked) and a surveyor's theodolite (2019)",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := dipsextant.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			if len(r.Bad) > 0 {
+				return nil, "", fmt.Errorf("transcription check failed:\n  %s", strings.Join(r.Bad, "\n  "))
 			}
 			return []preset.File{r.File()}, r.Summary(), nil
 		},
