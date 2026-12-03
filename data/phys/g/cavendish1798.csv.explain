@@ -1,0 +1,58 @@
+# cavendish1798.csv
+
+Dataset: phys-g — The constant of gravitation measured: Cavendish's 29 results of 1798 recomputed,
+  and the laboratory measurements since, to CODATA 2022
+File: data/phys/g/cavendish1798.csv
+SHA-256: f20e65dd1db403ab9eff29bdc96d0694e6f3727b49f85809ee931f3abe6fe960 (also in
+  data/phys/g/inputs.lock; check with: cd data/phys/g && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: typed by hand (or OCR checked by hand) from a printed or scanned source.
+From: Typed by the assistant (Claude) from the page image of p. 520 in the archive.org scan
+  philtrans07861996 (the text layer is unusable there), under Xyphophor's review.
+Check it yourself: fog verify phys-g (tools/) downloads it again into a temporary directory and
+  compares it with this hash.
+Checks: The build recomputes all 29 printed densities with Cavendish's formula D = N²/(10844 B)
+  from the transcribed motions and times, and fails if one differs by more than 0.0105; the largest
+  difference is 0.006 (his rounding).
+What could still be wrong: Where the table has "-" for the time, the time used is our reading of the
+  table's braces (time_used), confirmed by the recomputed densities. The 0.9779 and 1.0199
+  allowances are Cavendish's own estimates, not remeasured.
+Collected: 2026-12-03
+Licence: other — Cavendish (1798), Mackenzie (1900) and Heyl (1930, 1942, U.S. Government work)
+  are in the public domain; CODATA's values are quoted as facts with credit.
+Sources:
+- H. Cavendish, Experiments to determine the Density of the Earth, Phil. Trans. R. Soc. 88 (1798)
+  469-526, method pp. 509-519, table of results p. 520
+  <https://archive.org/details/philtrans07861996>
+- A. S. Mackenzie, The Laws of Gravitation: memoirs by Newton, Bouguer and Cavendish, together with
+  abstracts of other important memoirs (New York, 1900), pp. 115-140
+  <https://archive.org/details/lawsofgravitatio00mackrich>
+- P. R. Heyl, A redetermination of the constant of gravitation, Bur. Stand. J. Res. 5 (1930)
+  1243-1290 <https://nvlpubs.nist.gov/nistpubs/jres/5/jresv5n6p1243_A2b.pdf>
+- P. R. Heyl and P. Chrzanowski, A new determination of the constant of gravitation, J. Res. NBS 29
+  (1942) 1-31 <https://nvlpubs.nist.gov/nistpubs/jres/29/jresv29n1p1_A1b.pdf>
+- P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, CODATA recommended values of the
+  fundamental physical constants: 2022, Rev. Mod. Phys. 97 (2025) 025002, Table XXX
+  <https://arxiv.org/abs/2409.03787>
+Evidence class (rule 10): check
+Where the Earth's radius enters:
+- PHYS_G.list[].G where q = "density": a 19th-century mean density of the Earth becomes G through
+  GM⊕ (IERS) and the volume of the GRS80 ellipsoid; Cavendish's own G (cav.rows[].G) and every
+  published G do not use the Earth
+What would vindicate the flat model (rule 5): Lead weights that do not move a torsion balance (G =
+  0, no attraction between ordinary bodies), or laboratory values of G that wander without limit
+  instead of agreeing to a fraction of a percent.
+Built by: fog build phys-g
+Generated files:
+- src/data/presets/phys-g.js
+Code:
+- tools/internal/build/physg
+- src/tabs/phys/gconst.js
+Shown on the page:
+- #tab-phys/phys-h2G
+Notes: Cavendish's G is computed from his apparatus alone (force from the swing time, attraction
+  from the weights' mass and distance): no Earth, no g. The page shows the spread of all values at
+  several scales (src/tabs/phys/gconst.js). Method and references: go doc -all
+  ./internal/build/physg.
+
+Written by `fog build explain` from data/phys/g/dataset.json and data/phys/g/inputs.lock: edit those, not this file.

@@ -28,6 +28,9 @@ const (
 	Venus = 2   // Venus barycentre (Venus has no moon: its centre, to the millimetre)
 	EMB   = 3   // Earth-Moon barycentre
 	Jup   = 5   // Jupiter system barycentre (sun-romer: the shape of the orbits, a check variant)
+	Sat   = 6   // Saturn system barycentre (phys-neptune: a perturber of Uranus)
+	Ura   = 7   // Uranus system barycentre (phys-neptune)
+	Nep   = 8   // Neptune system barycentre (phys-neptune)
 	Sun   = 10  // Sun
 	Moon  = 301 // Moon
 	Earth = 399 // Earth
@@ -174,12 +177,12 @@ func cheb(c []float64, x float64) float64 {
 	return x*b1 - b2 + c[0]
 }
 
-// Bary is the position (km, ICRF) of the Sun, Venus, Jupiter's barycentre, the Earth-Moon barycentre, the Earth or the Moon relative to the solar-system barycentre at t
+// Bary is the position (km, ICRF) of the Sun, Venus, the barycentres of Jupiter, Saturn, Uranus and Neptune, the Earth-Moon barycentre, the Earth or the Moon relative to the solar-system barycentre at t
 // (TDB seconds past J2000), chaining the DE segments (Earth and Moon through the Earth-Moon barycentre).
 func (s *File) Bary(body int, t float64) ([3]float64, error) {
 	add := func(a, b [3]float64) [3]float64 { return [3]float64{a[0] + b[0], a[1] + b[1], a[2] + b[2]} }
 	switch body {
-	case Sun, Venus, Jup, EMB:
+	case Sun, Venus, Jup, Sat, Ura, Nep, EMB:
 		return s.pos(body, SSB, t)
 	case Earth, Moon:
 		emb, err := s.pos(EMB, SSB, t)

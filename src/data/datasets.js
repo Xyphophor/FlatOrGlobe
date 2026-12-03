@@ -25,6 +25,8 @@
 // input data/orb/pulsar/dataset.json sha256:5ff9d47f95664679aaf60030305a47eb0749c8e9427cedf66b386c76a2862858
 // input data/orb/radar/dataset.json sha256:d198e9af90e13a2ef353e9e669de41d534ec5b892a19a363b698037beb9b1a4f
 // input data/orb/transits/dataset.json sha256:76a60ae9c77ecdffd2f3b316e000ef442091459a4a75bb41cdbacb1322ad6cc2
+// input data/phys/g/dataset.json sha256:3b549a95b630aa910621a3c325cdeca40b8dc1ecc0c23ba475af91ac182a3652
+// input data/phys/neptune/dataset.json sha256:09d22192ac71eee6a0b4a5a8c1fdcc13cd9e1c74157299efa42947a2454af29c
 // input data/ref/bordighera/dataset.json sha256:784b1d85370ae1546583c3d6a5a1bcbe01a1c6e4db738dc80592f7dfe006f040
 // input data/ref/igra/dataset.json sha256:fef0cbcd2863ed54f9fb64866a3d5ccbb979822db7c7b9074d2569dbf4dab11d
 // input data/sat/dataset.json sha256:408462bc626662e16a2cdc33912147497b2ff975d2aba0f8283bbef3221f5bb0
@@ -67,6 +69,8 @@ export const DATASETS = [
  ["orb-pulsar","orb","archive","check","Millisecond pulsars: timing positions of the EPTA second data release against VLBI positions of the MSPSRπ catalogue (our transcription), giving the astronomical unit"],
  ["orb-radar","orb","transcription","check","Radar echoes from Venus, Millstone, spring 1961 (Pettengill et al. 1962, Tables I-III, our transcription), reduced again with JPL DE440 into the astronomical unit"],
  ["orb-transit","orb","transcription","check","Transits of Venus, 1761, 1769 and 2012: every contact timing in Newcomb's tabular summary (1891) and the adopted positions of the stations, our transcription, and the contact III timings of the venus2012.de project, reduced into the astronomical unit with DE440"],
+ ["phys-g","phys","transcription","check","The constant of gravitation measured: Cavendish's 29 results of 1798 recomputed, and the laboratory measurements since, to CODATA 2022"],
+ ["phys-neptune","phys","transcription","check","Neptune found by the law of gravitation: Le Verrier's prediction and Galle's first three nights (Astronomische Nachrichten 25, 1846) against JPL DE440, and Uranus's wandering without Neptune"],
  ["ref-bordighera","ref","archive","check","The air of the Bordighera photograph of the hh tab (28 March 2026, 17:34 CET) and the rays traced through it over the globe and a plane"],
  ["ref-igra","ref","archive","check","Every 2026 radiosonde sounding of IGRA 2 (NOAA NCEI, ~800 stations, twice daily): the refraction coefficient k of the measured air, day and night"],
  ["sat-doppler","sat","archive","measure","Carrier-phase Doppler of 79 GPS, Galileo and GLONASS satellites at 34 IGS stations on 2025-04-10: orbits, station positions, GM and Ω fitted to the Doppler alone"],

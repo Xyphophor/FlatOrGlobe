@@ -5,8 +5,10 @@
 import { physValues } from "../../tabs/phys/logic.js";
 import { mechValues } from "../../tabs/phys/mechanics.js";
 import { sockValues } from "../../tabs/phys/windsock.js";
+import { gValues } from "../../tabs/phys/gconst.js";
+import { nepValues } from "../../tabs/phys/neptune.js";
 
-const V = (lang) => { const v = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang) }; return (k) => String(v[k] ?? k); };
+const V = (lang) => { const v = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang), ...gValues(lang), ...nepValues(lang) }; return (k) => String(v[k] ?? k); };
 
 export const SOURCES = {
   si: "BIPM, The International System of Units (SI), 9th edition (2019): the seven defining constants.",
@@ -35,6 +37,15 @@ export const SOURCES = {
   faa: "FAA, AC 150/5345-27F, Specification for Wind Cone Assemblies (2021): size 1 is 2.5 m long, fully extended at 15 knots, turns in 3 knots.",
   comer: "R. L. Comer, S. Levy, AIAA J. 1 (1963) 1652: an inflated tube buckles at a bending moment π p r³.",
   hoerner: "S. F. Hoerner, Fluid-Dynamic Drag (1965), ch. 3: smooth sphere C_D ≈ 0.47 below Re ≈ 3 × 10⁵.",
+  // la constante G et Neptune (2026-12-03)
+  mackenzie: "A. S. Mackenzie, The Laws of Gravitation (New York, 1900), pp. 115-140: the 19th-century measurements.",
+  heyl: "P. R. Heyl, Bur. Stand. J. Res. 5 (1930) 1243; P. R. Heyl, P. Chrzanowski, J. Res. NBS 29 (1942) 1.",
+  codata22: "P. J. Mohr et al., CODATA 2022, Rev. Mod. Phys. 97 (2025) 025002, Table XXX: the 16 measurements of G, 1982-2018.",
+  iau2009: "B. Luzum et al., Celest. Mech. Dyn. Astron. 110 (2011) 293: GM☉ = 1.327 124 420 99(10) × 10²⁰ m³/s².",
+  encke: "J. F. Encke, Astronomische Nachrichten 25 (1847) No. 580, cols. 49-52: Le Verrier's elements, Galle's observations of 23-25 Sept. 1846.",
+  de440: "R. S. Park et al., Astron. J. 161 (2021) 105: the JPL ephemeris DE440 and its masses.",
+  grosser: "M. Grosser, The Discovery of Neptune (Harvard University Press, 1962).",
+  gauss: "C. F. Gauss, Theoria motus (1809): k² = G M☉ in astronomical units and days.",
 };
 
 export const CARDS = [
@@ -59,4 +70,12 @@ export const CARDS = [
   { id: "magnetic", figs: ["physAnimMag"], fx: ["phys-fx-lorentz", "phys-fx-oersted"], fxFigs: false, values: V, src: ["oersted", "lorentz", "codata", "igrf"] },
   { id: "windsock", figs: ["physAnimSock"], fx: ["phys-fx-sock"], fxFigs: false, values: V, src: ["faa", "comer", "hoerner", "ussa"] },
   { id: "ballistic", figs: ["physAnimBall"], fx: ["phys-fx-ballistic", "phys-fx-drag"], fxFigs: false, values: V, src: ["steel", "galileo2", "ussa", "hoerner"] },
+  // la constante G et Neptune (2026-12-03)
+  { id: "cavendish", figs: ["physAnimCav"], fx: ["phys-fx-cav"], fxFigs: false, values: V, src: ["cavendish", "codata"] },
+  { id: "cav29", figs: ["physFigCav29"], fx: ["phys-fx-cav"], fxFigs: false, values: V, src: ["cavendish", "codata"] },
+  { id: "gzoom", figs: ["physAnimGZoom"], fx: ["phys-fx-gm"], fxFigs: false, values: V, src: ["cavendish", "mackenzie", "heyl", "codata22", "iers", "iau2009"] },
+  { id: "neptune", figs: ["physAnimNep"], fx: ["phys-fx-pert"], fxFigs: false, values: V, src: ["grosser", "encke", "de440", "gauss"] },
+  { id: "pert", figs: ["physFxPert"], fx: ["phys-fx-pert"], fxFigs: false, values: V, src: ["newton", "de440", "gauss"] },
+  { id: "nepres", figs: ["physFigNepRes"], fx: ["phys-fx-pert"], fxFigs: false, values: V, src: ["grosser", "encke", "de440"] },
+  { id: "nepsky", figs: ["physFigNepSky"], values: V, src: ["encke", "de440"] },
 ];

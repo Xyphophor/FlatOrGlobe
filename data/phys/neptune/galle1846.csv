@@ -1,0 +1,15 @@
+# J. G. Galle's first three nights on the planet (Berlin, 1846 September 23-25), as published by J. F. Encke, Astronomische
+# Nachrichten 25 (1847) No. 580, columns 51-52 (NASA ADS scan 1846AN.....25...49E): the planet compared with the star (a) =
+# Piazzi XXI 344 (Galle, with the Berlin refractor), and the "wirkliche Oerter" (true places) Encke derived. Typed by the
+# assistant (Claude) from the scan, under Xyphophor's review.
+#   kind      "star": the comparison star's mean place for 1846 (Encke used the British Catalogue's Piazzi position;
+#             Bessel's zone 119 is printed beside it); "obs": one night
+#   bmt       Berlin mean time of the observation, "h m s" (the astronomical day, starting at noon of the civil date)
+#   ra, dec   for "star": the mean place 1846, "deg min sec"; for "obs": the planet minus the star, "min sec" of arc as
+#             printed (Pl. = a + ...), and the true place Encke prints (ra_true, dec_true, "deg min sec")
+kind,date,bmt,ra,dec,ra_true,dec_true,note
+star,1846,,327 56 56.4,-13 26 9.6,,,Piazzi XXI 344 (British Catalogue 7648); Encke's choice
+star,1846,,327 57 4.4,-13 26 13.6,,,"the same star in Bessel's zone 119, where Bessel notes unsteady air and calls the small stars uncertain"
+obs,1846-09-23,12 0 14.6,0 21 21.5,0 1 36.8,328 19 16.0,-13 24 8.2,"discovery night: Galle found the planet by comparing the sky with Bremiker's Berlin star map, Hora XXI"
+obs,1846-09-24,8 54 40.9,0 20 19.9,0 1 15.3,328 18 14.3,-13 24 29.7,
+obs,1846-09-25,9 41 45.0,0 19 5.5,0 0 49.7,328 16 59.8,-13 24 55.4,

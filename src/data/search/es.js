@@ -47,6 +47,8 @@ export const SEARCH = [
  ["phys","phys-h2energy","Energy, momentum and angular momentum",""],
  ["phys","phys-h2waves","Waves and light",""],
  ["phys","phys-h2const","Constants: defined, measured, and local",""],
+ ["phys","phys-h2G","G, the constant that is hard to measure",""],
+ ["phys","phys-h2nep","Neptune, found with the law of gravitation",""],
  ["elev","","Elevation angles",""],
  ["elev","3e969c47","Diagrama: lo que supone cada método",""],
  ["elev","x:2c10dc42","Resultado 1 — ángulo de elevación del blanco más lejano② Cime de Barbin",""],

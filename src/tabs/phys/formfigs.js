@@ -4,6 +4,8 @@ import { FIG, polar } from "../../core/fig.js";
 import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfigs.js";
 import { MECH_FIGS } from "./mechfigs.js";
 import { figSock } from "./windsock.js";
+import { G_FIGS } from "./gconst.js";
+import { NEP_FIGS } from "./neptune.js";
 
 const C = FIG.C;
 const foot = (f, s) => f.note(8, f.h - 6, s, { size: 9.5 });
@@ -322,5 +324,6 @@ export const FORMULA_FIGS = {
   physFxWave: figWave, physFxSnell: figSnell, physFxDoppler: figDoppler, physFxMetre: figMetre, physFxGvar: figGvar,
   ...MECH_FIGS,   // la mécanique (2026-10-27), mechfigs.js
   physFxSock: figSock,   // la manche à air (2026-12-03), windsock.js
+  ...G_FIGS, ...NEP_FIGS,   // la constante G et Neptune (2026-12-03), gconst.js et neptune.js
 };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "phys"); }

@@ -73,7 +73,9 @@ async function mp4(anim, L, paint, onProgress) {
   const fps = 30;
   if (typeof VideoEncoder === "undefined") return webm(anim, L, paint, onProgress);
   // H.264 d'abord (ce que les réseaux attendent), puis VP9 et AV1 (MP4 valides, moins bien acceptés)
-  const cands = [["avc1.640028", "avc"], ["avc1.4d0028", "avc"], ["avc1.42001f", "avc"], ["vp09.00.10.08", "vp9"], ["av01.0.08M.08", "av1"]];
+  // 2026-12-03 : Baseline au niveau 4.0 (42e028, 420028) avant 3.1 -- OpenH264 (Firefox) ne fait que du Baseline, et le niveau 3.1
+  // (1280 × 720 au plus) refuse le 1080 × 1920 d'une carte : la page tombait sur MediaRecorder et son MP4 fragmenté (0 s sur X)
+  const cands = [["avc1.640028", "avc"], ["avc1.4d0028", "avc"], ["avc1.42e028", "avc"], ["avc1.420028", "avc"], ["avc1.42001f", "avc"], ["vp09.00.10.08", "vp9"], ["av01.0.08M.08", "av1"]];
   let pick = null;
   for (const [codec, mux] of cands) {
     const cfg = { codec, width: L.W, height: L.H, bitrate: 6_000_000, framerate: fps };
@@ -130,7 +132,14 @@ async function webm(anim, L, paint, onProgress) {
   }, onProgress);
   rec.stop(); await done;
   const isMp4 = mime.startsWith("video/mp4");
-  return { blob: new Blob(parts, { type: isMp4 ? "video/mp4" : "video/webm" }), ext: isMp4 ? "mp4" : "webm", codec: isMp4 ? "avc" : "webm" };
+  let blob = new Blob(parts, { type: isMp4 ? "video/mp4" : "video/webm" });
+  // le MP4 de MediaRecorder est fragmenté (table d'échantillons vide : 0 s sur X et les lecteurs stricts) et capturé en temps réel :
+  // on le réécrit à plat, recalé à fps (core/fmp4-remux.js, 2026-12-03) ; en cas d'échec, l'original
+  if (isMp4) {
+    try { const { remuxFragmented } = await import("./fmp4-remux.js"); const r = await remuxFragmented(new Uint8Array(await blob.arrayBuffer()), fps); if (r) blob = new Blob([r.buffer], { type: "video/mp4" }); }
+    catch (e) { console.warn(`[export] MP4 fragmenté laissé tel quel : ${e.message}`); }
+  }
+  return { blob, ext: isMp4 ? "mp4" : "webm", codec: isMp4 ? "avc" : "webm" };
 }
 
 async function gif(anim, L, paint, onProgress) {

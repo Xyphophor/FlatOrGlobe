@@ -1,0 +1,51 @@
+# leverrier1846.csv
+
+Dataset: phys-neptune — Neptune found by the law of gravitation: Le Verrier's prediction and
+  Galle's first three nights (Astronomische Nachrichten 25, 1846) against JPL DE440, and Uranus's
+  wandering without Neptune
+File: data/phys/neptune/leverrier1846.csv
+SHA-256: c966c86fac5b0a495079b88855775f0afe221c5d0b8c9bf25e1b7e0023b9876c (also in
+  data/phys/neptune/inputs.lock; check with: cd data/phys/neptune && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: typed by hand (or OCR checked by hand) from a printed or scanned source.
+From: Typed by the assistant (Claude) from the NASA ADS scans of AN 25 cols. 49-52 and MNRAS 7 p.
+  153, under Xyphophor's review.
+Check it yourself: fog verify phys-neptune (tools/) downloads it again into a temporary directory
+  and compares it with this hash.
+Checks: The build verifies Kepler's third law between his semi-major axis and period (P² = a³ to
+  0.2 %) and recovers his true longitude for 1847 January 1 from his mean longitude, perihelion and
+  eccentricity (to 0.05°).
+What could still be wrong: MNRAS prints the mass as 1/3900; the Nachrichten print 1/9300, Le
+  Verrier's value, used here.
+Collected: 2026-12-03
+Licence: other — Astronomische Nachrichten 25 (1847) and Mon. Not. R. Astron. Soc. 7 (1846) are in
+  the public domain (NASA ADS scans); JPL DE440 and NAIF's gm_de440.tpc are public.
+Sources:
+- J. F. Encke, letter of 26 September 1846, Astronomische Nachrichten 25 (1847) No. 580, cols. 49-52
+  <https://adsabs.harvard.edu/full/1846AN.....25...49E>
+- Account of the discovery of the planet of Le Verrier at Berlin, Mon. Not. R. Astron. Soc. 7 (1846)
+  153 <https://adsabs.harvard.edu/full/1846MNRAS...7..153G>
+- R. S. Park, W. M. Folkner, J. G. Williams and D. H. Boggs, The JPL Planetary and Lunar Ephemerides
+  DE440 and DE441, Astron. J. 161 (2021) 105; NAIF gm_de440.tpc
+  <https://naif.jpl.nasa.gov/pub/naif/generic_kernels/>
+Evidence class (rule 10): check
+Where the Earth's radius enters:
+- PHYS_NEPTUNE.de, galle[].deRa, cases: JPL DE440, whose orbits rest on radar and spacecraft
+  ranging; the Uranus residuals are a reconstruction with DE440, not the 1846 observations
+What would vindicate the flat model (rule 5): No planet near the place Le Verrier computed from
+  Newton's law (Galle's search on 23 September 1846 failing), or Uranus's wandering that no
+  perturbing mass can explain.
+Built by: fog build phys-neptune
+Generated files:
+- src/data/presets/phys-neptune.js
+Code:
+- tools/internal/build/physnep
+- src/tabs/phys/neptune.js
+Shown on the page:
+- #tab-phys/phys-h2nep
+Notes: DE440 is the file of moon-eclcraters (data/moon/eclcraters/raw/de440.bsp, fog fetch
+  moon-eclcraters), not downloaded twice. The Uranus residuals are a reconstruction: DE440's Uranus
+  fitted by an orbit integrated without Neptune. Method and references: go doc -all
+  ./internal/build/physnep.
+
+Written by `fog build explain` from data/phys/neptune/dataset.json and data/phys/neptune/inputs.lock: edit those, not this file.

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "phys-neptune",
+  "title": "Neptune found by the law of gravitation: Le Verrier's prediction and Galle's first three nights (Astronomische Nachrichten 25, 1846) against JPL DE440, and Uranus's wandering without Neptune",
+  "tab": "phys",
+  "build": "fog:phys-neptune",
+  "kind": "transcription",
+  "evidence": "check",
+  "radius_enters_via": [
+    {
+      "field": "PHYS_NEPTUNE.de, galle[].deRa, cases",
+      "how": "JPL DE440, whose orbits rest on radar and spacecraft ranging; the Uranus residuals are a reconstruction with DE440, not the 1846 observations"
+    }
+  ],
+  "verdict_rule": "No planet near the place Le Verrier computed from Newton's law (Galle's search on 23 September 1846 failing), or Uranus's wandering that no perturbing mass can explain.",
+  "license": "other",
+  "license_note": "Astronomische Nachrichten 25 (1847) and Mon. Not. R. Astron. Soc. 7 (1846) are in the public domain (NASA ADS scans); JPL DE440 and NAIF's gm_de440.tpc are public.",
+  "sources": [
+    {
+      "cite": "J. F. Encke, letter of 26 September 1846, Astronomische Nachrichten 25 (1847) No. 580, cols. 49-52",
+      "url": "https://adsabs.harvard.edu/full/1846AN.....25...49E"
+    },
+    {
+      "cite": "Account of the discovery of the planet of Le Verrier at Berlin, Mon. Not. R. Astron. Soc. 7 (1846) 153",
+      "url": "https://adsabs.harvard.edu/full/1846MNRAS...7..153G"
+    },
+    {
+      "cite": "R. S. Park, W. M. Folkner, J. G. Williams and D. H. Boggs, The JPL Planetary and Lunar Ephemerides DE440 and DE441, Astron. J. 161 (2021) 105; NAIF gm_de440.tpc",
+      "url": "https://naif.jpl.nasa.gov/pub/naif/generic_kernels/"
+    }
+  ],
+  "collected": "2026-12-03",
+  "units": {
+    "leverrier1846.csv value": "as printed (AU, degrees as \"d m s\", sidereal years, the mass as a fraction of the Sun's)",
+    "galle1846.csv bmt": "Berlin mean time, astronomical day (from noon)",
+    "galle1846.csv ra, dec": "the star's mean place 1846 (\"d m s\"), the planet's offset from it (\"m s\" of arc)"
+  },
+  "inputs": [
+    {
+      "path": "leverrier1846.csv",
+      "how": "transcription",
+      "origin": "Typed by the assistant (Claude) from the NASA ADS scans of AN 25 cols. 49-52 and MNRAS 7 p. 153, under Xyphophor's review.",
+      "checks": "The build verifies Kepler's third law between his semi-major axis and period (P² = a³ to 0.2 %) and recovers his true longitude for 1847 January 1 from his mean longitude, perihelion and eccentricity (to 0.05°).",
+      "caveats": "MNRAS prints the mass as 1/3900; the Nachrichten print 1/9300, Le Verrier's value, used here."
+    },
+    {
+      "path": "galle1846.csv",
+      "how": "transcription",
+      "origin": "Typed by the assistant (Claude) from the NASA ADS scan of AN 25 cols. 51-52, under Xyphophor's review.",
+      "checks": "The three places, star plus offset, agree with DE440 to a few seconds of arc (see the build's summary); Encke's printed true places are kept beside them.",
+      "caveats": "Encke's true places are apparent places of date; the build compares the star-plus-offset places, in the star's mean frame of 1846, where aberration and nutation cancel."
+    }
+  ],
+  "outputs": [
+    "src/data/presets/phys-neptune.js"
+  ],
+  "notes": "DE440 is the file of moon-eclcraters (data/moon/eclcraters/raw/de440.bsp, fog fetch moon-eclcraters), not downloaded twice. The Uranus residuals are a reconstruction: DE440's Uranus fitted by an orbit integrated without Neptune. Method and references: go doc -all ./internal/build/physnep.",
+  "public_raw": "yes",
+  "code": [
+    "tools/internal/build/physnep",
+    "src/tabs/phys/neptune.js"
+  ],
+  "sections": [
+    "phys/phys-h2nep"
+  ]
+}

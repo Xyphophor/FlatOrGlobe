@@ -41,6 +41,10 @@ Curvature: how fast a direction turns — Curvature · what it is, how it is mea
 The physics: units, motion, frames of reference, Newton's laws, waves and the constants — Physics · the physics the other tabs use
 
 - text [`public/ai/phys.md`](public/ai/phys.md) · code [`src/tabs/phys/`](src/tabs/phys/) · prose `src/data/prose/phys.js` · sources `src/data/sources/phys.js` · cards `src/data/cards/phys.js`
+- dataset **`phys-g`** (check): The constant of gravitation measured: Cavendish's 29 results of 1798 recomputed, and the laboratory measurements since, to CODATA 2022
+  - [`data/phys/g/`](data/phys/g/) · `fog build phys-g` · Go `tools/internal/build/physg` · → `src/data/presets/phys-g.js` · sections `phys/phys-h2G`
+- dataset **`phys-neptune`** (check): Neptune found by the law of gravitation: Le Verrier's prediction and Galle's first three nights (Astronomische Nachrichten 25, 1846) against JPL DE440, and Uranus's wand…
+  - [`data/phys/neptune/`](data/phys/neptune/) · `fog build phys-neptune` · Go `tools/internal/build/physnep` · → `src/data/presets/phys-neptune.js` · sections `phys/phys-h2nep`
 
 ## Sky & horizon
 

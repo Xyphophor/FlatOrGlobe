@@ -38,6 +38,8 @@ import (
 	"flatorglobe/tools/internal/build/orbpulsar"
 	"flatorglobe/tools/internal/build/orbradar"
 	"flatorglobe/tools/internal/build/orbtransit"
+	"flatorglobe/tools/internal/build/physg"
+	"flatorglobe/tools/internal/build/physnep"
 	"flatorglobe/tools/internal/build/ptolemy"
 	"flatorglobe/tools/internal/build/refbord"
 	"flatorglobe/tools/internal/build/romer"
@@ -821,6 +823,36 @@ func init() {
 			}
 			if len(r.Bad) > 0 {
 				return nil, "", fmt.Errorf("transcription check failed:\n  %s", strings.Join(r.Bad, "\n  "))
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "phys-g",
+		Dataset: "phys-g",
+		Desc:    "phys: the constant of gravitation, Cavendish's 29 results of 1798 recomputed (G from his apparatus alone) and the later measurements to CODATA 2022",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := physg.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "phys-neptune",
+		Dataset: "phys-neptune",
+		Desc:    "phys: Neptune found by the law of gravitation, Le Verrier's prediction and Galle's first nights (AN 25, 1846) against DE440, Uranus's residuals without Neptune",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := physnep.Compute(root)
+			if err != nil {
+				return nil, "", err
 			}
 			return []preset.File{r.File()}, r.Summary(), nil
 		},

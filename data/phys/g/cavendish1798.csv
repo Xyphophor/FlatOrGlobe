@@ -1,0 +1,43 @@
+# H. Cavendish, "Experiments to determine the Density of the Earth", Phil. Trans. R. Soc. 88 (1798) 469-526: the table of
+# results on p. 520 ("CONCLUSION"), transcribed by the assistant (Claude) from the archive.org scan (philtrans07861996, page
+# image 52), under Xyphophor's review. One line per printed line, in the printed order.
+#   exp       the experiment's number; wire: 1 for the first suspension wire (experiments 1-3), 2 for the stiffer one (4-17)
+#   motion    how the weights were moved, as printed: "m" the midway position, "+" and "-" the two near positions
+#   arm       "Mot. arm": the arm's motion in divisions of the ivory scale (1/20 inch, 38.3 inches from the centre)
+#   arm_corr  "Do. corr.": the same corrected for the arm's position (p. 519), empty where the table has "-"
+#   time      "Time vib.": the time of one vibration (one swing, half a period) as "min sec", empty where the table has "-"
+#   time_corr "Do. corr.": the same corrected for the weights' attraction (p. 519), empty where the table has "-"
+#   density   "Density": the mean density of the Earth printed by Cavendish (water = 1)
+#   time_used our reading of the time Cavendish used for the line ("min sec"): the line's own corrected or printed time, or,
+#             where the table has "-", the time the brace of the table joins it to (experiments 6-8: "7,4 by mean",
+#             corrected 6,57); the build checks it by recomputing the printed density.
+exp,wire,motion,arm,arm_corr,time,time_corr,density,time_used
+1,1,m to +,14.32,13.42,,,5.5,14 55
+1,1,+ to m,14.1,13.17,14 55,,5.61,14 55
+2,1,m to +,15.87,14.69,,,4.88,14 42
+2,1,+ to m,15.45,14.14,14 42,,5.07,14 42
+3,1,+ to m,15.22,13.56,14 39,,5.26,14 39
+3,1,m to +,14.5,13.28,14 54,,5.55,14 54
+4,2,m to +,3.1,2.95,,6 54,5.36,6 54
+4,2,+ to -,6.18,,7 1,,5.29,7 1
+4,2,- to +,5.92,,7 3,,5.58,7 3
+5,2,+ to -,5.9,,7 5,,5.65,7 5
+5,2,- to +,5.98,,7 5,,5.57,7 5
+6,2,m to -,3.03,2.9,,,5.53,6 57
+6,2,- to +,5.9,5.71,,,5.62,6 57
+7,2,m to -,3.15,3.03,7 4,6 57,5.29,6 57
+7,2,- to +,6.1,5.9,,,5.44,6 57
+8,2,m to -,3.13,3.00,,,5.34,6 57
+8,2,- to +,5.72,5.54,,,5.79,6 57
+9,2,+ to -,6.32,,6 58,,5.1,6 58
+10,2,+ to -,6.15,,6 59,,5.27,6 59
+11,2,+ to -,6.07,,7 1,,5.39,7 1
+12,2,- to +,6.09,,7 3,,5.42,7 3
+13,2,- to +,6.12,,7 6,,5.47,7 6
+13,2,+ to -,5.97,,7 7,,5.63,7 7
+14,2,- to +,6.27,,7 6,,5.34,7 6
+14,2,+ to -,6.13,,7 6,,5.46,7 6
+15,2,- to +,6.34,,7 7,,5.3,7 7
+16,2,- to +,6.1,,7 16,,5.75,7 16
+17,2,- to +,5.78,,7 2,,5.68,7 2
+17,2,+ to -,5.64,,7 3,,5.85,7 3

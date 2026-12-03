@@ -14,6 +14,8 @@ import { drawFormulaFigs } from "./formfigs.js";
 import { mechValues } from "./mechanics.js";
 import { mountCollReel } from "./collreel.js";
 import { sockValues, mountSock } from "./windsock.js";
+import { gValues, mountCav, mountGZoom, fillGTable } from "./gconst.js";
+import { nepValues, mountNep } from "./neptune.js";
 import { mountTable, mountPulley, mountKick, mountFrames, mountImpulseSum, mountMag, mountBallistic } from "./anims.js";
 import "./style.css";
 
@@ -33,7 +35,7 @@ export default {
     const t = makeT(lang, KEY), tr = (k, fb) => { const v = t(k); return v && v !== k ? v : fb; };
     registerSources(KEY, SOURCES);
     container.innerHTML = renderProse(KEY, PROSE, { dict: getProseDict(lang, KEY) });
-    const vals = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang) };
+    const vals = { ...physValues(lang), ...mechValues(lang), ...sockValues(lang), ...gValues(lang), ...nepValues(lang) };
     container.querySelectorAll("span.cv[data-v]").forEach((s) => { const v = vals[s.dataset.v]; if (v != null) s.textContent = v; });
     const tb = container.querySelector("#phys-tbConst");
     if (tb) tb.innerHTML = CONSTANTS.map((c) => {
@@ -41,11 +43,12 @@ export default {
       const value = lang === "en" ? c.value : c.value.replace(/\./g, ",");
       return `<tr><td>${sym}</td><td>${tr(`c-${c.id}`, NAMES[c.id])}${ref}</td><td class="num">${value}</td><td>${c.unit}</td><td class="phys-${c.cls}">${tr(`cls-${c.cls}`, KINDS[c.cls])}</td></tr>`;
     }).join("");
+    fillGTable(container.querySelector("#phys-tbG"), lang, tr);   // G, 2026-12-03
     drawFormulaFigs(container, tr, vals);
     drawSymbols(KEY);
     // les animations de la mécanique (2026-10-27)
     this._anims = [];
-    for (const [id, mount] of [["physAnimTable", mountTable], ["physAnimPulley", mountPulley], ["physAnimKick", mountKick], ["physAnimFrames", mountFrames], ["physAnimISum", mountImpulseSum], ["physAnimMag", mountMag], ["physAnimBall", mountBallistic], ["physAnimSock", mountSock]]) {
+    for (const [id, mount] of [["physAnimTable", mountTable], ["physAnimPulley", mountPulley], ["physAnimKick", mountKick], ["physAnimFrames", mountFrames], ["physAnimISum", mountImpulseSum], ["physAnimMag", mountMag], ["physAnimBall", mountBallistic], ["physAnimSock", mountSock], ["physAnimCav", mountCav], ["physAnimGZoom", mountGZoom], ["physAnimNep", mountNep]]) {
       const cv = container.querySelector(`#${id}`); if (cv) this._anims.push(mount(cv, tr, lang));
     }
     // la vitrine du choc (2026-10-27)

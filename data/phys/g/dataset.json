@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "phys-g",
+  "title": "The constant of gravitation measured: Cavendish's 29 results of 1798 recomputed, and the laboratory measurements since, to CODATA 2022",
+  "tab": "phys",
+  "build": "fog:phys-g",
+  "kind": "transcription",
+  "evidence": "check",
+  "radius_enters_via": [
+    {
+      "field": "PHYS_G.list[].G where q = \"density\"",
+      "how": "a 19th-century mean density of the Earth becomes G through GM⊕ (IERS) and the volume of the GRS80 ellipsoid; Cavendish's own G (cav.rows[].G) and every published G do not use the Earth"
+    }
+  ],
+  "verdict_rule": "Lead weights that do not move a torsion balance (G = 0, no attraction between ordinary bodies), or laboratory values of G that wander without limit instead of agreeing to a fraction of a percent.",
+  "license": "other",
+  "license_note": "Cavendish (1798), Mackenzie (1900) and Heyl (1930, 1942, U.S. Government work) are in the public domain; CODATA's values are quoted as facts with credit.",
+  "sources": [
+    {
+      "cite": "H. Cavendish, Experiments to determine the Density of the Earth, Phil. Trans. R. Soc. 88 (1798) 469-526, method pp. 509-519, table of results p. 520",
+      "url": "https://archive.org/details/philtrans07861996"
+    },
+    {
+      "cite": "A. S. Mackenzie, The Laws of Gravitation: memoirs by Newton, Bouguer and Cavendish, together with abstracts of other important memoirs (New York, 1900), pp. 115-140",
+      "url": "https://archive.org/details/lawsofgravitatio00mackrich"
+    },
+    {
+      "cite": "P. R. Heyl, A redetermination of the constant of gravitation, Bur. Stand. J. Res. 5 (1930) 1243-1290",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/5/jresv5n6p1243_A2b.pdf"
+    },
+    {
+      "cite": "P. R. Heyl and P. Chrzanowski, A new determination of the constant of gravitation, J. Res. NBS 29 (1942) 1-31",
+      "url": "https://nvlpubs.nist.gov/nistpubs/jres/29/jresv29n1p1_A1b.pdf"
+    },
+    {
+      "cite": "P. J. Mohr, D. B. Newell, B. N. Taylor and E. Tiesinga, CODATA recommended values of the fundamental physical constants: 2022, Rev. Mod. Phys. 97 (2025) 025002, Table XXX",
+      "url": "https://arxiv.org/abs/2409.03787"
+    }
+  ],
+  "collected": "2026-12-03",
+  "units": {
+    "arm, arm_corr": "divisions of Cavendish's ivory scale (1/20 inch, 38.3 inches from the centre of motion)",
+    "time, time_corr, time_used": "minutes and seconds of one vibration (half a period)",
+    "density": "the Earth's mean density, water = 1",
+    "value, unc (quantity G)": "1e-11 m3 kg-1 s-2"
+  },
+  "inputs": [
+    {
+      "path": "cavendish1798.csv",
+      "how": "transcription",
+      "origin": "Typed by the assistant (Claude) from the page image of p. 520 in the archive.org scan philtrans07861996 (the text layer is unusable there), under Xyphophor's review.",
+      "checks": "The build recomputes all 29 printed densities with Cavendish's formula D = N²/(10844 B) from the transcribed motions and times, and fails if one differs by more than 0.0105; the largest difference is 0.006 (his rounding).",
+      "caveats": "Where the table has \"-\" for the time, the time used is our reading of the table's braces (time_used), confirmed by the recomputed densities. The 0.9779 and 1.0199 allowances are Cavendish's own estimates, not remeasured."
+    },
+    {
+      "path": "measurements.csv",
+      "how": "transcription",
+      "origin": "Typed by the assistant (Claude) from Mackenzie (1900, archive.org text layer checked against the page), Heyl's two NBS papers (NIST PDFs) and the arXiv version of CODATA 2022, Table XXX and Table XXXII, under Xyphophor's review.",
+      "checks": "None beyond the sources' own numbers; the page shows each one with its source.",
+      "caveats": "The 19th-century values are those Mackenzie quotes (some are later corrections by the authors or others); their ± are probable errors. A density needs the Earth's GM and volume to become G."
+    }
+  ],
+  "outputs": [
+    "src/data/presets/phys-g.js"
+  ],
+  "notes": "Cavendish's G is computed from his apparatus alone (force from the swing time, attraction from the weights' mass and distance): no Earth, no g. The page shows the spread of all values at several scales (src/tabs/phys/gconst.js). Method and references: go doc -all ./internal/build/physg.",
+  "public_raw": "yes",
+  "code": [
+    "tools/internal/build/physg",
+    "src/tabs/phys/gconst.js"
+  ],
+  "sections": [
+    "phys/phys-h2G"
+  ]
+}

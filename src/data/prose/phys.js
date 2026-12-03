@@ -1,6 +1,7 @@
 // Prose de l'onglet phys (2026-10-25), en anglais (source). Valeurs : span.cv[data-v] remplis par index.js depuis logic.js.
 // Les tableaux sont des blocs bruts AVEC clé (traduits entiers) ; celui des constantes est rempli par index.js.
 import { MECH } from "../../tabs/phys/mech-prose.js";
+import { GCONST } from "../../tabs/phys/g-prose.js";
 
 export const PROSE = [
  {
@@ -432,6 +433,7 @@ export const PROSE = [
   ],
   "gloss": "<b>g is local.</b> On a turning sphere of radius 6,371 km, the centrifugal term lowers gravity from <span class=\"cv\" data-v=\"gPoleSph\">…</span> m/s² at the poles to <span class=\"cv\" data-v=\"gEqSph\">…</span> m/s² at the equator. Measured, it goes from <span class=\"cv\" data-v=\"gPole\">…</span> to <span class=\"cv\" data-v=\"gEq\">…</span> m/s²<sup class=\"ref\"><a href=\"#s-phys-n9\">[9]</a></sup>: the difference is larger because the Earth is also flattened, the equator being 21 km farther from the centre than the poles. Height, the rocks below and the tides change it further, in the fourth decimal and beyond (<a class=\"xref\" href=\"#tab-grav\" data-xref=\"grav\">Gravity</a>)."
  },
+ ...GCONST,   // G et Neptune (2026-12-03) : src/tabs/phys/g-prose.js
  {
   "t": "xrefs",
   "keys": [

@@ -47,6 +47,8 @@ export const SEARCH = [
  ["phys","phys-h2energy","Énergie, quantité de mouvement et moment cinétique",""],
  ["phys","phys-h2waves","Les ondes et la lumière",""],
  ["phys","phys-h2const","Les constantes : définies, mesurées, et locales",""],
+ ["phys","phys-h2G","G, la constante difficile à mesurer",""],
+ ["phys","phys-h2nep","Neptune, trouvée avec la loi de la gravitation",""],
  ["elev","","Elevation angles",""],
  ["elev","3e969c47","Diagramme : ce que suppose chaque méthode",""],
  ["elev","x:2c10dc42","Résultat 1 — angle d'élévation de la cible la plus lointaine② Cime de Barbin",""],

@@ -1,0 +1,26 @@
+# U. Le Verrier's planet, as quoted by J. F. Encke in his letter of 26 September 1846, Astronomische Nachrichten 25 (1847)
+# No. 580, columns 49-52 (NASA ADS scan 1846AN.....25...49E), from Le Verrier's Comptes rendus 23 (1846, séance du 31
+# août): the elements, the place they give for 1847 January 1, and Encke's computation of the place for 1846 September 23.5
+# with the observed place beside it. The same numbers in English: [Encke], Account of the discovery of the planet of Le
+# Verrier at Berlin, Mon. Not. R. Astron. Soc. 7 (1846) 153 (NASA ADS 1846MNRAS...7..153G), which prints the mass as
+# 1/3900, a misprint: the Nachrichten print 1/9300. Typed by the assistant (Claude) from the scans, under Xyphophor's review.
+#   value: a number, or an angle as "deg min sec" (decimal seconds allowed); unit as printed.
+name,value,unit,where
+semi-major axis,36.154,AU,AN col. 49
+period,217.387,sidereal years,AN col. 49
+eccentricity,0.10761,,AN col. 49
+longitude of perihelion,284 45 0,deg,AN col. 49
+mean longitude 1847 Jan 1,318 47 0,deg,AN col. 49
+mass,1/9300,Sun = 1,AN col. 49
+true heliocentric longitude 1847 Jan 1,326 32 0,deg,AN col. 49
+radius vector 1847 Jan 1,33.06,AU,AN col. 49
+predicted geocentric longitude 1846 Sep 23.5,324 58 0,deg,AN col. 52
+predicted geocentric latitude 1846 Sep 23.5,0 0 0,deg,MNRAS p. 153 (the Nachrichten give none)
+predicted log r 1846 Sep 23.5,1.51931,log10 AU,AN col. 52
+predicted log distance from the Earth 1846 Sep 23.5,1.50839,log10 AU,AN col. 52
+predicted daily motion in longitude,-68.7,arcsec per day,AN col. 52
+observed geocentric longitude 1846 Sep 23.5,325 52 45,deg,AN col. 51 (325°52'.75)
+observed geocentric latitude 1846 Sep 23.5,-0 31 54,deg,AN col. 51 (-31'.9)
+observed daily motion in longitude,-73.8,arcsec per day,AN col. 51
+observed diameter (Encke; Galle),2.9; 2.7,arcsec,AN col. 52
+predicted diameter,3.3,arcsec,AN col. 52
