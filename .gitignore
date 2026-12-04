@@ -69,3 +69,5 @@ __pycache__/
 !/data/**/*.explain
 /data/surv/zenith/clarke/raw/**
 /data/atmo/press/raw
+# film 16 mm du Grand Prix d'Apollo 16 (ALSJ, archive Wayback, 75 Mo), retéléchargeable par fog fetch moon-lrvdust
+/data/moon/lrvdust/raw/*.MPG

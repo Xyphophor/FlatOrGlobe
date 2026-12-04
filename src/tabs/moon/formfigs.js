@@ -5,6 +5,7 @@ import { stamp, axesStamp, drawFormulaFigs as drawAll } from "../../core/formfig
 import { llrRadii, passPoints, passCost, stationRadius } from "./logic.js";
 import { LLR_PASSES } from "../../data/presets/moon-llr.js";
 import { ECL_CRATERS, ECL_CRATERS_T } from "../../data/presets/moon-eclcraters.js";
+import { DUST_FIGS } from "./lrvdust.js";
 
 const C = FIG.C;
 let memo = null;
@@ -163,5 +164,5 @@ function figEclShape(tr) {
   return f;
 }
 
-export const FORMULA_FIGS = { moonFxLlr: figLlr, moonFigLlr: figLlrData, moonFxPar: figPar, moonFxEcl: figEcl, moonFigEclRs: figEclRs, moonFxShape: figShapeFx, moonFigEclShape: figEclShape };
+export const FORMULA_FIGS = { moonFxLlr: figLlr, moonFigLlr: figLlrData, moonFxPar: figPar, moonFxEcl: figEcl, moonFigEclRs: figEclRs, moonFxShape: figShapeFx, moonFigEclShape: figEclShape, ...DUST_FIGS };
 export function drawFormulaFigs(root, tr, vals = {}) { return drawAll(root, FORMULA_FIGS, tr, vals, "moon"); }

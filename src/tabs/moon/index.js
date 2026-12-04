@@ -1,6 +1,6 @@
 // Onglet "moon" (epic19, 2026-10-04) : la Lune comme règle -- laser lunaire de Grasse (rayon tiré
 // des temps de vol, validation), parallaxe + Kepler + pendule et ombre d'éclipse (protocoles, en
-// prédiction tant qu'ils ne sont pas faits).
+// prédiction tant qu'ils ne sont pas faits). 2026-12-04 : la poussière du rover d'Apollo 16 (lrvdust.js, fog moon-lrvdust).
 import { registerSources } from "../../core/citations.js";
 import { renderProse } from "../../core/prose.js";
 import { getProseDict, makeT } from "../../core/i18n.js";
@@ -11,6 +11,7 @@ import { LLR_PASSES } from "../../data/presets/moon-llr.js";
 import { ECL_CRATERS as EC } from "../../data/presets/moon-eclcraters.js";
 import { passPoints, passCost, stationRadius, radiusFromParallax, parallaxFromShadow } from "./logic.js";
 import { drawFormulaFigs, llrMemo } from "./formfigs.js";
+import { dustValues, mountDustFrame, mountDustFilm, mountDustEarth } from "./lrvdust.js";
 import "./style.css";
 
 const KEY = "moon";
@@ -22,7 +23,7 @@ export function moonValues(lang = "en") {
   return { nPass: String(L.q.n), med: nf(L.q.med, 1), dev: nf(stationRadius("GRSM") - L.q.med, 1), iqr: nf(L.q.q3 - L.q.q1, 1),
     flatRms: nf(flat, 1), globeRms: nf(globe, 2), parR: nf(radiusFromParallax(9.80, 57.04 / 60, 27.321661), 0), eclPi: nf(parallaxFromShadow(41.6, 0.011, 16.0), 1),
     // ombre d'éclipse (2026-10-28, fog build moon-eclcraters) : médianes des éclipses d'au moins 20 chronométrages
-    ...eclValues(nf, med) };
+    ...eclValues(nf, med), ...dustValues(lang) };
 }
 function eclValues(nf, med) {
   const big = EC.eclipses.filter((e) => e.n >= 20), n = EC.used;
@@ -50,7 +51,12 @@ export default {
     // l'expérience de la parallaxe est dans falsify (exp.js, 2026-11-26)
     drawFormulaFigs(container, tr, vals);
     drawSymbols(KEY);
+    // la poussière du rover d'Apollo 16 (2026-12-04)
+    this._anims = [];
+    for (const [id, mount] of [["moonAnimDustFrame", mountDustFrame], ["moonAnimDustFilm", mountDustFilm], ["moonAnimDustEarth", mountDustEarth]]) {
+      const cv = container.querySelector(`#${id}`); if (cv) this._anims.push(mount(cv, tr, lang));
+    }
   },
-  render() {},
-  teardown() {},
+  render() { for (const a of this._anims || []) a.start(); },
+  teardown() { for (const a of this._anims || []) a.stop(); },
 };

@@ -1,0 +1,15 @@
+# moon-lrvdust-frame.jpg
+
+What it is: Frames of the Apollo 16 Grand Prix film: frame 3829 and frames 3796-3848 around the
+  rover
+File: public/photos/moon-lrvdust-frame.jpg
+SHA-256: e4482300df29f770cd44276dd045bb0eaddcbe98d4703312341f9216c77fac1d
+Obtained: downloaded as published (fog fetch or by hand).
+Made by: fog build moon-lrvdust (decoded from data/moon/lrvdust/raw/a16grand_prix_16mm.MPG)
+From: NASA 16-mm film shot by Charles Duke on 21 April 1972, in the Apollo Lunar Surface Journal's
+  transfer (Ken Glover, from material provided by Mark Gray).
+Licence: public-domain (NASA)
+Used by:
+- src/data/presets/moon-lrvdust.js
+
+Written by `fog build explain` from data/other.json: edit that, not this file.

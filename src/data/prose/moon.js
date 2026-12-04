@@ -1,4 +1,5 @@
 // Prose de l'onglet moon (epic19, 2026-10-04), en anglais (source). Valeurs : span.cv[data-v] remplis par index.js.
+import { DUST } from "../../tabs/moon/dust-prose.js";
 export const PROSE = [
  {
   "t": "eyebrow",
@@ -212,6 +213,7 @@ export const PROSE = [
   "k": "moon-shape3",
   "html": "<b>Limits.</b> The latitudes on the shadow are not evenly covered: the craters are on the near side, and the Moon crosses the shadow north or south of its centre depending on the eclipse. One eclipse's own flattening is uncertain by a few thousandths; it is the <span class=\"cv\" data-v=\"eclN\">…</span> timings together that fix it. The fitted flattening is a little below the Earth's: the air that enlarges the shadow is not the same over the poles and over the equator. Timings more than three standard deviations from the rest of their eclipse are set aside, the site's usual rule."
  },
+  ...DUST,   // la poussière du rover d'Apollo 16 (2026-12-04) : src/tabs/moon/dust-prose.js
  {
   "t": "xrefs",
   "keys": [

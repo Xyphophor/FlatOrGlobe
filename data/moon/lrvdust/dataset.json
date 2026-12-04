@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "moon-lrvdust",
+  "title": "The dust of the Apollo 16 rover's wheels measured on the Grand Prix film: the camera's rate against the crew's marks, the acceleration that brings the dust down, the rover's speed and a bound on air drag",
+  "tab": "moon",
+  "build": "fog:moon-lrvdust",
+  "kind": "archive",
+  "evidence": "measure",
+  "radius_enters_via": [],
+  "verdict_rule": "A dust cloud that falls at the Earth's 9.8 m/s² at the camera's own rate, or that slows across the frame as dust in air does, or a film longer or shorter than the time between the crew's marks by the factor a slowed film would need (about 2.4).",
+  "license": "public-domain",
+  "sources": [
+    {
+      "cite": "E. M. Jones (ed.), Apollo 16 Lunar Surface Journal, \"Grand Prix\" (rev. 2017), with the 16-mm film clip by Ken Glover from material provided by Mark Gray",
+      "url": "https://web.archive.org/web/20230320054007/https://www.hq.nasa.gov/alsj/a16/a16.trvlm1.html"
+    },
+    {
+      "cite": "NASA NSSDCA, The Apollo Lunar Roving Vehicle (wheels 81.8 cm, wheelbase 2.3 m; 7 ft 6 in in Marshall Space Flight Center's fact sheet). The tread, 1.83 m (72 in), is the figure commonly given, not found on a NASA page we could open; it only enters the far-wheel allowance",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html"
+    },
+    {
+      "cite": "H.-W. Hsu and M. Horányi, Ballistic motion of dust particles in the Lunar Roving Vehicle dust trails, Am. J. Phys. 80 (2012) 452",
+      "url": "https://doi.org/10.1119/1.3699957"
+    },
+    {
+      "cite": "A. Michelotti and A. Simon, Lunar Rover Grand Prix Sequence in Apollo XVI Footage (Qeios preprint, 2024)",
+      "url": "https://doi.org/10.32388/CJ59FP"
+    }
+  ],
+  "collected": "2026-12-04",
+  "units": {
+    "picks.json frames": "video frames of the ALSJ transfer counted from 0 in decoding order (ffmpeg select=n)",
+    "picks.json x0, win, wheel_px": "pixels of the 640x480 transfer",
+    "alsj.csv met": "mission elapsed time h:mm:ss, as the Journal prints it",
+    "preset X, Z": "pixels behind the rear wheel's centre and above the far skyline",
+    "preset a, b": "pixels per video frame squared",
+    "preset g": "m/s², at 24 frames per second and the near rear wheel's scale"
+  },
+  "inputs": [
+    {
+      "path": "raw/a16grand_prix_16mm.MPG",
+      "gitignored": true,
+      "url": "https://web.archive.org/web/20230406205235id_/https://www.hq.nasa.gov/alsj/a16/a16grand_prix_16mm.MPG",
+      "how": "download",
+      "origin": "The Apollo Lunar Surface Journal's transfer of the Grand Prix 16-mm film (Ken Glover, from material provided by Mark Gray), as the Internet Archive kept it on 6 April 2023: nasa.gov no longer serves the Journal's old video files.",
+      "checks": "The build finds the transfer's structure itself: the beat of five film frames over six video frames (the film plays at 24.93 frames/s) and, before video frame ~660, repeated frames; the two runs' film frames against Duke's marks give the camera's rate.",
+      "caveats": "A television transfer (640x480, MPEG-2), not the film: frames are blended and compressed, edges blurred by about 2 px. The first 20 s repeat frames irregularly; each repeat is counted as no new film frame."
+    },
+    {
+      "path": "picks.json",
+      "how": "ours",
+      "origin": "Our choices (Claude, under Xyphophor's review): the runs' first and last video frames, the frames where the rover is in profile, where its wheels are on frame 3829, the clouds followed and where they start, the three contour fractions, the wheel's diameter read on frame 3829.",
+      "checks": "Every cloud is followed at three contour fractions and kept only if the three agree (p ≥ 0.01) and fit within 1.5 px: two of the three clouds tried fail and are shown failing. The wheel's diameter and the wheelbase give the scale twice (71.5 and 73.5 px/m).",
+      "caveats": "Which clouds to try and where they start is a choice; the rule that keeps or drops them is not."
+    },
+    {
+      "path": "alsj.csv",
+      "how": "transcription",
+      "origin": "Typed by the assistant (Claude) from the Apollo 16 Lunar Surface Journal, \"Grand Prix\" (mission elapsed times 124:55:20 to 124:59:22).",
+      "checks": "Houston's own timing of the first run (\"about a minute and 5 seconds\") agrees with Duke's marks (65 s).",
+      "caveats": "The Journal's times are to the second and a mark is spoken a moment after the camera starts or stops: ±2 s per mark."
+    }
+  ],
+  "outputs": [
+    "src/data/presets/moon-lrvdust.js"
+  ],
+  "notes": "fog needs ffmpeg to decode the MPEG-2 transfer (as gps-raw needs crx2rnx). The build also writes public/photos/moon-lrvdust-frame.jpg (frame 3829) and moon-lrvdust-sprite.jpg (frames 3796-3848 cropped around the rover, the tiles the page animates). The scale is the near rear wheel's; dust thrown by the far rear wheel is 1.83 m farther from the camera, and g would then be 11 to 23 % larger (camera 16 to 8 m away). Method and references: go doc -all ./internal/build/lrvdust.",
+  "public_raw": "yes",
+  "code": [
+    "tools/internal/build/lrvdust",
+    "src/tabs/moon/lrvdust.js"
+  ],
+  "sections": [
+    "moon/moon-h2dust"
+  ]
+}

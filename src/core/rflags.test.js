@@ -9,7 +9,7 @@ import { EVIDENCE } from "../data/evidence.js";
 
 // sections classées mesure qui ne donnent PAS un rayon (rotation Ω, unité astronomique, forme de l'ombre, durée du jour,
 // lois de Kepler, orbites ; le signe du dip au sextant, 2026-12-03) : elles n'ont pas de drapeaux de rayon
-const NOT_RADIUS = ["rot/rot-h2ring", "rot/rot-h2fall", "orb/orb-h2ab", "orb/orb-h2par", "sat/sat-h2fit", "sat/sat-h2kep", "moon/moon-h2shape", "sun/romer-m-h2", "sun/dl-h2", "seis/sq-horb", "mag/mg-obs-hP", "dip/dip-sx-h2"];
+const NOT_RADIUS = ["rot/rot-h2ring", "rot/rot-h2fall", "orb/orb-h2ab", "orb/orb-h2par", "sat/sat-h2fit", "sat/sat-h2kep", "moon/moon-h2shape", "sun/romer-m-h2", "sun/dl-h2", "seis/sq-horb", "mag/mg-obs-hP", "dip/dip-sx-h2", "moon/moon-h2dust"];   // moon-h2dust : g de la Lune, aucun rayon
 
 test("un drapeau qui bascule fait une validation, et une mesure n'en a aucun qui bascule", () => {
   for (const [id, f] of Object.entries(RADIUS_FLAGS)) {

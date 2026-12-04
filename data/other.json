@@ -332,6 +332,14 @@
       "license": "CC-BY-NC-SA-4.0 (his agreement of 2026-11-26, data/contrib/flightdip/licence-2026-11-26.jpg)"
     },
     {
+      "path": "public/photos/moon-lrvdust-*.jpg",
+      "title": "Frames of the Apollo 16 Grand Prix film: frame 3829 and frames 3796-3848 around the rover",
+      "how": "download",
+      "made_by": "fog build moon-lrvdust (decoded from data/moon/lrvdust/raw/a16grand_prix_16mm.MPG)",
+      "origin": "NASA 16-mm film shot by Charles Duke on 21 April 1972, in the Apollo Lunar Surface Journal's transfer (Ken Glover, from material provided by Mark Gray).",
+      "license": "public-domain (NASA)"
+    },
+    {
       "path": "public/maps/ptolemy-urbinas-gr82.jpg",
       "title": "Ptolemy's world map in the Urbinas graecus 82 manuscript",
       "how": "download",

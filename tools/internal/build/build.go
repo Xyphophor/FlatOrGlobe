@@ -32,6 +32,7 @@ import (
 	"flatorglobe/tools/internal/build/land"
 	"flatorglobe/tools/internal/build/llr"
 	"flatorglobe/tools/internal/build/lomond"
+	"flatorglobe/tools/internal/build/lrvdust"
 	"flatorglobe/tools/internal/build/mag"
 	"flatorglobe/tools/internal/build/mlo"
 	"flatorglobe/tools/internal/build/orb"
@@ -851,6 +852,21 @@ func init() {
 		Desc:    "phys: Neptune found by the law of gravitation, Le Verrier's prediction and Galle's first nights (AN 25, 1846) against DE440, Uranus's residuals without Neptune",
 		Make: func(root string) ([]preset.File, string, error) {
 			r, err := physnep.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "moon-lrvdust",
+		Dataset: "moon-lrvdust",
+		Desc:    "moon: the dust of the Apollo 16 rover's wheels measured on the Grand Prix film (the camera's rate against Duke's marks, g, the rover's speed, a bound on air drag)",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := lrvdust.Compute(root)
 			if err != nil {
 				return nil, "", err
 			}

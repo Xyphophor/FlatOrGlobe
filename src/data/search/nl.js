@@ -110,6 +110,7 @@ export const SEARCH = [
  ["moon","moon-h2par","De parallax van de Maan, Kepler en een slinger",""],
  ["moon","moon-h2ecl","De schaduw van de Aarde op de Maan (Aristarchus)",""],
  ["moon","moon-h2shape","The shadow is round from every side: 12,700 timings",""],
+ ["moon","moon-h2dust","Apollo 16's dust: no air, and a sixth of the Earth's gravity",""],
  ["dist","","Distances","Two equal segments — until you flatten the Earth · Map ≠ territory · the azimuthal equidistant trap"],
  ["dist","dist-h2a","De drie linialen, uitgeschreven",""],
  ["dist","dist-h2b","Waarom de spiegeltest werkt, en waar de fout van de schijf vandaan komt",""],

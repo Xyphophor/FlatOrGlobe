@@ -1,0 +1,8 @@
+met,who,words,use
+124:55:20,Duke,"It's 24 (frames per second). Gonna be using the trigger, so (as per the notation at the top of LMP-26) it's 24 (pause) and f/8 at 250(th of a second).",camera rate set
+124:56:58,Duke,"DAC's on; Mark.",run1 on
+124:57:16,Young,"Okay; that's 10 kilometers (per hour).",speedometer
+124:58:03,Duke,"Mark, (the camera's) off.",run1 off
+124:58:07,England,"Had about a minute and 5 seconds that time.",run1 timed by Houston
+124:58:10,Duke,"Okay. Mark; on.",run2 on
+124:59:22,Duke,"Okay, DAC off; Mark. Okay, John. DAC's off.",run2 off

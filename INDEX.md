@@ -108,11 +108,13 @@ An eclipse is an appointment published years in advance — Eclipses · predicte
 
 Grasse fires a laser at the Moon, and the Earth's radius comes back — The Moon as a ruler · lasers, parallax and shadow
 
-- text [`public/ai/moon.md`](public/ai/moon.md) · code [`src/tabs/moon/`](src/tabs/moon/) · prose `src/data/prose/moon.js` · sources `src/data/sources/moon.js`
+- text [`public/ai/moon.md`](public/ai/moon.md) · code [`src/tabs/moon/`](src/tabs/moon/) · prose `src/data/prose/moon.js` · sources `src/data/sources/moon.js` · cards `src/data/cards/moon.js`
 - dataset **`moon-eclcraters`** (measure): Lunar eclipse crater timings, 94 eclipses 1842-2011 (Herald & Sinnott, VizieR VI/140), reduced with DE440 into the radius and shape of the Earth's shadow
   - [`data/moon/eclcraters/`](data/moon/eclcraters/) · `fog build moon-eclcraters` · Go `tools/internal/build/eclcrater` · → `src/data/presets/moon-eclcraters.js` · sections `moon/moon-h2ecl`, `moon/moon-h2shape`
 - dataset **`moon-llr`** (measure): Lunar laser ranging to the Apollo 15 reflector, 2015-2025: passes of 6 h or more (EDC/DGFI normal points)
   - [`data/moon/llr/`](data/moon/llr/) · `fog build moon-llr` · Go `tools/internal/build/llr` · → `src/data/presets/moon-llr.js` · sections `moon/moon-h2llr`
+- dataset **`moon-lrvdust`** (measure): The dust of the Apollo 16 rover's wheels measured on the Grand Prix film: the camera's rate against the crew's marks, the acceleration that brings the dust down, the rov…
+  - [`data/moon/lrvdust/`](data/moon/lrvdust/) · `fog build moon-lrvdust` · Go `tools/internal/build/lrvdust` · → `src/data/presets/moon-lrvdust.js` · sections `moon/moon-h2dust`
 
 ## Ground & distances
 
@@ -384,6 +386,7 @@ The first sentence of each module's header comment (in French).
 - [`fig.js`](src/core/fig.js) — FIG -- le helper de figures partagé, porté VERBATIM du legacy (flat-or-globe-2.20.0.html L29775-29959) en module ES.
 - [`fitbox.js`](src/core/fitbox.js) — L'encadré d'un ajustement de rayon (2026-11-27, propriétaire : « sur chaque animation qui montre un calcul du rayon, un petit encadré toujours le même qui donne rayon, corrélation, scatter (+ χ²/ν)…
 - [`flatten.js`](src/core/flatten.js) — « Aplatir la Terre » (epic06/UC04, demande du propriétaire 2026-09-24) : une figure animée à deux vues, partagée par dip, hh et sim.
+- [`fmp4-remux.js`](src/core/fmp4-remux.js) — MP4 fragmenté → MP4 ordinaire (2026-12-03, propriétaire : « sur X ou certains lecteurs la vidéo est estimée à 1 s voire 0 s, comme si le fichier était corrompu »).
 - [`formfigs.js`](src/core/formfigs.js) — Schémas de formules, commun à tous les onglets (2026-10-01, revue de toute la page ; règle du propriétaire depuis le 2026-09-30 : « chaque formule doit avoir sa figure qui l'accompagne »).
 - [`fuzzy.js`](src/core/fuzzy.js) — Recherche floue à la fzf (2026-12-02, la recherche de l'accueil) : les lettres de la requête doivent apparaître dans l'ordre dans le texte, pas forcément côte à côte.
 - [`globe25d.js`](src/core/globe25d.js) — Rendu 2.5D partagé d'un globe et d'un disque plat, sur canvas 2D, pour les scènes « à la main » (camera3d.js, magRot).

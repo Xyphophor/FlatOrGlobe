@@ -21,6 +21,7 @@
 // input data/map/ptolemy/dataset.json sha256:a2fbe251acb7a9889125c9f7788cd886eae2e310df53b7b4c7e5889e11137c0f
 // input data/moon/eclcraters/dataset.json sha256:2ad2c5e32fe2706f87e7db2473705d1a45a67d71b27aeed4f142ebf166cdd900
 // input data/moon/llr/dataset.json sha256:5dcc0c6215e84dc6ac401811bca5652f718308ec68aa858379b92ba7bebbf4cf
+// input data/moon/lrvdust/dataset.json sha256:2866760cca65309b6df1642ef0c134ab10e3088ae84a757afd2ad4710eedcca4
 // input data/orb/dataset.json sha256:94f8c46156b48755ef516d96b1fac589e3929e3802770317e38eccaa155837e6
 // input data/orb/pulsar/dataset.json sha256:5ff9d47f95664679aaf60030305a47eb0749c8e9427cedf66b386c76a2862858
 // input data/orb/radar/dataset.json sha256:d198e9af90e13a2ef353e9e669de41d534ec5b892a19a363b698037beb9b1a4f
@@ -65,6 +66,7 @@ export const DATASETS = [
  ["map-ptolemy","map","archive","model","Ptolemy's Geography: the 6,372 coordinates of the catalogue (books 2-7) and the modern positions of 56 identified towns"],
  ["moon-eclcraters","moon","archive","measure","Lunar eclipse crater timings, 94 eclipses 1842-2011 (Herald & Sinnott, VizieR VI/140), reduced with DE440 into the radius and shape of the Earth's shadow"],
  ["moon-llr","moon","archive","measure","Lunar laser ranging to the Apollo 15 reflector, 2015-2025: passes of 6 h or more (EDC/DGFI normal points)"],
+ ["moon-lrvdust","moon","archive","measure","The dust of the Apollo 16 rover's wheels measured on the Grand Prix film: the camera's rate against the crew's marks, the acceleration that brings the dust down, the rover's speed and a bound on air drag"],
  ["orb","orb","archive","check","Earth's orbit from public data: HARPS-N solar radial velocity 2015-2018, tau Ceti (HARPS RVBank), SDO/HMI apparent solar radius 2023"],
  ["orb-pulsar","orb","archive","check","Millisecond pulsars: timing positions of the EPTA second data release against VLBI positions of the MSPSRπ catalogue (our transcription), giving the astronomical unit"],
  ["orb-radar","orb","transcription","check","Radar echoes from Venus, Millstone, spring 1961 (Pettengill et al. 1962, Tables I-III, our transcription), reduced again with JPL DE440 into the astronomical unit"],

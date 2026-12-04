@@ -110,6 +110,7 @@ export const SEARCH = [
  ["moon","moon-h2par","La paralaje de la Luna, Kepler y un péndulo",""],
  ["moon","moon-h2ecl","La sombra de la Tierra sobre la Luna (Aristarco)",""],
  ["moon","moon-h2shape","The shadow is round from every side: 12,700 timings",""],
+ ["moon","moon-h2dust","Apollo 16's dust: no air, and a sixth of the Earth's gravity",""],
  ["dist","","Distances","Two equal segments — until you flatten the Earth · Map ≠ territory · the azimuthal equidistant trap"],
  ["dist","dist-h2a","Las tres reglas, desarrolladas",""],
  ["dist","dist-h2b","Por qué funciona la prueba del espejo, y de dónde viene el error del disco",""],

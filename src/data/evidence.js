@@ -50,7 +50,7 @@ export const EVIDENCE = {
   rot: { "rot-h2ring": { cls: M }, "rot-h2fall": { cls: M }, "rot-h2sid": { cls: P } },
   orb: { "orb-h2ab": { cls: M }, "orb-h2transit": c("orb", "transit"), "orb-h2radar": c("orb", "radar"), "orb-h2psr": c("orb", "psr"), "orb-h2sun": c("orb", "sdo"), "orb-h2dop": c("orb", "dop"), "orb-h2star": c("orb", "star"), "orb-h2par": { cls: M }, "orb-h2gno": { cls: P } },
   sat: { "sat-h2res": { cls: M }, "sat-h2fit": { cls: M }, "sat-h2ball": { cls: M }, "sat-h2kep": { cls: M } },
-  moon: { "moon-h2llr": c("moon", "llr"), "moon-h2par": { cls: P }, "moon-h2ecl": c("moon", "ecl"), "moon-h2shape": { cls: M } },
+  moon: { "moon-h2llr": c("moon", "llr"), "moon-h2par": { cls: P }, "moon-h2ecl": c("moon", "ecl"), "moon-h2shape": { cls: M }, "moon-h2dust": { cls: M } },
   star: { "sky-h2c": { cls: P }, "st-h2a": { cls: P }, "st-h2b": { cls: P }, "st-h2e": { cls: P }, "st-h2f": { cls: P } },
   surv: { cab55d9e: c("surv", "lvl"), "11ef0793": c("surv", "tri"), "sv-h2laser": c("surv", "red"), "sv-hsp4": { cls: M }, "sv-h2rapp": { cls: M }, "sv-h2tri": { cls: M } },
   // onglets réécrits : clés i18n des titres (src/tabs/<tab>/index.js)

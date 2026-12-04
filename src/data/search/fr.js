@@ -110,6 +110,7 @@ export const SEARCH = [
  ["moon","moon-h2par","La parallaxe de la Lune, Kepler et un pendule",""],
  ["moon","moon-h2ecl","L'ombre de la Terre sur la Lune (Aristarque)",""],
  ["moon","moon-h2shape","L'ombre est ronde de tous les côtés : 12 700 chronométrages",""],
+ ["moon","moon-h2dust","La poussière d'Apollo 16 : pas d'air, et un sixième de la pesanteur terrestre",""],
  ["dist","","Distances","Two equal segments — until you flatten the Earth · Map ≠ territory · the azimuthal equidistant trap"],
  ["dist","dist-h2a","Les trois règles, écrites en détail",""],
  ["dist","dist-h2b","Pourquoi le test miroir fonctionne, et d'où vient l'erreur du disque",""],

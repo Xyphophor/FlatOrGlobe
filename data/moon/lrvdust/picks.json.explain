@@ -1,0 +1,54 @@
+# picks.json
+
+Dataset: moon-lrvdust — The dust of the Apollo 16 rover's wheels measured on the Grand Prix film:
+  the camera's rate against the crew's marks, the acceleration that brings the dust down, the
+  rover's speed and a bound on air drag
+File: data/moon/lrvdust/picks.json
+SHA-256: 44f34a6442740f2ef8673445fd219cdfa84c203140750ac2244b5bd13bf6c4df (also in
+  data/moon/lrvdust/inputs.lock; check with: cd data/moon/lrvdust && sha256sum -c inputs.lock)
+In the public repository: yes, beside this description.
+Obtained: written by us (lists, choices, positions), not measured.
+From: Our choices (Claude, under Xyphophor's review): the runs' first and last video frames, the
+  frames where the rover is in profile, where its wheels are on frame 3829, the clouds followed and
+  where they start, the three contour fractions, the wheel's diameter read on frame 3829.
+Check it yourself: fog verify moon-lrvdust (tools/) downloads it again into a temporary directory
+  and compares it with this hash.
+Checks: Every cloud is followed at three contour fractions and kept only if the three agree (p ≥
+  0.01) and fit within 1.5 px: two of the three clouds tried fail and are shown failing. The wheel's
+  diameter and the wheelbase give the scale twice (71.5 and 73.5 px/m).
+What could still be wrong: Which clouds to try and where they start is a choice; the rule that keeps
+  or drops them is not.
+Collected: 2026-12-04
+Licence: public-domain
+Sources:
+- E. M. Jones (ed.), Apollo 16 Lunar Surface Journal, "Grand Prix" (rev. 2017), with the 16-mm film
+  clip by Ken Glover from material provided by Mark Gray
+  <https://web.archive.org/web/20230320054007/https://www.hq.nasa.gov/alsj/a16/a16.trvlm1.html>
+- NASA NSSDCA, The Apollo Lunar Roving Vehicle (wheels 81.8 cm, wheelbase 2.3 m; 7 ft 6 in in
+  Marshall Space Flight Center's fact sheet). The tread, 1.83 m (72 in), is the figure commonly
+  given, not found on a NASA page we could open; it only enters the far-wheel allowance
+  <https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_lrv.html>
+- H.-W. Hsu and M. Horányi, Ballistic motion of dust particles in the Lunar Roving Vehicle dust
+  trails, Am. J. Phys. 80 (2012) 452 <https://doi.org/10.1119/1.3699957>
+- A. Michelotti and A. Simon, Lunar Rover Grand Prix Sequence in Apollo XVI Footage (Qeios preprint,
+  2024) <https://doi.org/10.32388/CJ59FP>
+Evidence class (rule 10): measure
+What would vindicate the flat model (rule 5): A dust cloud that falls at the Earth's 9.8 m/s² at
+  the camera's own rate, or that slows across the frame as dust in air does, or a film longer or
+  shorter than the time between the crew's marks by the factor a slowed film would need (about 2.4).
+Built by: fog build moon-lrvdust
+Generated files:
+- src/data/presets/moon-lrvdust.js
+Code:
+- tools/internal/build/lrvdust
+- src/tabs/moon/lrvdust.js
+Shown on the page:
+- #tab-moon/moon-h2dust
+Notes: fog needs ffmpeg to decode the MPEG-2 transfer (as gps-raw needs crx2rnx). The build also
+  writes public/photos/moon-lrvdust-frame.jpg (frame 3829) and moon-lrvdust-sprite.jpg (frames
+  3796-3848 cropped around the rover, the tiles the page animates). The scale is the near rear
+  wheel's; dust thrown by the far rear wheel is 1.83 m farther from the camera, and g would then be
+  11 to 23 % larger (camera 16 to 8 m away). Method and references: go doc -all
+  ./internal/build/lrvdust.
+
+Written by `fog build explain` from data/moon/lrvdust/dataset.json and data/moon/lrvdust/inputs.lock: edit those, not this file.

@@ -1,0 +1,30 @@
+{
+  "note": "Our choices (Claude, 2026-12-04), read on the ALSJ transfer of the Apollo 16 Grand Prix film. Frame numbers are video frames of raw/a16grand_prix_16mm.MPG counted from 0 in decoding order (ffmpeg select=n).",
+  "runs": [
+    {"id": "run1", "first": 10, "last": 2042, "on": "124:56:58", "off": "124:58:03",
+     "why": "From the light flash of the camera starting (frames 7-9) to the cut before the black frames 2044-2072."},
+    {"id": "run2", "first": 2075, "last": 4121, "on": "124:58:10", "off": "124:59:22",
+     "why": "From the first frame after the black gap to the light fogging of the camera stopping (4122 on)."}
+  ],
+  "met_unc_s": 2,
+  "episode": {
+    "first": 3790, "last": 3850, "ref": 3829,
+    "rear": [347, 257], "front": [179, 259], "half": 34,
+    "wheel_px": 58.5, "wheel_px_unc": 1.5,
+    "why": "Second run, the rover in profile driving left, the dust thrown back over the black sky. wheel_px: the rear wheel's diameter read on frame 3829 (tread to tread, left 318 to right 377, top 229 to bottom 287)."
+  },
+  "clouds": [
+    {"id": "B", "first": 3813, "last": 3838, "x0": 145, "win": 14,
+     "why": "The dome thrown around frame 3806 (a first lump, B1, thrown at 3796, merges with it): followed from when it stands clear of the rover until the next cloud reaches it."},
+    {"id": "C", "first": 3822, "last": 3838, "x0": 88, "win": 12,
+     "why": "The hook thrown at frame 3820, while the wheel is still feeding it; the older cloud B overlaps it from 3837."},
+    {"id": "B1", "first": 3798, "last": 3807, "x0": 103, "win": 14,
+     "why": "The first lump, until B grows inside it."}
+  ],
+  "levels": [0.35, 0.5, 0.65],
+  "speed": {"first": 3796, "last": 3845, "step": 3, "rmin": 0.7,
+            "why": "The ground in a band 40 to 120 px below the rear wheel's centre, its shift by correlation over 3 frames; pairs whose correlation is under 0.7 are dropped."},
+  "sprite": {"first": 3796, "last": 3848, "xmin": -60, "xmax": 280, "zmin": -80, "zmax": 140},
+  "lens": {"d_min_m": 8, "d_max_m": 16, "track_m": 1.83,
+           "why": "The camera's distance to the rover, unknown: 8 m with the 10 mm lens and the full 16 mm gate, 16 m with the 18 mm. Only enters the allowance for the far rear wheel."}
+}
