@@ -1,1 +1,5 @@
 #tab-moon tr.dim td { color: var(--ink-soft); }
+
+/* la vitrine de la poussière d'Apollo 16 (2026-12-04) : les proportions des autres vitrines (src/data/video-figs.js) */
+#tab-moon canvas.moon-reel { width: 100%; display: block; aspect-ratio: 16 / 9; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fbfaf7; cursor: pointer; }
+@media (max-width: 559px) { #tab-moon canvas.moon-reel { aspect-ratio: 3 / 4; } }

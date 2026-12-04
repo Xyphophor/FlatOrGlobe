@@ -15,7 +15,6 @@ export const SOURCES = {
   moon: "NASA NSSDCA, Moon Fact Sheet: surface gravity 1.62 m/s².",
 };
 export const CARDS = [
-  { id: "dustframe", figs: ["moonAnimDustFrame"], fx: ["moon-fx-dust"], fxFigs: false, values: V, src: ["film", "lrv", "alsj", "moon", "hsu"] },
   { id: "dustfilm", figs: ["moonAnimDustFilm"], fx: ["moon-fx-dust"], fxFigs: false, values: V, src: ["film", "lrv", "alsj", "hsu"] },
   // la démarche, une carte par étape (2026-12-04, propriétaire : « des cartes qui expliquent la démarche »)
   { id: "dustmethod", figs: ["moonFxDust"], fx: ["moon-fx-dust"], fxFigs: false, values: V, src: ["hsu", "film", "lrv"] },
