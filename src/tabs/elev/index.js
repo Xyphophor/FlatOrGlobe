@@ -19,7 +19,7 @@ import { mountFlatten } from "../../core/flatten.js";
 import { FLATTEN_CASES } from "../../data/presets/flatten.js";
 import { mountLandscape } from "../../core/landscape.js";
 import { makeT } from "../../core/i18n.js";
-import { PRESETS, ELEV_PHOTO, ELEV_ARG, ELEV_SCHNEE, ELEV_CAUS } from "../../data/presets/elev.js";
+import { PRESETS, ELEV_PHOTO, ELEV_ARG, ELEV_SCHNEE, ELEV_CAUS, ELEV_FIN } from "../../data/presets/elev.js";
 import "./style.css";
 
 const KEY = "elev";
@@ -84,11 +84,17 @@ export default {
         if (slot && A.photo) { slot.classList.add("has-photo"); slot.innerHTML = `<img src="${A.photo.src}" alt="${tl("photo-caption-caus")}"><p class="cap">${tl("photo-caption-caus")}</p>`; }
         return { eye: A.eye, R: 6371e3, k: 0.13, targets: A.targets, view: A.view, photo: A.photo, opacity: q("Opacity"), sea: true, stamp: tl("stamp-cop"), stampShort: tl("stamp-cop-short") };
       }),
+      // Pic de Finestrelles → les Alpes (2026-12-05) : la photo record de Marc Bret, 2016 ; relief jusqu'à 460 km
+      landBlock(container, "elevFin", () => Promise.all([import("../../data/dem/finestrelles-view.json"), import("../../data/dem/finestrelles-view-layers.json")]), (tl, q) => {
+        const A = ELEV_FIN, slot = q("Photo");
+        if (slot && A.photo) { slot.classList.add("has-photo"); slot.innerHTML = `<img src="${A.photo.src}" alt="${tl("photo-caption-fin")}"><p class="cap">${tl("photo-caption-fin")}</p>`; }
+        return { eye: A.eye, R: 6371e3, k: 0.13, targets: A.targets, view: A.view, photo: A.photo, opacity: q("Opacity"), sea: true, stamp: tl("stamp-cop"), stampShort: tl("stamp-cop-short") };
+      }),
     ];
     // UN paysage visible à la fois, celui de l'exemple choisi dans la liste
     // (Viériou ou l'Argentera) ; un exemple sans paysage LiDAR le cache ;
     // des valeurs modifiées à la main (liste vide) gardent le dernier montré.
-    const LAND_OF = { vieriou: "elevLand", argentera: "elevArg", schneeberg: "elevSchnee", caussols: "elevCaus" };
+    const LAND_OF = { vieriou: "elevLand", argentera: "elevArg", schneeberg: "elevSchnee", caussols: "elevCaus", finestrelles: "elevFin" };
     const showLand = (key) => {
       if (key === "") return;
       for (const id of Object.values(LAND_OF)) {

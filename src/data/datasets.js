@@ -12,6 +12,7 @@
 // input data/dip/mlo/dataset.json sha256:09c54f4e7ff27131bbb22a6009211d76c353817d3861f066538a0b5fe6623d1b
 // input data/dip/sextant/dataset.json sha256:a068348c4f3ffb00665a9654793cc92d70b02940b0bafd0fb4835c491e4317ce
 // input data/ecl/dataset.json sha256:4a1ea7027004a76c2ddef1664de56a24a7c9fbc03a2c92889bd8971e4129b377
+// input data/elev/finestrelles/dataset.json sha256:bc79bfd83db983ca19eb37856fb7e75b7f725f011e9e6ce86d689c82d215ee00
 // input data/gps/dataset.json sha256:25c29023c19a79766cc28fea5966c360fbe348e2492c1f79c5fd46a7d758d21b
 // input data/grav/arcs/dataset.json sha256:f2759a3d24dec45cf4a4a2cc1aabcda752025d0301dc28e588acf233cc19e3bb
 // input data/grav/ticon/dataset.json sha256:6ed79dbaf921f31a42011371062cf918d0d66a24db3a7777be0e09718a8a8b19
@@ -57,6 +58,7 @@ export const DATASETS = [
  ["dip-mlo","dip","archive","check","Mauna Loa Observatory: last direct sunlight of every evening of 2016 (NOAA GML) and the horizon towards the setting Sun (Copernicus DEM)"],
  ["dip-sextant","dip","transcription","measure","The dip of the sea horizon measured directly: Huddart's sextant at sea (Phil. Trans. 1797) and a surveyor's theodolite in Maine (2019)"],
  ["ecl-nasa","ecl","archive","model","NASA eclipse predictions (Fred Espenak): 2027 Besselian elements, 2009/2027/2045 paths, Saros 136, lunar months"],
+ ["elev-finestrelles","elev","photo","check","Marc Bret's photograph of the Alps from the Pic de Finestrelles, 16 July 2016 (the elev landscape and its card)"],
  ["gps-raw","gps","archive","check","Raw GPS pseudoranges of 34 IGS stations on 2025-04-10 (BKG open archive): positions solved from the origin, satellites tracked"],
  ["grav-arcs","grav","transcription","check","Arcs of meridian as published: Delambre and Méchain (Dunkerque to Montjouy, 1810), Maclear (Cape of Good Hope, 1866), Struve (Staro-Nekrassowka to Mäki-päälys, 1860), and the nine arcs of Clarke's compilation (Ordnance Survey, 1858: English, French, Russian, Indian, Lambton's, Prussian, Peruvian, Hanoverian, Danish); lengths, astronomic latitudes and the printed figures that check them; our transcription"],
  ["grav-ticon","grav","archive","check","TICON-3: tidal constants of 3,471 tide gauges from GESLA-3 sea-level records (amplitude and Greenwich phase lag of 40 constituents)"],

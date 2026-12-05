@@ -53,6 +53,8 @@ The physics: units, motion, frames of reference, Newton's laws, waves and the co
 Elevation angles
 
 - text [`public/ai/elev.md`](public/ai/elev.md) · code [`src/tabs/elev/`](src/tabs/elev/) · prose `src/data/prose/elev.js` · sources `src/data/sources/elev.js` · cards `src/data/cards/elev.js` · texts `src/i18n/en/elev.json`
+- dataset **`elev-finestrelles`** (check): Marc Bret's photograph of the Alps from the Pic de Finestrelles, 16 July 2016 (the elev landscape and its card)
+  - [`data/elev/finestrelles/`](data/elev/finestrelles/) · `fog build elev-finestrelles` · Go `tools/internal/build/elevfin` · → `src/data/presets/elev-finestrelles.js`
 
 ### Hidden height (`hh`)
 

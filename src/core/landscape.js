@@ -99,7 +99,7 @@ export function mountLandscape(canvas, o) {
     return { S: { w: { flat: wf, globe: wg, globeK: wk }, Re: c > 1e-6 ? o.R / c : Infinity, model: stage === "flat" ? "flat" : stage === "globe" ? "globe" : "globeK", stage }, alpha };
   }
 
-  for (const m of MODELS) o.buttons?.[m]?.addEventListener("click", () => { st.model = m; draw(); });
+  for (const m of MODELS) o.buttons?.[m]?.addEventListener("click", () => { st.va = st.cur ? { from: st.cur, t0: nowMs() } : null; st.model = m; draw(); });
   st.morphT = 0;
   // les trois modèles au choix : une carte exportée (epic11) les montre tous, redessinés au même instant
   canvas.__variant = { get: () => st.model, set: (m) => { st.model = m; draw(); } };
@@ -156,9 +156,38 @@ export function mountLandscape(canvas, o) {
     an.raf = requestAnimationFrame(step);
   }
 
+  // LA VUE DE CHAQUE MODÈLE (2026-12-05, Finestrelles) : celle de o.view, sauf si le CENTRE de la photo,
+  // placée comme ce modèle l'exige, tombe hors du cadre : la caméra se tourne alors vers elle (centre au
+  // tiers haut ou bas), un peu plus large (× 1,25) pour garder le paysage du bord. Pas en mode morph.
+  const VIEW_T = 1600, nowMs = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+  function photoCentre(m) {
+    const F = o.photo, E = F.models[m];
+    const ppd = F.f != null ? F.f * D2R : E.pxPerDeg ?? F.pxPerDeg;
+    return { az: F.f != null ? E.yaw : F.anchorAz != null ? F.anchorAz + ((F.w - 1) / 2 - F.anchorX) / ppd : F.azCenter,
+      al: F.f != null ? E.pitch : (E.eyeRow - (F.h - 1) / 2) / ppd };
+  }
+  function viewFor(m, W, H) {
+    const B = o.view;
+    if (!o.photo || o.morph) return B;
+    const c = photoCentre(m), half = Math.atan((H / 2) / ((W / 2) / Math.tan(B.fovDeg / 2 * D2R))) / D2R;
+    if (Math.abs(c.al - B.alt) <= half) return B;
+    const fov = B.fovDeg * 1.25, off = Math.atan(0.15 * H / ((W / 2) / Math.tan(fov / 2 * D2R))) / D2R;
+    return { az: c.az, alt: c.al > B.alt ? c.al - off : c.al + off, fovDeg: fov };
+  }
   function draw() {
     const { ctx, W, H } = setupCanvas(canvas); if (!W) return;
-    const { az: azC, alt: altC, fovDeg: fov } = o.view;
+    let V = viewFor(o.morph ? "globeK" : st.model, W, H);
+    if (st.va) {
+      const x = (nowMs() - st.va.t0) / VIEW_T;
+      if (x >= 1 || reducedMotion() || exportBusy()) st.va = null;
+      else {
+        const e = ease(x), A = st.va.from;
+        V = { az: A.az + (V.az - A.az) * e, alt: A.alt + (V.alt - A.alt) * e, fovDeg: A.fovDeg + (V.fovDeg - A.fovDeg) * e };
+        if (!st.vraf && typeof requestAnimationFrame === "function") st.vraf = requestAnimationFrame(() => { st.vraf = null; draw(); });
+      }
+    }
+    st.cur = V;
+    const { az: azC, alt: altC, fovDeg: fov } = V;
     const v = (az, al) => [Math.cos(al * D2R) * Math.cos(az * D2R), Math.cos(al * D2R) * Math.sin(az * D2R), Math.sin(al * D2R)];
     const f = v(azC, altC), r = [-Math.sin(azC * D2R), Math.cos(azC * D2R), 0];
     const u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]];
@@ -274,6 +303,40 @@ export function mountLandscape(canvas, o) {
       ctx.restore();
     }
 
+    // la photo HORS DU CADRE (2026-12-05, Finestrelles : le plan la met au-dessus de la vue) : une flèche
+    // au bord, à son azimut, avec l'écart en degrés entre son centre et le bord du cadre
+    let arrowAt = null;   // la flèche de la photo, s'il y en a une : les étiquettes hors cadre passent dessous
+    if (ph?.ok && o.photo && !o.morph) {   // pas dans l'animation de dip (ses vidéos restent celles rendues)
+      const { az: cAz, al: cAl } = photoCentre(m);
+      const altY = (y) => altC + Math.atan((H / 2 - y) / sc) / D2R;       // hauteur au centre de la vue, à la ligne y
+      const up = cAl - altY(0), down = altY(H) - cAl;   // le CENTRE de la photo hors du cadre (un liseré au bord ne se voit pas)
+      if (up > 0 || down > 0) {
+        arrowAt = up > 0 ? "top" : "bottom";
+        const isUp = up > 0, x = Math.max(70, Math.min(W - 70, P(cAz, altC)[0])), y0 = isUp ? 34 : H - 44, s = isUp ? 1 : -1;   // sous les azimuts, au-dessus des tampons
+        const lab = t(isUp ? "photo-off-up" : "photo-off-down").replace("{d}", `${(isUp ? up : down).toFixed(2)}°`);
+        ctx.save(); ctx.fillStyle = "#b91c1c"; ctx.strokeStyle = "#b91c1c"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x - 11, y0 + s * 16); ctx.lineTo(x + 11, y0 + s * 16); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x, y0 + s * 14); ctx.lineTo(x, y0 + s * 40); ctx.stroke();
+        ctx.font = "600 11px ui-monospace, Menlo, monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        // à côté de la flèche (à droite, ou à gauche si ça déborde), au-dessus des cibles épinglées
+        const w = ctx.measureText(lab).width, right = x + 16 + w + 6 <= W, ly = y0 + s * 26;
+        const lx = right ? x + 16 + w / 2 : Math.max(w / 2 + 6, x - 16 - w / 2);
+        ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(lx - w / 2 - 4, ly - 8, w + 8, 16);
+        ctx.fillStyle = "#b91c1c"; ctx.fillText(lab, lx, ly);
+        ctx.restore();
+      }
+      // la caméra tournée vers la photo : de combien, en clair (pendant et après le mouvement)
+      const tilt = altC - o.view.alt;
+      if (Math.abs(tilt) > 0.02) {
+        const lab = t(tilt > 0 ? "view-tilt-up" : "view-tilt-down").replace("{d}", `${Math.abs(tilt).toFixed(2)}°`);
+        ctx.save(); ctx.font = "600 11px ui-monospace, Menlo, monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+        const w = ctx.measureText(lab).width;
+        ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.fillRect(6, H - 62, w + 10, 16);   // au-dessus des tampons, loin des étiquettes
+        ctx.fillStyle = "#b91c1c"; ctx.fillText(lab, 11, H - 54);
+        ctx.restore();
+      }
+    }
+
     // étiquettes étagées : Castellaras et Barbin ne sont qu'à 0,86° l'un de l'autre
     ctx.textBaseline = "bottom"; ctx.font = "600 11px ui-monospace, Menlo, monospace"; ctx.textAlign = "center";
     const placed = [];
@@ -281,6 +344,18 @@ export function mountLandscape(canvas, o) {
       const al = angS(q, S), p = P(q.az, al);
       const lab = `${q.name} ${am(al)}`, w = ctx.measureText(lab).width;
       const cx = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, p[0]));
+      // hors du cadre (2026-12-05) : l'étiquette au bord, à son azimut, une flèche vers le sommet ; ni point ni tige
+      if (!o.morph && (p[1] < 0 || p[1] > H)) {   // morph (dip) : comme avant, vidéos inchangées
+        const top = p[1] < 0, s2 = top ? 1 : -1, ax = Math.max(8, Math.min(W - 8, p[0])), ay = top ? (arrowAt === "top" ? 84 : 54) : (arrowAt === "bottom" ? H - 90 : H - 60);
+        let ly = ay + s2 * 12;
+        while (placed.some((b) => Math.abs(b.x - cx) < (b.w + w) / 2 + 6 && Math.abs(b.y - ly) < 16)) ly += s2 * 17;
+        placed.push({ x: cx, y: ly, w });
+        ctx.fillStyle = q.color; ctx.beginPath(); ctx.moveTo(ax, ay - s2 * 8); ctx.lineTo(ax - 6, ay + s2 * 2); ctx.lineTo(ax + 6, ay + s2 * 2); ctx.closePath(); ctx.fill();
+        const ty = top ? ly + 14 : ly;
+        ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillRect(cx - w / 2 - 3, ty - 16, w + 6, 14);
+        ctx.fillStyle = q.color; ctx.fillText(lab, cx, ty - 3);
+        continue;
+      }
       let lift = 26;
       while (placed.some((b) => Math.abs(b.x - cx) < (b.w + w) / 2 + 6 && Math.abs(b.y - (p[1] - lift)) < 16)) lift += 17;
       placed.push({ x: cx, y: p[1] - lift, w });

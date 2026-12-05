@@ -71,3 +71,7 @@ __pycache__/
 /data/atmo/press/raw
 # film 16 mm du Grand Prix d'Apollo 16 (ALSJ, archive Wayback, 75 Mo), retéléchargeable par fog fetch moon-lrvdust
 /data/moon/lrvdust/raw/*.MPG
+
+# photo de Marc Bret (onglet elev, 2026-12-05) : citée dans la page, pas republiée dans le dépôt ; fog fetch|build elev-finestrelles
+/data/elev/finestrelles/raw/**
+/public/photos/elev-finestrelles.jpg

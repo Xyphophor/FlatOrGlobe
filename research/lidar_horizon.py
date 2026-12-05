@@ -129,6 +129,16 @@ SITES = {
                      keys=("flat", "globe", "globeK"), layerwin=dict(az0=52.0, step=0.04, n=1951),
                      bands=[0.5, 1.5, 3, 6, 10, 15, 22, 30, 42, 55, 75, 120, 180, 260], sea=True,
                      summits=[("Point de vue (donné 1 210 m)", 43.72218, 6.93849, 1210)]),
+    # Pic de Finestrelles, 2 827 m (sommet LiDAR 42,41448° N, 2,13348° E) : la photo de Marc Bret du
+    # 16 juillet 2016, 06:15:56 (EXIF ; Panasonic FZ72, 1 260 mm éq.), les Alpes à 386-443 km au-dessus du
+    # golfe du Lion -- record de distance photographiée en 2016 (Pic Gaspard, 443 km). Vue au NE de 45,5°
+    # à 53,5° ; LiDAR/RGE ALTI jusqu'à 45 km, Copernicus au-delà, jusqu'à 460 km. Œil : sommet + 1,7 m
+    # (SUPPOSÉ ; le photographe n'a pas donné sa position exacte sur le sommet).
+    "finestrelles": dict(lat=42.41448, lon=2.13348, eye=2828.7, az0=45.5, step=0.004, n=2001,
+                         k=0.13, dmin=300.0, dmax=460000.0, out="json", file="finestrelles-view", dem="lidarcop",
+                         keys=("flat", "globe", "globeK"), layerwin=dict(az0=45.5, step=0.008, n=1001),
+                         bands=[0.5, 1.5, 3, 6, 10, 15, 22, 30, 42, 55, 75, 120, 180, 260, 340, 400, 460], sea=True,
+                         summits=[("Pic de Finestrelles (publié 2 826 m)", 42.41448, 2.13348, 2826)]),
     "vieriou": dict(lat=43.799634, lon=7.060015, eye=1395.0, az0=264.23, step=0.02, n=311,
                     k=0.13, dmin=1500.0, dmax=120000.0, out="json", ex=1,
                     summits=[("Sommet de Viériou", 43.799634, 7.060015, 1395),

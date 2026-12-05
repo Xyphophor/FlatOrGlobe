@@ -35,5 +35,10 @@
   "mo-photo": "the photograph",
   "photo-fit-cam": "the camera's own focal length (EXIF); heading, tilt and roll fitted on the near summits only, for each model",
   "photo-caption-caus": "The photograph as taken: 13 June 2026, 15:23, from the plateau at head height, phone at 23 mm equivalent.",
-  "photo-fit-anchor-exif": "scale from the camera's focal length, the same for every model; azimuth anchored on the {name} ({az}°); tilt and height fitted for each model"
+  "photo-fit-anchor-exif": "scale from the camera's focal length, the same for every model; azimuth anchored on the {name} ({az}°); tilt and height fitted for each model",
+  "photo-caption-fin": "The photograph by Marc Bret as he published it: 16 July 2016, 06:15:56 before sunrise, from the summit of the Pic de Finestrelles, Panasonic FZ72 at 1,260 mm equivalent, 1/25 s. Pic Gaspard, the 443 km record, is in another frame of the same morning.",
+  "photo-off-up": "photograph: centre {d} higher",
+  "photo-off-down": "photograph: centre {d} lower",
+  "view-tilt-up": "view tilted {d} up to reach the photograph",
+  "view-tilt-down": "view tilted {d} down to reach the photograph"
 }

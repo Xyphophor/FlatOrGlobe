@@ -56,6 +56,7 @@ test("every showcase listed for pre-rendering exists in its tab", async () => {
   const { readFileSync, readdirSync } = await import("node:fs");
   for (const [tab, ids] of Object.entries(VIDEO_FIGS)) {
     const src = [`src/tabs/${tab}`, "src/data/prose"].flatMap((d) => readdirSync(d).filter((n) => n.endsWith(".js") && (d.includes("prose") ? n === `${tab}.js` : true)).map((n) => readFileSync(`${d}/${n}`, "utf8"))).join("\n");
-    for (const id of ids) assert.ok(src.includes(`id="${id}"`) || src.includes(`id=\\"${id}\\"`), `${tab}: ${id}`);
+    // id écrit en toutes lettres, ou passé au helper anim() d'une prose de tab (moon/dust-prose.js, 2026-12-04), qui pose l'id
+    for (const id of ids) assert.ok(src.includes(`id="${id}"`) || src.includes(`id=\\"${id}\\"`) || src.includes(`anim("${id}"`), `${tab}: ${id}`);
   }
 });

@@ -48,14 +48,15 @@
       "title": "Elevation angles: documented sightlines and the photographs measured",
       "how": "legacy",
       "made_by": "ported verbatim from the legacy page (PRESETS), then extended by hand",
-      "origin": "Published summit heights and positions for each sightline; the photographs (public/photos/elev-*.jpg) and their camera fits come from research/align_photo.py and research/fit_camera_caussols.py.",
+      "origin": "Published summit heights and positions for each sightline; the photographs (public/photos/elev-*.jpg) and their camera fits come from research/align_photo.py and research/fit_camera_caussols.py and research/finestrelles/fit.py.",
       "license": "CC-BY-4.0 (the site's content licence, LICENSE)",
       "inputs": [
         "public/photos/elev-caussols.jpg",
         "public/photos/elev-vieriou.jpg",
         "public/photos/elev-argentera.jpg",
         "public/photos/elev-schneeberg.jpg",
-        "src/data/dem/*-view.json"
+        "src/data/dem/*-view.json",
+        "src/data/presets/elev-finestrelles.js"
       ]
     },
     {
@@ -298,6 +299,14 @@
       "made_by": "taken by deprojected (https://x.com/deprojected)",
       "origin": "data/elev/schneeberg-lecteur-2048x477.jpg, used with his permission (2026-10-06).",
       "license": "other: used with the photographer's permission, not under the site's licence"
+    },
+    {
+      "path": "public/photos/elev-finestrelles.jpg",
+      "title": "The Pic de Finestrelles photograph of the Alps, 16 July 2016 (served)",
+      "how": "photo",
+      "made_by": "taken by Marc Bret (Beyond Horizons); copied by fog build elev-finestrelles",
+      "origin": "Written by fog build elev-finestrelles, unchanged, from data/elev/finestrelles/raw/bp1410102-mbret1.jpg (fog fetch elev-finestrelles; the file of his post, https://beyondrange.wordpress.com/wp-content/uploads/2016/08/bp1410102-mbret1.jpg). Kept out of git. Shown as a scientific quotation (French CPI art. L122-5, 3°, a; analysis and measurement of the photograph), credited and linked to its source; removed on the author's request.",
+      "license": "other: © Marc Bret, no licence stated; quoted for scientific analysis, credited, removed on request; not under the site's licence"
     },
     {
       "path": "public/photos/hh-bordighera-zoom.jpg",

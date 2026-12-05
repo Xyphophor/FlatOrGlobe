@@ -101,4 +101,27 @@ export const SOURCES = [
       (ESA), a 30 m surface model of the whole globe, read by this project's research/cop_dem.py where the IGN's data
       stop (Italy, Corsica seen from afar); a SURFACE model, forests and buildings included.`,
   },
+  {
+    id: "beyondhorizons-finestrelles",
+    html: `Marc Bret, <a href="https://beyondrange.wordpress.com/2016/08/03/pic-de-finestrelles-pic-gaspard-ecrins-443-km/">443 km
+      | Finestrelles, Pyrenees – Pic Gaspard, Alps</a> (Beyond Horizons, 3 August 2016) — the photograph of the fifth
+      viewpoint, taken before sunrise on <b>16 July 2016</b> from the Pic de Finestrelles (2,826 m) with a Panasonic
+      Lumix FZ72; the Barre des Écrins (4,102 m) left of centre, Pic Gaspard at 443 km, the longest line of sight
+      photographed at the time. The file's own EXIF gives 06:15:56, 215 mm (1,260 mm equivalent), f/5.9, 1/25 s, ISO 100.
+      The post names the peaks and credits favourable refraction; it does not discuss curvature.`,
+  },
+  {
+    id: "beyondhorizons-records",
+    html: `Beyond Horizons, <a href="https://beyondrange.wordpress.com/make-of-we-have-a-new-world-record/">Make-of: New
+      World Record</a> — the team's own timeline of the record from the Pyrenees: before them Denali from Mount Sanford,
+      365 km; then the <b>Canigou → Tête de Chabrière, 381 km, 13 July 2014</b> (Jordi Solé, Juanjo Díaz de Argandoña,
+      Marc Bret, through an 80 mm refractor at sunrise), the Canigou → Sommet de la Frema, 388 km, 17 May 2015, and the
+      Pic de Finestrelles → Pic Gaspard, 443 km, 2016. Each photograph is checked against a terrain panorama computed
+      on a globe (Ulrich Deuschle's generator).`,
+  },
+  {
+    id: "wikipedia-gaspard",
+    html: `<a href="https://en.wikipedia.org/wiki/Pic_Gaspard">Pic Gaspard (Wikipedia)</a> — <b>3,883 m</b>,
+      44.998° N, 6.331° E, in the Massif des Écrins beside La Meije; the far end of the 443 km line.`,
+  },
 ];

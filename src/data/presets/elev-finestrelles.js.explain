@@ -1,0 +1,37 @@
+# elev-finestrelles.js
+
+File: src/data/presets/elev-finestrelles.js (generated: never edited by hand)
+
+From the dataset: elev-finestrelles — Marc Bret's photograph of the Alps from the Pic de
+  Finestrelles, 16 July 2016 (the elev landscape and its card) (data/elev/finestrelles/, every input
+  with its own .explain)
+Inputs:
+- data/elev/finestrelles/raw/bp1410102-mbret1.jpg — download, not in the public repository (hash
+  and source in its .explain)
+Collected: 2016-07-16
+Licence: other — © Marc Bret, no licence stated. Shown on the page as a scientific quotation
+  (French CPI art. L122-5, 3°, a: the photograph is analysed and measured), credited and linked to
+  its source; removed on the author's request. Not republished in the repository.
+Sources:
+- Marc Bret, "443 KM | Finestrelles, Pyrenees – Pic Gaspard, Alps", Beyond Horizons, 3 August 2016
+  <https://beyondrange.wordpress.com/2016/08/03/pic-de-finestrelles-pic-gaspard-ecrins-443-km/>
+Evidence class (rule 10): check
+Where the Earth's radius enters:
+- terrain: the landscape it is compared with is drawn from the IGN LiDAR HD and Copernicus GLO-30,
+  whose distances come from coordinates
+What would vindicate the flat model (rule 5): Would favour the flat plane: the near Pyrenean ridges
+  photographed about 1.7° further below the Alps than a globe puts them, where the plane puts them.
+Built by: fog build elev-finestrelles
+Generated files:
+- src/data/presets/elev-finestrelles.js
+Code:
+- tools/internal/build/elevfin
+- research/finestrelles/fit.py
+- research/lidar_horizon.py
+- src/tabs/elev/index.js
+- src/core/landscape.js
+Notes: The build also copies the photograph unchanged to public/photos/elev-finestrelles.jpg (kept
+  out of git, served by the site). The page section is the landscape block of elev's part 02, which
+  has no h2 anchor: sections is empty.
+
+Written by `fog build explain` from data/elev/finestrelles/dataset.json and the lock files: edit those, not this file.

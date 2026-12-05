@@ -22,6 +22,7 @@ import (
 	"flatorglobe/tools/internal/build/dipsextant"
 	"flatorglobe/tools/internal/build/ecl"
 	"flatorglobe/tools/internal/build/eclcrater"
+	"flatorglobe/tools/internal/build/elevfin"
 	"flatorglobe/tools/internal/build/flightdip"
 	"flatorglobe/tools/internal/build/gpsraw"
 	"flatorglobe/tools/internal/build/gravarcs"
@@ -867,6 +868,21 @@ func init() {
 		Desc:    "moon: the dust of the Apollo 16 rover's wheels measured on the Grand Prix film (the camera's rate against Duke's marks, g, the rover's speed, a bound on air drag)",
 		Make: func(root string) ([]preset.File, string, error) {
 			r, err := lrvdust.Compute(root)
+			if err != nil {
+				return nil, "", err
+			}
+			return []preset.File{r.File()}, r.Summary(), nil
+		},
+	})
+}
+
+func init() {
+	Targets = append(Targets, Target{
+		Name:    "elev-finestrelles",
+		Dataset: "elev-finestrelles",
+		Desc:    "elev: Marc Bret's photograph of the Alps from the Pic de Finestrelles (16 July 2016), EXIF checked, copied to public/photos (not in git)",
+		Make: func(root string) ([]preset.File, string, error) {
+			r, err := elevfin.Compute(root)
 			if err != nil {
 				return nil, "", err
 			}

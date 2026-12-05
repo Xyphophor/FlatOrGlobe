@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "elev-finestrelles",
+  "title": "Marc Bret's photograph of the Alps from the Pic de Finestrelles, 16 July 2016 (the elev landscape and its card)",
+  "tab": "elev",
+  "build": "fog:elev-finestrelles",
+  "kind": "photo",
+  "evidence": "check",
+  "radius_enters_via": [
+    {"field": "terrain", "how": "the landscape it is compared with is drawn from the IGN LiDAR HD and Copernicus GLO-30, whose distances come from coordinates"}
+  ],
+  "verdict_rule": "Would favour the flat plane: the near Pyrenean ridges photographed about 1.7° further below the Alps than a globe puts them, where the plane puts them.",
+  "license": "other",
+  "license_note": "© Marc Bret, no licence stated. Shown on the page as a scientific quotation (French CPI art. L122-5, 3°, a: the photograph is analysed and measured), credited and linked to its source; removed on the author's request. Not republished in the repository.",
+  "sources": [
+    {"cite": "Marc Bret, \"443 KM | Finestrelles, Pyrenees – Pic Gaspard, Alps\", Beyond Horizons, 3 August 2016", "url": "https://beyondrange.wordpress.com/2016/08/03/pic-de-finestrelles-pic-gaspard-ecrins-443-km/"}
+  ],
+  "collected": "2016-07-16",
+  "units": {
+    "w, h": "px, the published file (the full frame reduced about 3 times)",
+    "f": "px, focal length: f35 / 36 mm x w",
+    "taken": "local time recorded by the camera (CEST)"
+  },
+  "inputs": [
+    {
+      "path": "raw/bp1410102-mbret1.jpg",
+      "url": "https://beyondrange.wordpress.com/wp-content/uploads/2016/08/bp1410102-mbret1.jpg",
+      "gitignored": true,
+      "how": "download",
+      "origin": "The main photograph of Marc Bret's post (Beyond Horizons, 3 August 2016), the file as published (fog fetch elev-finestrelles).",
+      "checks": "fog build elev-finestrelles reads its EXIF and refuses any other file: DMC-FZ72, 2016:07:16 06:15:56, 1,260 mm equivalent, 1521 x 1014.",
+      "caveats": "The photographer did not give where on the summit he stood; the fit (research/finestrelles/fit.py) takes the LiDAR summit plus 1.7 m."
+    }
+  ],
+  "outputs": ["src/data/presets/elev-finestrelles.js"],
+  "notes": "The build also copies the photograph unchanged to public/photos/elev-finestrelles.jpg (kept out of git, served by the site). The page section is the landscape block of elev's part 02, which has no h2 anchor: sections is empty.",
+  "public_raw": "no",
+  "public_raw_why": "Marc Bret's photograph, no licence: quoted on the page, not republished in the repository; its hash and URL are in the lock.",
+  "code": ["tools/internal/build/elevfin", "research/finestrelles/fit.py", "research/lidar_horizon.py", "src/tabs/elev/index.js", "src/core/landscape.js"],
+  "sections": []
+}

@@ -10,6 +10,8 @@
 //
 // `names`/`obs` sont des noms propres et ne sont volontairement PAS
 // traduits : le legacy ne les fait pas non plus passer par presetText().
+import { FIN_PHOTO } from "./elev-finestrelles.js";
+
 export const PRESETS = {
   vieriou: {
     label: "Sommet de Viériou → Thorenc · the original observation",
@@ -161,6 +163,23 @@ export const PRESETS = {
     o: [{ d: 71.0, h: 2076, az: 0 }, { d: 25.7, h: 675, az: -1.40 }],
     third: false,
   },
+  // la photo de Marc Bret, Pic de Finestrelles → les Alpes (2026-12-05) ; paysage : ELEV_FIN plus bas.
+  // Hauteurs PUBLIÉES (Écrins 4 102 m, Gaspard 3 883 m, Pic de Bure 2 709 m) ; Copernicus les lit 80-100 m plus bas.
+  finestrelles: {
+    label: "Pic de Finestrelles → the Alps at 390–443 km · Marc Bret's record photograph, 2016",
+    note: "from 2,827 m in the eastern Pyrenees, the Barre des Écrins 439 km away rises out of the far side of the Gulf of Lion. A plane puts it 10′ ABOVE eye level; a globe 93′ below it with standard refraction, just above a sea horizon that is itself 95′ down",
+    sourceIds: ["beyondhorizons-finestrelles", "beyondhorizons-records", "wikipedia-gaspard"],
+    obs: "Pic de Finestrelles, 2,827 m",
+    names: [
+      { n: "Barre des Écrins", s: "Écrins" },
+      { n: "Pic de Bure", s: "Bure" },
+      { n: "Pic Gaspard (just outside this frame)", s: "Gaspard" },
+    ],
+    why: "The Alps show at all only because they sit right on the horizon: on a globe the Gulf of Lion hides everything below about 3,800 m at that range, and the Écrins (4,102 m) clear it by a few hundred metres with standard refraction — a sliver, exactly what the photograph shows. A plane hides nothing; it puts the Écrins 10′ above eye level and the Pyrenean ridges a few kilometres away, below eye level by a degree or two either way, a full 1.7° further below the Alps than a globe does. In the photograph that gap is the globe's, within a few arcminutes; the plane's would not fit in the frame.",
+    eye: 2828.7, radius: 6371, k: 0.13, refr: true,
+    o: [{ d: 439.47, h: 4102, az: 0 }, { d: 392.84, h: 2709, az: 0.765 }, { d: 442.97, h: 3883, az: -1.034 }],
+    third: true,
+  },
 };
 
 /**
@@ -306,6 +325,42 @@ export const ELEV_ARG = {
       globeK: { pxPerDeg: 620.67, eyeRow: 2099.27, slope: -0.01008, rmsPx: 6.7 },
       globe: { pxPerDeg: 620.67, eyeRow: 2088.33, slope: -0.00663, rmsPx: 8.7 },
       flat: { pxPerDeg: 620.67, eyeRow: 2202.03, slope: -0.00358, rmsPx: 42.1 },
+    },
+  },
+};
+
+// Pic de Finestrelles → les Alpes (2026-12-05) : la photo de Marc Bret, 16 juillet 2016, 06:15:56 (EXIF),
+// Panasonic DMC-FZ72, 215 mm = 1 260 mm équivalent, f/5,9, 1/25 s, ISO 100 ; le fichier de son billet
+// Beyond Horizons (bp1410102-mbret1.jpg, 1 521 × 1 014, pleine image réduite ×3). Point de vue : le sommet
+// LiDAR HD (42,41448° N, 2,13348° E, sol 2 827,0 m) + 1,7 m d'œil SUPPOSÉ : le photographe n'a pas donné sa
+// place exacte. Relief : LiDAR HD/RGE ALTI jusqu'à 45 km, Copernicus GLO-30 au-delà, jusqu'à 460 km
+// (research/lidar_horizon.py finestrelles, 24 min).
+// CALAGE (research/finestrelles/fit.py) : focale de l'EXIF (53 235 px, 929 px/°, 1,64° de large), la même
+// pour tous ; azimut ANCRÉ sur la Barre des Écrins (x 594 = 49,182°, « au milieu à gauche » dans le billet) ;
+// les trois autres bosses tombent alors sur les Baronnies, le massif du Pic de Bure et le Pic de Bure à
+// 0,04° près. Inclinaison et rotation au mieux sur la ligne des Alpes, pour CHAQUE modèle (règle 2) :
+// globe k 0,84′, globe à rayons droits 2,75′ (il lui faut 2,6° de rotation : sans réfraction les Alpes
+// sont sous l'horizon marin et il ne cale que la mer et les crêtes proches), plan 1,35′. LE TEST, jamais
+// utilisé au calage : les crêtes pyrénéennes à moins de 10 km, bord du relief sombre en bas de l'image ;
+// photo − modèle, médiane : globe k −3,4′, globe −9,9′, plan +95′ (1 474 px, une fois et demie la hauteur
+// de l'image). Leur forme dépend de la place de l'appareil (50 m de plus au nord ou à l'ouest : 2,3′ rms,
+// grille de 30 m) ; les 95′ du plan, non. Pic Gaspard (48,15°) est HORS de ce cadre (48,54-50,18°) : le
+// record de 443 km est un autre cliché du même matin (le billet le montre annoté).
+export const ELEV_FIN = {
+  eye: 2828.7,
+  targets: [
+    { name: "Barre des Écrins", d: 439470, h: 4102, az: 49.182, color: "#c2410c", horizon: true },
+    { name: "Pic de Bure", d: 392840, h: 2709, az: 49.947, color: "#1d4ed8", horizon: true },
+    { name: "Pic Gaspard", d: 442970, h: 3883, az: 48.148, color: "#6d28d9", horizon: true },
+  ],
+  view: { az: 49.15, alt: -1.62, fovDeg: 2.6 },
+  // la photo (src, w, h, f) : fog build elev-finestrelles, qui en lit l'EXIF ; hors git (fog fetch elev-finestrelles)
+  photo: {
+    src: FIN_PHOTO.src, w: FIN_PHOTO.w, h: FIN_PHOTO.h, f: FIN_PHOTO.f,
+    models: {
+      globeK: { yaw: 49.3623, pitch: -1.7247, roll: 0.565, rmsPx: 13.0 },
+      globe: { yaw: 49.3684, pitch: -1.838, roll: 2.635, rmsPx: 42.5 },
+      flat: { yaw: 49.3608, pitch: -0.06, roll: 0.045, rmsPx: 20.9 },
     },
   },
 };

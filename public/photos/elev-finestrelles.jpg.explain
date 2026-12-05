@@ -1,0 +1,18 @@
+# elev-finestrelles.jpg
+
+What it is: The Pic de Finestrelles photograph of the Alps, 16 July 2016 (served)
+File: public/photos/elev-finestrelles.jpg
+SHA-256: 4c6cef46be44ae8b4718a27e94e4dc55e329ba999ba901b267a7619e795ec8a2
+Obtained: a photograph.
+Made by: taken by Marc Bret (Beyond Horizons); copied by fog build elev-finestrelles
+From: Written by fog build elev-finestrelles, unchanged, from
+  data/elev/finestrelles/raw/bp1410102-mbret1.jpg (fog fetch elev-finestrelles; the file of his
+  post, https://beyondrange.wordpress.com/wp-content/uploads/2016/08/bp1410102-mbret1.jpg). Kept out
+  of git. Shown as a scientific quotation (French CPI art. L122-5, 3°, a; analysis and measurement
+  of the photograph), credited and linked to its source; removed on the author's request.
+Licence: other: © Marc Bret, no licence stated; quoted for scientific analysis, credited, removed
+  on request; not under the site's licence
+Used by:
+- src/data/presets/elev-finestrelles.js
+
+Written by `fog build explain` from data/other.json: edit that, not this file.
